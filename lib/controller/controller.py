@@ -105,8 +105,8 @@ def _selectInjection():
         kb.injection = kb.injections[0]
 
     elif len(points) > 1:
-        message = "there were multiple injection points, please select "
-        message += "the one to use for following injections:\n"
+        message = "存在多个注入点，请选择 "
+        message += "用于后续注入的那个:\n"
 
         points = []
 
@@ -120,15 +120,15 @@ def _selectInjection():
                 points.append(point)
                 ptype = PAYLOAD.PARAMETER[ptype] if isinstance(ptype, int) else ptype
 
-                message += "[%d] place: %s, parameter: " % (i, place)
-                message += "%s, type: %s" % (parameter, ptype)
+                message += "[%d] 位置: %s, 参数: " % (i, place)
+                message += "%s, 类型: %s" % (parameter, ptype)
 
                 if i == 0:
-                    message += " (default)"
+                    message += " （默认）"
 
                 message += "\n"
 
-        message += "[q] Quit"
+        message += "[q] 退出"
         choice = readInput(message, default='0').upper()
 
         if isDigit(choice) and int(choice) < len(kb.injections) and int(choice) >= 0:
@@ -136,7 +136,7 @@ def _selectInjection():
         elif choice == 'Q':
             raise SqlmapUserQuitException
         else:
-            errMsg = "invalid choice"
+            errMsg = "无效的选择"
             raise SqlmapValueException(errMsg)
 
         kb.injection = kb.injections[index]
@@ -185,20 +185,20 @@ def _showInjections():
         conf.dumper.string(header, data)
 
     if conf.tamper:
-        warnMsg = "changes made by tampering scripts are not "
-        warnMsg += "included in shown payload content(s)"
+        warnMsg = "tamper 脚本所做的更改不会 "
+        warnMsg += "包含在所示 payload 内容中"
         logger.warning(warnMsg)
 
     if conf.hpp:
-        warnMsg = "changes made by HTTP parameter pollution are not "
-        warnMsg += "included in shown payload content(s)"
+        warnMsg = "HTTP 参数污染所做的更改不会 "
+        warnMsg += "包含在所示 payload 内容中"
         logger.warning(warnMsg)
 
 def _randomFillBlankFields(value):
     retVal = value
 
     if extractRegexResult(EMPTY_FORM_FIELDS_REGEX, value):
-        message = "do you want to fill blank fields with random values? [Y/n] "
+        message = "你想用随机值填充空白字段吗？[Y/n] "
 
         if readInput(message, default='Y', boolean=True):
             for match in re.finditer(EMPTY_FORM_FIELDS_REGEX, retVal):
@@ -261,7 +261,7 @@ def _saveToResultsFile():
 
         conf.resultsFP.flush()
     except IOError as ex:
-        errMsg = "unable to write to the results file '%s' ('%s'). " % (conf.resultsFile, getSafeExString(ex))
+        errMsg = "无法写入结果文件 '%s' ('%s')。 " % (conf.resultsFile, getSafeExString(ex))
         raise SqlmapSystemException(errMsg)
 
 @stackedmethod
@@ -285,13 +285,13 @@ def start():
         kb.targets.add((conf.url, conf.method, conf.data, conf.cookie, None))
 
     if conf.configFile and not kb.targets:
-        errMsg = "you did not edit the configuration file properly, set "
-        errMsg += "the target URL, list of targets or google dork"
+        errMsg = "你没有正确编辑配置文件，请设置 "
+        errMsg += "目标 URL、目标列表或 google dork"
         logger.error(errMsg)
         return False
 
     if kb.targets and isListLike(kb.targets) and len(kb.targets) > 1:
-        infoMsg = "found a total of %d targets" % len(kb.targets)
+        infoMsg = "共找到 %d 个目标" % len(kb.targets)
         logger.info(infoMsg)
 
     targetCount = 0
@@ -302,11 +302,11 @@ def start():
 
         try:
             if conf.checkInternet:
-                infoMsg = "checking for Internet connection"
+                infoMsg = "正在检查互联网连接"
                 logger.info(infoMsg)
 
                 if not checkInternet():
-                    warnMsg = "[%s] [WARNING] no connection detected" % time.strftime("%X")
+                    warnMsg = "[%s] [WARNING] 未检测到连接" % time.strftime("%X")
                     dataToStdout(warnMsg)
 
                     valid = False
@@ -319,7 +319,7 @@ def start():
                             time.sleep(5)
 
                     if not valid:
-                        errMsg = "please check your Internet connection and rerun"
+                        errMsg = "请检查你的互联网连接并重新运行"
                         raise SqlmapConnectionException(errMsg)
                     else:
                         dataToStdout("\n")
@@ -362,22 +362,22 @@ def start():
 
             if testSqlInj and conf.hostname in kb.vulnHosts:
                 if kb.skipVulnHost is None:
-                    message = "SQL injection vulnerability has already been detected "
-                    message += "against '%s'. Do you want to skip " % conf.hostname
-                    message += "further tests involving it? [Y/n]"
+                    message = "已经检测到 SQL 注入漏洞 "
+                    message += "针对 '%s'。你想跳过 " % conf.hostname
+                    message += "涉及它的后续测试吗？[Y/n]"
 
                     kb.skipVulnHost = readInput(message, default='Y', boolean=True)
 
                 testSqlInj = not kb.skipVulnHost
 
             if not testSqlInj:
-                infoMsg = "skipping '%s'" % targetUrl
+                infoMsg = "正在跳过 '%s'" % targetUrl
                 logger.info(infoMsg)
                 continue
 
             if conf.multipleTargets:
                 if conf.forms and conf.method:
-                    message = "[%d/%s] Form:\n%s %s" % (targetCount, len(kb.targets) if isListLike(kb.targets) else '?', conf.method, targetUrl)
+                    message = "[%d/%s] 表单:\n%s %s" % (targetCount, len(kb.targets) if isListLike(kb.targets) else '?', conf.method, targetUrl)
                 else:
                     message = "[%d/%s] URL:\n%s %s" % (targetCount, len(kb.targets) if isListLike(kb.targets) else '?', HTTPMETHOD.GET, targetUrl)
 
@@ -385,13 +385,13 @@ def start():
                     message += "\nCookie: %s" % conf.cookie
 
                 if conf.data is not None:
-                    message += "\n%s data: %s" % ((conf.method if conf.method != HTTPMETHOD.GET else None) or HTTPMETHOD.POST, urlencode(conf.data or "") if re.search(r"\A\s*[<{]", conf.data or "") is None else conf.data)
+                    message += "\n%s 数据: %s" % ((conf.method if conf.method != HTTPMETHOD.GET else None) or HTTPMETHOD.POST, urlencode(conf.data or "") if re.search(r"\A\s*[<{]", conf.data or "") is None else conf.data)
 
                 if conf.forms and conf.method:
                     if conf.method == HTTPMETHOD.GET and targetUrl.find("?") == -1:
                         continue
 
-                    message += "\ndo you want to test this form? [Y/n/q] "
+                    message += "\n你想测试这个表单吗？[Y/n/q] "
                     choice = readInput(message, default='Y').upper()
 
                     if choice == 'N':
@@ -400,7 +400,7 @@ def start():
                         break
                     else:
                         if conf.method != HTTPMETHOD.GET:
-                            message = "Edit %s data [default: %s]%s: " % (conf.method, urlencode(conf.data or "") if re.search(r"\A\s*[<{]", conf.data or "None") is None else conf.data, " (Warning: blank fields detected)" if conf.data and extractRegexResult(EMPTY_FORM_FIELDS_REGEX, conf.data) else "")
+                            message = "编辑 %s 数据 [默认: %s]%s: " % (conf.method, urlencode(conf.data or "") if re.search(r"\A\s*[<{]", conf.data or "None") is None else conf.data, " (Warning: blank fields detected)" if conf.data and extractRegexResult(EMPTY_FORM_FIELDS_REGEX, conf.data) else "")
                             conf.data = readInput(message, default=conf.data)
                             conf.data = _randomFillBlankFields(conf.data)
                             conf.data = urldecode(conf.data) if conf.data and urlencode(DEFAULT_GET_POST_DELIMITER, None) not in conf.data else conf.data
@@ -408,7 +408,7 @@ def start():
                         else:
                             if '?' in targetUrl:
                                 firstPart, secondPart = targetUrl.split('?', 1)
-                                message = "Edit GET data [default: %s]: " % secondPart
+                                message = "编辑 GET 数据 [默认: %s]: " % secondPart
                                 test = readInput(message, default=secondPart)
                                 test = _randomFillBlankFields(test)
                                 conf.url = "%s?%s" % (firstPart, test)
@@ -417,7 +417,7 @@ def start():
 
                 else:
                     if not conf.scope:
-                        message += "\ndo you want to test this URL? [Y/n/q]"
+                        message += "\n你想测试这个 URL 吗？[Y/n/q]"
                         choice = readInput(message, default='Y').upper()
 
                         if choice == 'N':
@@ -428,7 +428,7 @@ def start():
                     else:
                         pass
 
-                    infoMsg = "testing URL '%s'" % targetUrl
+                    infoMsg = "正在测试 URL '%s'" % targetUrl
                     logger.info(infoMsg)
 
             setupTargetEnv()
@@ -515,8 +515,8 @@ def start():
                         if kb.processUserMarks:
                             if testSqlInj and place not in (PLACE.CUSTOM_POST, PLACE.CUSTOM_HEADER, PLACE.URI):
                                 if kb.processNonCustom is None:
-                                    message = "other non-custom parameters found. "
-                                    message += "Do you want to process them too? [Y/n/q] "
+                                    message = "发现其他非自定义参数。 "
+                                    message += "你也想处理它们吗？[Y/n/q] "
                                     choice = readInput(message, default='Y').upper()
 
                                     if choice == 'Q':
@@ -525,14 +525,14 @@ def start():
                                         kb.processNonCustom = choice == 'Y'
 
                                 if not kb.processNonCustom:
-                                    infoMsg = "skipping %sparameter '%s'" % ("%s " % paramType if paramType != parameter else "", parameter)
+                                    infoMsg = "正在跳过 %s参数 '%s'" % ("%s " % paramType if paramType != parameter else "", parameter)
                                     logger.info(infoMsg)
                                     continue
 
                         if paramKey in kb.testedParams:
                             testSqlInj = False
 
-                            infoMsg = "skipping previously processed %sparameter '%s'" % ("%s " % paramType if paramType != parameter else "", parameter)
+                            infoMsg = "正在跳过先前已处理的 %s参数 '%s'" % ("%s " % paramType if paramType != parameter else "", parameter)
                             logger.info(infoMsg)
 
                         elif any(_ in conf.testParameter for _ in (parameter, removePostHintPrefix(parameter))):
@@ -541,48 +541,48 @@ def start():
                         elif parameter in conf.rParam:
                             testSqlInj = False
 
-                            infoMsg = "skipping randomizing %sparameter '%s'" % ("%s " % paramType if paramType != parameter else "", parameter)
+                            infoMsg = "正在跳过随机化 %s参数 '%s'" % ("%s " % paramType if paramType != parameter else "", parameter)
                             logger.info(infoMsg)
 
                         elif parameter in conf.skip or kb.postHint and parameter.split(' ')[-1] in conf.skip:
                             testSqlInj = False
 
-                            infoMsg = "skipping %sparameter '%s'" % ("%s " % paramType if paramType != parameter else "", parameter)
+                            infoMsg = "正在跳过 %s参数 '%s'" % ("%s " % paramType if paramType != parameter else "", parameter)
                             logger.info(infoMsg)
 
                         elif conf.paramExclude and (re.search(conf.paramExclude, parameter, re.I) or kb.postHint and re.search(conf.paramExclude, parameter.split(' ')[-1], re.I) or re.search(conf.paramExclude, place, re.I)):
                             testSqlInj = False
 
-                            infoMsg = "skipping %sparameter '%s'" % ("%s " % paramType if paramType != parameter else "", parameter)
+                            infoMsg = "正在跳过 %s参数 '%s'" % ("%s " % paramType if paramType != parameter else "", parameter)
                             logger.info(infoMsg)
 
                         elif conf.csrfToken and re.search(conf.csrfToken, parameter, re.I):
                             testSqlInj = False
 
-                            infoMsg = "skipping anti-CSRF token parameter '%s'" % parameter
+                            infoMsg = "正在跳过 anti-CSRF 令牌参数 '%s'" % parameter
                             logger.info(infoMsg)
 
                         # Ignore session-like parameters for --level < 4
                         elif conf.level < 4 and (parameter.upper() in IGNORE_PARAMETERS or any(_ in parameter.lower() for _ in CSRF_TOKEN_PARAMETER_INFIXES) or re.search(GOOGLE_ANALYTICS_COOKIE_REGEX, parameter)):
                             testSqlInj = False
 
-                            infoMsg = "ignoring %sparameter '%s'" % ("%s " % paramType if paramType != parameter else "", parameter)
+                            infoMsg = "正在忽略 %s参数 '%s'" % ("%s " % paramType if paramType != parameter else "", parameter)
                             logger.info(infoMsg)
 
                         elif PAYLOAD.TECHNIQUE.BOOLEAN in conf.technique or conf.skipStatic:
                             check = checkDynParam(place, parameter, value)
 
                             if not check:
-                                warnMsg = "%sparameter '%s' does not appear to be dynamic" % ("%s " % paramType if paramType != parameter else "", parameter)
+                                warnMsg = "%s参数 '%s' 似乎不是动态的" % ("%s " % paramType if paramType != parameter else "", parameter)
                                 logger.warning(warnMsg)
 
                                 if conf.skipStatic:
-                                    infoMsg = "skipping static %sparameter '%s'" % ("%s " % paramType if paramType != parameter else "", parameter)
+                                    infoMsg = "正在跳过静态 %s参数 '%s'" % ("%s " % paramType if paramType != parameter else "", parameter)
                                     logger.info(infoMsg)
 
                                     testSqlInj = False
                             else:
-                                infoMsg = "%sparameter '%s' appears to be dynamic" % ("%s " % paramType if paramType != parameter else "", parameter)
+                                infoMsg = "%s参数 '%s' 似乎是动态的" % ("%s " % paramType if paramType != parameter else "", parameter)
                                 logger.info(infoMsg)
 
                         kb.testedParams.add(paramKey)
@@ -597,11 +597,11 @@ def start():
 
                                 if check != HEURISTIC_TEST.POSITIVE:
                                     if conf.smart or (kb.ignoreCasted and check == HEURISTIC_TEST.CASTED):
-                                        infoMsg = "skipping %sparameter '%s'" % ("%s " % paramType if paramType != parameter else "", parameter)
+                                        infoMsg = "正在跳过 %s参数 '%s'" % ("%s " % paramType if paramType != parameter else "", parameter)
                                         logger.info(infoMsg)
                                         continue
 
-                                infoMsg = "testing for SQL injection on %sparameter '%s'" % ("%s " % paramType if paramType != parameter else "", parameter)
+                                infoMsg = "正在对 %s参数 '%s' 测试 SQL 注入" % ("%s " % paramType if paramType != parameter else "", parameter)
                                 logger.info(infoMsg)
 
                                 injection = checkSqlInjection(place, parameter, value)
@@ -618,13 +618,13 @@ def start():
 
                                         if not kb.alerted:
                                             if conf.alert:
-                                                infoMsg = "executing alerting shell command(s) ('%s')" % conf.alert
+                                                infoMsg = "正在执行告警 shell 命令 ('%s')" % conf.alert
                                                 logger.info(infoMsg)
                                                 try:
                                                     process = subprocess.Popen(conf.alert, shell=True)
                                                     process.wait()
                                                 except Exception as ex:
-                                                    errMsg = "error occurred while executing '%s' ('%s')" % (conf.alert, getSafeExString(ex))
+                                                    errMsg = "执行 '%s' 时发生错误 ('%s')" % (conf.alert, getSafeExString(ex))
                                                     logger.error(errMsg)
 
                                             kb.alerted = True
@@ -633,8 +633,8 @@ def start():
                                         if not proceed:
                                             break
 
-                                        msg = "%sparameter '%s' " % ("%s " % injection.place if injection.place != injection.parameter else "", injection.parameter)
-                                        msg += "is vulnerable. Do you want to keep testing the others (if any)? [y/N] "
+                                        msg = "%s参数 '%s' " % ("%s " % injection.place if injection.place != injection.parameter else "", injection.parameter)
+                                        msg += "存在漏洞。你想继续测试其他的吗（如果有）？[y/N] "
 
                                         if not readInput(msg, default='N', boolean=True):
                                             proceed = False
@@ -642,7 +642,7 @@ def start():
                                             kb.testedParams.add(paramKey)
 
                                 if not injectable:
-                                    warnMsg = "%sparameter '%s' does not seem to be injectable" % ("%s " % paramType if paramType != parameter else "", parameter)
+                                    warnMsg = "%s参数 '%s' 似乎不可注入" % ("%s " % paramType if paramType != parameter else "", parameter)
                                     logger.warning(warnMsg)
 
                             finally:
@@ -651,8 +651,8 @@ def start():
 
             if len(kb.injections) == 0 or (len(kb.injections) == 1 and kb.injections[0].place is None):
                 if kb.vainRun and not conf.multipleTargets:
-                    errMsg = "no parameter(s) found for testing in the provided data "
-                    errMsg += "(e.g. GET parameter 'id' in 'www.site.com/index.php?id=1')"
+                    errMsg = "在所提供的数据中未找到可供测试的参数 "
+                    errMsg += "(例如 'www.site.com/index.php?id=1' 中的 GET 参数 'id')"
                     if kb.originalPage:
                         advice = []
                         if not conf.forms and re.search(r"<form", kb.originalPage) is not None:
@@ -660,56 +660,56 @@ def start():
                         if not conf.crawlDepth and re.search(r"href=[\"']/?\w", kb.originalPage) is not None:
                             advice.append("--crawl=2")
                         if advice:
-                            errMsg += ". You are advised to rerun with '%s'" % ' '.join(advice)
+                            errMsg += "。建议你使用 '%s' 重新运行" % ' '.join(advice)
                     raise SqlmapNoneDataException(errMsg)
                 else:
-                    errMsg = "all tested parameters do not appear to be injectable."
+                    errMsg = "所有被测试的参数似乎都不可注入。"
 
                     if conf.level < 5 or conf.risk < 3:
-                        errMsg += " Try to increase values for '--level'/'--risk' options "
-                        errMsg += "if you wish to perform more tests."
+                        errMsg += " 尝试提高 '--level'/'--risk' 选项的值 "
+                        errMsg += "如果你希望执行更多测试。"
 
                     if isinstance(conf.technique, list) and len(conf.technique) < 5:
-                        errMsg += " Rerun without providing the option '--technique'."
+                        errMsg += " 请在不提供 '--technique' 选项的情况下重新运行。"
 
                     if not conf.textOnly and kb.originalPage:
                         percent = (100.0 * len(getFilteredPageContent(kb.originalPage)) / len(kb.originalPage))
 
                         if kb.dynamicMarkings:
-                            errMsg += " You can give it a go with the switch '--text-only' "
-                            errMsg += "if the target page has a low percentage "
-                            errMsg += "of textual content (~%.2f%% of " % percent
-                            errMsg += "page content is text)."
+                            errMsg += " 你可以尝试使用 '--text-only' 开关 "
+                            errMsg += "如果目标页面的比例较低 "
+                            errMsg += "文本内容的 (~%.2f%% 的 " % percent
+                            errMsg += "页面内容为文本)。"
                         elif percent < LOW_TEXT_PERCENT and not kb.errorIsNone:
-                            errMsg += " Please retry with the switch '--text-only' "
-                            errMsg += "(along with --technique=BU) as this case "
-                            errMsg += "looks like a perfect candidate "
-                            errMsg += "(low textual content along with inability "
-                            errMsg += "of comparison engine to detect at least "
-                            errMsg += "one dynamic parameter)."
+                            errMsg += " 请使用 '--text-only' 开关重试 "
+                            errMsg += "(连同 --technique=BU)，因为此情况 "
+                            errMsg += "看起来是完美的候选 "
+                            errMsg += "(文本内容较少，同时无法 "
+                            errMsg += "比较引擎的，以检测至少 "
+                            errMsg += "一个动态参数)。"
 
                     if kb.heuristicTest == HEURISTIC_TEST.POSITIVE:
-                        errMsg += " As heuristic test turned out positive you are "
-                        errMsg += "strongly advised to continue on with the tests."
+                        errMsg += " 由于启发式测试结果为正，你 "
+                        errMsg += "强烈建议继续进行测试。"
 
                     if conf.string:
-                        errMsg += " Also, you can try to rerun by providing a "
-                        errMsg += "valid value for option '--string' as perhaps the string you "
-                        errMsg += "have chosen does not match "
-                        errMsg += "exclusively True responses."
+                        errMsg += " 此外，你也可以尝试通过提供一个 "
+                        errMsg += "选项 '--string' 的有效值，因为或许你的字符串 "
+                        errMsg += "所选的不匹配 "
+                        errMsg += "仅为 True 的响应。"
                     elif conf.regexp:
-                        errMsg += " Also, you can try to rerun by providing a "
-                        errMsg += "valid value for option '--regexp' as perhaps the regular "
-                        errMsg += "expression that you have chosen "
-                        errMsg += "does not match exclusively True responses."
+                        errMsg += " 此外，你也可以尝试通过提供一个 "
+                        errMsg += "选项 '--regexp' 的有效值，因为或许该正则 "
+                        errMsg += "你所选择的表达式 "
+                        errMsg += "与仅为 True 的响应不匹配。"
 
                     if not conf.tamper:
-                        errMsg += " If you suspect that there is some kind of protection mechanism "
-                        errMsg += "involved (e.g. WAF) maybe you could try to use "
-                        errMsg += "option '--tamper' (e.g. '--tamper=space2comment')"
+                        errMsg += " 如果你怀疑存在某种保护机制 "
+                        errMsg += "参与其中（例如 WAF），也许你可以尝试使用 "
+                        errMsg += "选项 '--tamper' (例如 '--tamper=space2comment')"
 
                         if not conf.randomAgent:
-                            errMsg += " and/or switch '--random-agent'"
+                            errMsg += " 和/或开关 '--random-agent'"
 
                     raise SqlmapNotVulnerableException(errMsg.rstrip('.'))
             else:
@@ -723,7 +723,7 @@ def start():
 
             if kb.injection.place is not None and kb.injection.parameter is not None:
                 if conf.multipleTargets:
-                    message = "do you want to exploit this SQL injection? [Y/n] "
+                    message = "你想利用这个 SQL 注入吗？[Y/n] "
                     condition = readInput(message, default='Y', boolean=True)
                 else:
                     condition = True
@@ -739,10 +739,10 @@ def start():
             kb.lastCtrlCTime = time.time()
 
             if conf.multipleTargets:
-                warnMsg = "user aborted in multiple target mode"
+                warnMsg = "用户在多目标模式下中止"
                 logger.warning(warnMsg)
 
-                message = "do you want to skip to the next target in list? [Y/n/q]"
+                message = "你想跳到列表中的下一个目标吗？[Y/n/q]"
                 choice = readInput(message, default='Y').upper()
 
                 if choice == 'N':
@@ -767,7 +767,7 @@ def start():
             if conf.multipleTargets:
                 _saveToResultsFile()
 
-                errMsg += ", skipping to the next target"
+                errMsg += "，跳到下一个目标"
                 logger.error(errMsg.lstrip(", "))
             else:
                 logger.critical(errMsg)
@@ -777,18 +777,18 @@ def start():
             showHttpErrorCodes()
 
             if kb.maxConnectionsFlag:
-                warnMsg = "it appears that the target "
-                warnMsg += "has a maximum connections "
-                warnMsg += "constraint"
+                warnMsg = "目标似乎 "
+                warnMsg += "有最大连接数 "
+                warnMsg += "约束"
                 logger.warning(warnMsg)
 
     if kb.dataOutputFlag and not conf.multipleTargets:
-        logger.info("fetched data logged to text files under '%s'" % conf.outputPath)
+        logger.info("获取的数据已记录到 '%s' 下的文本文件中" % conf.outputPath)
 
     if conf.multipleTargets:
         if conf.resultsFile:
-            infoMsg = "you can find results of scanning in multiple targets "
-            infoMsg += "mode inside the CSV file '%s'" % conf.resultsFile
+            infoMsg = "你可以找到多目标 "
+            infoMsg += "模式，位于 CSV 文件 '%s' 内" % conf.resultsFile
             logger.info(infoMsg)
 
     return True

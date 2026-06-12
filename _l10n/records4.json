@@ -1,0 +1,38 @@
+[
+ {
+  "file": "lib/takeover/udf.py",
+  "lineno": 272,
+  "col": 18,
+  "end_lineno": 272,
+  "end_col": 24,
+  "raw": "\"UDF \"",
+  "value": "UDF "
+ },
+ {
+  "file": "lib/controller/controller.py",
+  "lineno": 382,
+  "col": 30,
+  "end_lineno": 382,
+  "end_col": 51,
+  "raw": "\"[%d/%s] URL:\\n%s %s\"",
+  "value": "[%d/%s] URL:\n%s %s"
+ },
+ {
+  "file": "lib/controller/controller.py",
+  "lineno": 385,
+  "col": 31,
+  "end_lineno": 385,
+  "end_col": 45,
+  "raw": "\"\\nCookie: %s\"",
+  "value": "\nCookie: %s"
+ },
+ {
+  "file": "plugins/generic/takeover.py",
+  "lineno": 183,
+  "col": 27,
+  "end_lineno": 183,
+  "end_col": 52,
+  "raw": "\"Metasploit shellcode？\"",
+  "value": "Metasploit shellcode？"
+ }
+]

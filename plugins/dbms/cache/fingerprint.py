@@ -84,19 +84,19 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.CACHE
+        infoMsg = "正在测试 %s" % DBMS.CACHE
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("$LISTLENGTH(NULL) IS NULL")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.CACHE
+            infoMsg = "正在确认 %s" % DBMS.CACHE
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("%EXTERNAL %INTERNAL NULL IS NULL")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.CACHE
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.CACHE
                 logger.warning(warnMsg)
 
                 return False
@@ -107,7 +107,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.CACHE
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.CACHE
             logger.warning(warnMsg)
 
             return False

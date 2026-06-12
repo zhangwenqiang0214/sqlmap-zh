@@ -41,8 +41,8 @@ def comparison(page, headers, code=None, getRatioValue=False, pageLength=None):
         _ = _adjust(_comparison(page, headers, code, getRatioValue, pageLength), getRatioValue)
         return _
     except:
-        warnMsg = "there was a KNOWN issue inside the internals regarding the difflib/comparison of pages. "
-        warnMsg += "Please report details privately via e-mail to '%s'" % DEV_EMAIL_ADDRESS
+        warnMsg = "内部存在一个关于页面 difflib/比较的已知问题。 "
+        warnMsg += "请通过电子邮件将详情私下报告至 '%s'" % DEV_EMAIL_ADDRESS
         logger.critical(warnMsg)
         raise SqlmapSilentQuitException
 
@@ -113,9 +113,9 @@ def _comparison(page, headers, code, getRatioValue, pageLength):
 
     if kb.nullConnection and pageLength:
         if not seqMatcher.a:
-            errMsg = "problem occurred while retrieving original page content "
-            errMsg += "which prevents sqlmap from continuation. Please rerun, "
-            errMsg += "and if the problem persists turn off any optimization switches"
+            errMsg = "获取原始页面内容时发生问题 "
+            errMsg += "这阻止了 sqlmap 继续。请重新运行，"
+            errMsg += "如果问题持续存在，请关闭所有优化开关"
             raise SqlmapNoneDataException(errMsg)
 
         ratio = 1. * pageLength / len(seqMatcher.a)
@@ -188,7 +188,7 @@ def _comparison(page, headers, code, getRatioValue, pageLength):
     if kb.matchRatio is None:
         if ratio >= LOWER_RATIO_BOUND and ratio <= UPPER_RATIO_BOUND:
             kb.matchRatio = ratio
-            logger.debug("setting match ratio for current parameter to %.3f" % kb.matchRatio)
+            logger.debug("正在将当前参数的匹配比率设为 %.3f" % kb.matchRatio)
 
     if kb.testMode:
         threadData.lastComparisonRatio = ratio

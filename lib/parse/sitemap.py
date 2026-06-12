@@ -21,7 +21,7 @@ def parseSitemap(url, retVal=None):
     global abortedFlag
 
     if retVal is not None:
-        logger.debug("parsing sitemap '%s'" % url)
+        logger.debug("正在解析 sitemap '%s'" % url)
 
     try:
         if retVal is None:
@@ -31,7 +31,7 @@ def parseSitemap(url, retVal=None):
         try:
             content = Request.getPage(url=url, raise404=True)[0] if not abortedFlag else ""
         except _http_client.InvalidURL:
-            errMsg = "invalid URL given for sitemap ('%s')" % url
+            errMsg = "为 sitemap 给出了无效的 URL ('%s')" % url
             raise SqlmapSyntaxException(errMsg)
 
         for match in re.finditer(r"<loc>\s*([^<]+)", content or ""):
@@ -40,7 +40,7 @@ def parseSitemap(url, retVal=None):
             url = match.group(1).strip()
             if url.endswith(".xml") and "sitemap" in url.lower():
                 if kb.followSitemapRecursion is None:
-                    message = "sitemap recursion detected. Do you want to follow? [y/N] "
+                    message = "检测到 sitemap 递归。你想跟进吗？[y/N] "
                     kb.followSitemapRecursion = readInput(message, default='N', boolean=True)
                 if kb.followSitemapRecursion:
                     parseSitemap(url, retVal)
@@ -49,8 +49,8 @@ def parseSitemap(url, retVal=None):
 
     except KeyboardInterrupt:
         abortedFlag = True
-        warnMsg = "user aborted during sitemap parsing. sqlmap "
-        warnMsg += "will use partial list"
+        warnMsg = "用户在 sitemap 解析期间中止。sqlmap "
+        warnMsg += "将使用部分列表"
         logger.warning(warnMsg)
 
     return retVal

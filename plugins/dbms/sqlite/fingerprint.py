@@ -73,24 +73,24 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.SQLITE
+        infoMsg = "正在测试 %s" % DBMS.SQLITE
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("LAST_INSERT_ROWID()=LAST_INSERT_ROWID()")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.SQLITE
+            infoMsg = "正在确认 %s" % DBMS.SQLITE
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("SQLITE_VERSION()=SQLITE_VERSION()")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.SQLITE
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.SQLITE
                 logger.warning(warnMsg)
 
                 return False
             else:
-                infoMsg = "actively fingerprinting %s" % DBMS.SQLITE
+                infoMsg = "正在主动对 %s 进行指纹识别" % DBMS.SQLITE
                 logger.info(infoMsg)
 
                 result = inject.checkBooleanExpression("RANDOMBLOB(-1)>0")
@@ -103,7 +103,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.SQLITE
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.SQLITE
             logger.warning(warnMsg)
 
             return False

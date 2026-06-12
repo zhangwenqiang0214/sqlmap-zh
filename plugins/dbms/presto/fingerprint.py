@@ -65,19 +65,19 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.PRESTO
+        infoMsg = "正在测试 %s" % DBMS.PRESTO
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("TO_BASE64URL(NULL) IS NULL")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.PRESTO
+            infoMsg = "正在确认 %s" % DBMS.PRESTO
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("TO_HEX(FROM_HEX(NULL)) IS NULL")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.PRESTO
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.PRESTO
                 logger.warning(warnMsg)
 
                 return False
@@ -87,7 +87,7 @@ class Fingerprint(GenericFingerprint):
             if not conf.extensiveFp:
                 return True
 
-            infoMsg = "actively fingerprinting %s" % DBMS.PRESTO
+            infoMsg = "正在主动对 %s 进行指纹识别" % DBMS.PRESTO
             logger.info(infoMsg)
 
             # Reference: https://prestodb.io/docs/current/release/release-0.200.html
@@ -131,7 +131,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.PRESTO
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.PRESTO
             logger.warning(warnMsg)
 
             return False

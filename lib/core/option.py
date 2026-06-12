@@ -205,9 +205,9 @@ def _loadQueries():
     try:
         tree.parse(paths.QUERIES_XML)
     except Exception as ex:
-        errMsg = "something appears to be wrong with "
-        errMsg += "the file '%s' ('%s'). Please make " % (paths.QUERIES_XML, getSafeExString(ex))
-        errMsg += "sure that you haven't made any changes to it"
+        errMsg = "似乎出现了问题，关于 "
+        errMsg += "文件 '%s' ('%s')。请确保 " % (paths.QUERIES_XML, getSafeExString(ex))
+        errMsg += "确保你没有对其做任何更改"
         raise SqlmapInstallationException(errMsg)
 
     for node in tree.findall("*"):
@@ -225,11 +225,11 @@ def _setMultipleTargets():
     if not conf.logFile:
         return
 
-    debugMsg = "parsing targets list from '%s'" % conf.logFile
+    debugMsg = "正在从 '%s' 解析目标列表" % conf.logFile
     logger.debug(debugMsg)
 
     if not os.path.exists(conf.logFile):
-        errMsg = "the specified list of targets does not exist"
+        errMsg = "指定的目标列表不存在"
         raise SqlmapFilePathException(errMsg)
 
     if checkFile(conf.logFile, False):
@@ -256,16 +256,16 @@ def _setMultipleTargets():
                     seen.add(key)
 
     else:
-        errMsg = "the specified list of targets is not a file "
-        errMsg += "nor a directory"
+        errMsg = "指定的目标列表不是文件 "
+        errMsg += "也不是目录"
         raise SqlmapFilePathException(errMsg)
 
     updatedTargetsCount = len(kb.targets)
 
     if updatedTargetsCount > initialTargetsCount:
-        infoMsg = "sqlmap parsed %d " % (updatedTargetsCount - initialTargetsCount)
-        infoMsg += "(parameter unique) requests from the "
-        infoMsg += "targets list ready to be tested"
+        infoMsg = "sqlmap 解析了 %d " % (updatedTargetsCount - initialTargetsCount)
+        infoMsg += "(参数唯一) 请求来自 "
+        infoMsg += "目标列表已准备好进行测试"
         logger.info(infoMsg)
 
 def _adjustLoggingFormatter():
@@ -301,11 +301,11 @@ def _setRequestFromFile():
             seen = set()
 
             if not checkFile(requestFile, False):
-                errMsg = "specified HTTP request file '%s' " % requestFile
-                errMsg += "does not exist"
+                errMsg = "指定的 HTTP 请求文件 '%s' " % requestFile
+                errMsg += "不存在"
                 raise SqlmapFilePathException(errMsg)
 
-            infoMsg = "parsing HTTP request from '%s'" % requestFile
+            infoMsg = "正在从 '%s' 解析 HTTP 请求" % requestFile
             logger.info(infoMsg)
 
             for target in parseRequestFile(requestFile):
@@ -317,27 +317,27 @@ def _setRequestFromFile():
                     seen.add(url)
 
             if url is None:
-                errMsg = "specified file '%s' " % requestFile
-                errMsg += "does not contain a usable HTTP request (with parameters)"
+                errMsg = "指定的文件 '%s' " % requestFile
+                errMsg += "不包含可用的 HTTP 请求（带参数）"
                 raise SqlmapDataException(errMsg)
 
     if conf.secondReq:
         conf.secondReq = safeExpandUser(conf.secondReq)
 
         if not checkFile(conf.secondReq, False):
-            errMsg = "specified second-order HTTP request file '%s' " % conf.secondReq
-            errMsg += "does not exist"
+            errMsg = "指定的二阶 HTTP 请求文件 '%s' " % conf.secondReq
+            errMsg += "不存在"
             raise SqlmapFilePathException(errMsg)
 
-        infoMsg = "parsing second-order HTTP request from '%s'" % conf.secondReq
+        infoMsg = "正在从 '%s' 解析二阶 HTTP 请求" % conf.secondReq
         logger.info(infoMsg)
 
         try:
             target = next(parseRequestFile(conf.secondReq, False))
             kb.secondReq = target
         except StopIteration:
-            errMsg = "specified second-order HTTP request file '%s' " % conf.secondReq
-            errMsg += "does not contain a valid HTTP request"
+            errMsg = "指定的二阶 HTTP 请求文件 '%s' " % conf.secondReq
+            errMsg += "不包含有效的 HTTP 请求"
             raise SqlmapDataException(errMsg)
 
 def _setCrawler():
@@ -366,8 +366,8 @@ def _doSearch():
         links = search(conf.googleDork)
 
         if not links:
-            errMsg = "unable to find results for your "
-            errMsg += "search dork expression"
+            errMsg = "无法找到结果，针对你的 "
+            errMsg += "搜索 dork 表达式"
             raise SqlmapGenericException(errMsg)
 
         for link in links:
@@ -376,7 +376,7 @@ def _doSearch():
                 kb.targets.add((link, conf.method, conf.data, conf.cookie, None))
             elif re.search(URI_INJECTABLE_REGEX, link, re.I):
                 if kb.data.onlyGETs is None and conf.data is None and not conf.googleDork:
-                    message = "do you want to scan only results containing GET parameters? [Y/n] "
+                    message = "你只想扫描包含 GET 参数的结果吗？[Y/n] "
                     kb.data.onlyGETs = readInput(message, default='Y', boolean=True)
                 if not kb.data.onlyGETs or conf.googleDork:
                     kb.targets.add((link, conf.method, conf.data, conf.cookie, None))
@@ -387,8 +387,8 @@ def _doSearch():
         links = retrieve()
 
         if kb.targets:
-            infoMsg = "found %d results for your " % len(links)
-            infoMsg += "search dork expression"
+            infoMsg = "找到 %d 个结果，针对你的 " % len(links)
+            infoMsg += "搜索 dork 表达式"
 
             if not conf.forms:
                 infoMsg += ", "
@@ -398,16 +398,16 @@ def _doSearch():
                 else:
                     infoMsg += "%d " % len(kb.targets)
 
-                infoMsg += "of them are testable targets"
+                infoMsg += "其中是可测试的目标 "
 
             logger.info(infoMsg)
             break
 
         else:
-            message = "found %d results " % len(links)
-            message += "for your search dork expression, but none of them "
-            message += "have GET parameters to test for SQL injection. "
-            message += "Do you want to skip to the next result page? [Y/n]"
+            message = "找到 %d 个结果 " % len(links)
+            message += "针对你的搜索 dork 表达式，但它们都没有 "
+            message += "GET 参数可用于测试 SQL 注入。 "
+            message += "你想跳到下一个结果页吗？[Y/n]"
 
             if not readInput(message, default='Y', boolean=True):
                 raise SqlmapSilentQuitException
@@ -419,7 +419,7 @@ def _setStdinPipeTargets():
         return
 
     if isinstance(conf.stdinPipe, _collections.Iterable):
-        infoMsg = "using 'STDIN' for parsing targets list"
+        infoMsg = "正在使用 'STDIN' 解析目标列表"
         logger.info(infoMsg)
 
         class _(object):
@@ -458,12 +458,12 @@ def _setBulkMultipleTargets():
 
     conf.bulkFile = safeExpandUser(conf.bulkFile)
 
-    infoMsg = "parsing multiple targets list from '%s'" % conf.bulkFile
+    infoMsg = "正在从 '%s' 解析多目标列表" % conf.bulkFile
     logger.info(infoMsg)
 
     if not checkFile(conf.bulkFile, False):
-        errMsg = "the specified bulk file "
-        errMsg += "does not exist"
+        errMsg = "指定的批量文件 "
+        errMsg += "不存在"
         raise SqlmapFilePathException(errMsg)
 
     found = False
@@ -476,7 +476,7 @@ def _setBulkMultipleTargets():
             kb.targets.add((line.strip(), conf.method, conf.data, conf.cookie, None))
 
     if not found and not conf.forms and not conf.crawlDepth:
-        warnMsg = "no usable links found (with GET parameters)"
+        warnMsg = "未找到可用的链接（带 GET 参数）"
         logger.warning(warnMsg)
 
 def _findPageForms():
@@ -487,7 +487,7 @@ def _findPageForms():
         return
 
     found = False
-    infoMsg = "searching for forms"
+    infoMsg = "正在搜索表单"
     logger.info(infoMsg)
 
     if not any((conf.bulkFile, conf.googleDork)):
@@ -520,11 +520,11 @@ def _findPageForms():
             except KeyboardInterrupt:
                 break
             except Exception as ex:
-                errMsg = "problem occurred while searching for forms at '%s' ('%s')" % (target, getSafeExString(ex))
+                errMsg = "在 '%s' 搜索表单时发生问题 ('%s')" % (target, getSafeExString(ex))
                 logger.error(errMsg)
 
     if not found:
-        warnMsg = "no forms found"
+        warnMsg = "未找到表单"
         logger.warning(warnMsg)
 
 def _setDBMSAuthentication():
@@ -536,14 +536,14 @@ def _setDBMSAuthentication():
     if not conf.dbmsCred:
         return
 
-    debugMsg = "setting the DBMS authentication credentials"
+    debugMsg = "正在设置 DBMS 认证凭据"
     logger.debug(debugMsg)
 
     match = re.search(r"^(.+?):(.*?)$", conf.dbmsCred)
 
     if not match:
-        errMsg = "DBMS authentication credentials value must be in format "
-        errMsg += "username:password"
+        errMsg = "DBMS 认证凭据值必须为以下格式 "
+        errMsg += "用户名:口令"
         raise SqlmapSyntaxException(errMsg)
 
     conf.dbmsUsername = match.group(1)
@@ -553,7 +553,7 @@ def _setMetasploit():
     if not conf.osPwn and not conf.osSmb and not conf.osBof:
         return
 
-    debugMsg = "setting the takeover out-of-band functionality"
+    debugMsg = "正在设置接管带外功能"
     logger.debug(debugMsg)
 
     msfEnvPathExists = False
@@ -562,9 +562,9 @@ def _setMetasploit():
         try:
             __import__("win32file")
         except ImportError:
-            errMsg = "sqlmap requires third-party module 'pywin32' "
-            errMsg += "in order to use Metasploit functionalities on "
-            errMsg += "Windows. You can download it from "
+            errMsg = "sqlmap 需要第三方模块 'pywin32' "
+            errMsg += "以便使用 Metasploit 功能，平台 "
+            errMsg += "Windows。你可以从 "
             errMsg += "'https://github.com/mhammond/pywin32'"
             raise SqlmapMissingDependence(errMsg)
 
@@ -578,10 +578,10 @@ def _setMetasploit():
         isAdmin = runningAsAdmin()
 
         if not isAdmin:
-            errMsg = "you need to run sqlmap as an administrator "
-            errMsg += "if you want to perform a SMB relay attack because "
-            errMsg += "it will need to listen on a user-specified SMB "
-            errMsg += "TCP port for incoming connection attempts"
+            errMsg = "你需要以管理员身份运行 sqlmap "
+            errMsg += "如果你想执行 SMB 中继攻击，因为 "
+            errMsg += "它需要监听用户指定的 SMB "
+            errMsg += "用于接收连接尝试的 TCP 端口"
             raise SqlmapMissingPrivileges(errMsg)
 
     if conf.msfPath:
@@ -599,25 +599,25 @@ def _setMetasploit():
                 break
 
         if msfEnvPathExists:
-            debugMsg = "provided Metasploit Framework path "
-            debugMsg += "'%s' is valid" % conf.msfPath
+            debugMsg = "所提供的 Metasploit Framework 路径 "
+            debugMsg += "'%s' 有效" % conf.msfPath
             logger.debug(debugMsg)
         else:
-            warnMsg = "the provided Metasploit Framework path "
-            warnMsg += "'%s' is not valid. The cause could " % conf.msfPath
-            warnMsg += "be that the path does not exists or that one "
-            warnMsg += "or more of the needed Metasploit executables "
-            warnMsg += "within msfcli, msfconsole, msfencode and "
-            warnMsg += "msfpayload do not exist"
+            warnMsg = "所提供的 Metasploit Framework 路径 "
+            warnMsg += "'%s' 无效。原因可能 " % conf.msfPath
+            warnMsg += "是路径不存在，或者 "
+            warnMsg += "或更多所需的 Metasploit 可执行文件 "
+            warnMsg += "在 msfcli、msfconsole、msfencode 和 "
+            warnMsg += "msfpayload 不存在"
             logger.warning(warnMsg)
     else:
-        warnMsg = "you did not provide the local path where Metasploit "
-        warnMsg += "Framework is installed"
+        warnMsg = "你没有提供 Metasploit "
+        warnMsg += "框架已安装"
         logger.warning(warnMsg)
 
     if not msfEnvPathExists:
-        warnMsg = "sqlmap is going to look for Metasploit Framework "
-        warnMsg += "installation inside the environment path(s)"
+        warnMsg = "sqlmap 将查找 Metasploit Framework "
+        warnMsg += "在环境路径中安装"
         logger.warning(warnMsg)
 
         envPaths = os.environ.get("PATH", "").split(";" if IS_WIN else ":")
@@ -635,8 +635,8 @@ def _setMetasploit():
                     msfEnvPathExists = False
 
                 if msfEnvPathExists:
-                    infoMsg = "Metasploit Framework has been found "
-                    infoMsg += "installed in the '%s' path" % envPath
+                    infoMsg = "已找到 Metasploit Framework "
+                    infoMsg += "安装在 '%s' 路径中" % envPath
                     logger.info(infoMsg)
 
                     conf.msfPath = envPath
@@ -644,24 +644,24 @@ def _setMetasploit():
                     break
 
     if not msfEnvPathExists:
-        errMsg = "unable to locate Metasploit Framework installation. "
-        errMsg += "You can get it at 'https://www.metasploit.com/download/'"
+        errMsg = "无法定位 Metasploit Framework 的安装。 "
+        errMsg += "你可以从 'https://www.metasploit.com/download/' 获取"
         raise SqlmapFilePathException(errMsg)
 
 def _setWriteFile():
     if not conf.fileWrite:
         return
 
-    debugMsg = "setting the write file functionality"
+    debugMsg = "正在设置文件写入功能"
     logger.debug(debugMsg)
 
     if not os.path.exists(conf.fileWrite):
-        errMsg = "the provided local file '%s' does not exist" % conf.fileWrite
+        errMsg = "所提供的本地文件 '%s' 不存在" % conf.fileWrite
         raise SqlmapFilePathException(errMsg)
 
     if not conf.fileDest:
-        errMsg = "you did not provide the back-end DBMS absolute path "
-        errMsg += "where you want to write the local file '%s'" % conf.fileWrite
+        errMsg = "你没有提供后端 DBMS 的绝对路径 "
+        errMsg += "你想写入本地文件 '%s' 的位置" % conf.fileWrite
         raise SqlmapMissingMandatoryOptionException(errMsg)
 
     conf.fileWriteType = getFileType(conf.fileWrite)
@@ -675,16 +675,16 @@ def _setOS():
         return
 
     if conf.os.lower() not in SUPPORTED_OS:
-        errMsg = "you provided an unsupported back-end DBMS operating "
-        errMsg += "system. The supported DBMS operating systems for OS "
-        errMsg += "and file system access are %s. " % ', '.join([o.capitalize() for o in SUPPORTED_OS])
-        errMsg += "If you do not know the back-end DBMS underlying OS, "
-        errMsg += "do not provide it and sqlmap will fingerprint it for "
-        errMsg += "you."
+        errMsg = "你提供了不受支持的后端 DBMS 操作 "
+        errMsg += "系统。用于 OS "
+        errMsg += "以及文件系统访问为 %s。 " % ', '.join([o.capitalize() for o in SUPPORTED_OS])
+        errMsg += "如果你不知道后端 DBMS 所在的操作系统，"
+        errMsg += "不要提供它，sqlmap 将为 "
+        errMsg += "你。"
         raise SqlmapUnsupportedDBMSException(errMsg)
 
-    debugMsg = "forcing back-end DBMS operating system to user defined "
-    debugMsg += "value '%s'" % conf.os
+    debugMsg = "将后端 DBMS 操作系统强制设为用户自定义 "
+    debugMsg += "值 '%s'" % conf.os
     logger.debug(debugMsg)
 
     Backend.setOs(conf.os)
@@ -698,9 +698,9 @@ def _setTechnique():
 
         for letter in conf.technique.upper():
             if letter not in validLetters:
-                errMsg = "value for --technique must be a string composed "
-                errMsg += "by the letters %s. Refer to the " % ", ".join(validLetters)
-                errMsg += "user's manual for details"
+                errMsg = "--technique 的值必须为一个由以下字符组成的字符串 "
+                errMsg += "由字母 %s 表示。请参阅 " % ", ".join(validLetters)
+                errMsg += "用户手册以获取详情"
                 raise SqlmapSyntaxException(errMsg)
 
             for validTech, validInt in validTechniques:
@@ -718,7 +718,7 @@ def _setDBMS():
     if not conf.dbms:
         return
 
-    debugMsg = "forcing back-end DBMS to user defined value"
+    debugMsg = "将后端 DBMS 强制设为用户自定义值"
     logger.debug(debugMsg)
 
     conf.dbms = conf.dbms.lower()
@@ -729,10 +729,10 @@ def _setDBMS():
         Backend.setVersion(regex.group(2))
 
     if conf.dbms not in SUPPORTED_DBMS:
-        errMsg = "you provided an unsupported back-end database management "
-        errMsg += "system. Supported DBMSes are as follows: %s. " % ', '.join(sorted((_ for _ in (list(DBMS_DICT) + getPublicTypeMembers(FORK, True))), key=str.lower))
-        errMsg += "If you do not know the back-end DBMS, do not provide "
-        errMsg += "it and sqlmap will fingerprint it for you."
+        errMsg = "你提供了不受支持的后端数据库管理 "
+        errMsg += "系统。支持的 DBMS 如下: %s。 " % ', '.join(sorted((_ for _ in (list(DBMS_DICT) + getPublicTypeMembers(FORK, True))), key=str.lower))
+        errMsg += "如果你不知道后端 DBMS，请不要提供 "
+        errMsg += "它，sqlmap 将为你进行指纹识别。"
         raise SqlmapUnsupportedDBMSException(errMsg)
 
     for dbms, aliases in DBMS_ALIASES:
@@ -747,7 +747,7 @@ def _listTamperingFunctions():
     """
 
     if conf.listTampers:
-        infoMsg = "listing available tamper scripts\n"
+        infoMsg = "正在列出可用的 tamper 脚本\n"
         logger.info(infoMsg)
 
         for script in sorted(glob.glob(os.path.join(paths.SQLMAP_TAMPER_PATH, "*.py"))):
@@ -782,25 +782,25 @@ def _setTamperingFunctions():
                     script = os.path.join(path, script if script.endswith(".py") else "%s.py" % script)
 
                 elif not os.path.exists(script):
-                    errMsg = "tamper script '%s' does not exist" % script
+                    errMsg = "tamper 脚本 '%s' 不存在" % script
                     raise SqlmapFilePathException(errMsg)
 
                 elif not script.endswith(".py"):
-                    errMsg = "tamper script '%s' should have an extension '.py'" % script
+                    errMsg = "tamper 脚本 '%s' 的扩展名应为 '.py'" % script
                     raise SqlmapSyntaxException(errMsg)
             except UnicodeDecodeError:
-                errMsg = "invalid character provided in option '--tamper'"
+                errMsg = "选项 '--tamper' 中提供了无效字符"
                 raise SqlmapSyntaxException(errMsg)
 
             dirname, filename = os.path.split(script)
             dirname = os.path.abspath(dirname)
 
-            infoMsg = "loading tamper module '%s'" % filename[:-3]
+            infoMsg = "正在加载 tamper 模块 '%s'" % filename[:-3]
             logger.info(infoMsg)
 
             if not os.path.exists(os.path.join(dirname, "__init__.py")):
-                errMsg = "make sure that there is an empty file '__init__.py' "
-                errMsg += "inside of tamper scripts directory '%s'" % dirname
+                errMsg = "确保存在一个空文件 '__init__.py' "
+                errMsg += "在 tamper 脚本目录 '%s' 内" % dirname
                 raise SqlmapGenericException(errMsg)
 
             if dirname not in sys.path:
@@ -821,9 +821,9 @@ def _setTamperingFunctions():
                     function.__name__ = module.__name__
 
                     if check_priority and priority > last_priority:
-                        message = "it appears that you might have mixed "
-                        message += "the order of tamper scripts. "
-                        message += "Do you want to auto resolve this? [Y/n/q] "
+                        message = "你似乎可能弄混了 "
+                        message += "tamper 脚本的顺序。 "
+                        message += "你想自动解决这个问题吗？[Y/n/q] "
                         choice = readInput(message, default='Y').upper()
 
                         if choice == 'N':
@@ -843,18 +843,18 @@ def _setTamperingFunctions():
                     try:
                         function()
                     except Exception as ex:
-                        errMsg = "error occurred while checking dependencies "
-                        errMsg += "for tamper module '%s' ('%s')" % (getUnicode(filename[:-3]), getSafeExString(ex))
+                        errMsg = "检查依赖时发生错误 "
+                        errMsg += "针对 tamper 模块 '%s' ('%s')" % (getUnicode(filename[:-3]), getSafeExString(ex))
                         raise SqlmapGenericException(errMsg)
 
             if not found:
-                errMsg = "missing function 'tamper(payload, **kwargs)' "
-                errMsg += "in tamper script '%s'" % script
+                errMsg = "缺少函数 'tamper(payload, **kwargs)' "
+                errMsg += "位于 tamper 脚本 '%s' 中" % script
                 raise SqlmapGenericException(errMsg)
 
         if kb.tamperFunctions and len(kb.tamperFunctions) > 3:
-            warnMsg = "using too many tamper scripts is usually not "
-            warnMsg += "a good idea"
+            warnMsg = "使用过多 tamper 脚本通常不 "
+            warnMsg += "一个好主意"
             logger.warning(warnMsg)
 
         if resolve_priorities and priorities:
@@ -881,25 +881,25 @@ def _setPreprocessFunctions():
                     continue
 
                 if not os.path.exists(script):
-                    errMsg = "preprocess script '%s' does not exist" % script
+                    errMsg = "预处理脚本 '%s' 不存在" % script
                     raise SqlmapFilePathException(errMsg)
 
                 elif not script.endswith(".py"):
-                    errMsg = "preprocess script '%s' should have an extension '.py'" % script
+                    errMsg = "预处理脚本 '%s' 的扩展名应为 '.py'" % script
                     raise SqlmapSyntaxException(errMsg)
             except UnicodeDecodeError:
-                errMsg = "invalid character provided in option '--preprocess'"
+                errMsg = "选项 '--preprocess' 中提供了无效字符"
                 raise SqlmapSyntaxException(errMsg)
 
             dirname, filename = os.path.split(script)
             dirname = os.path.abspath(dirname)
 
-            infoMsg = "loading preprocess module '%s'" % filename[:-3]
+            infoMsg = "正在加载预处理模块 '%s'" % filename[:-3]
             logger.info(infoMsg)
 
             if not os.path.exists(os.path.join(dirname, "__init__.py")):
-                errMsg = "make sure that there is an empty file '__init__.py' "
-                errMsg += "inside of preprocess scripts directory '%s'" % dirname
+                errMsg = "确保存在一个空文件 '__init__.py' "
+                errMsg += "在预处理脚本目录 '%s' 内" % dirname
                 raise SqlmapGenericException(errMsg)
 
             if dirname not in sys.path:
@@ -923,8 +923,8 @@ def _setPreprocessFunctions():
                     pass
 
             if not found:
-                errMsg = "missing function 'preprocess(req)' "
-                errMsg += "in preprocess script '%s'" % script
+                errMsg = "缺少函数 'preprocess(req)' "
+                errMsg += "位于预处理脚本 '%s' 中" % script
                 raise SqlmapGenericException(errMsg)
             else:
                 try:
@@ -941,10 +941,10 @@ def _setPreprocessFunctions():
                     openFile(filename, "w+b").write("#!/usr/bin/env\n\ndef preprocess(req):\n    pass\n")
                     openFile(os.path.join(os.path.dirname(filename), "__init__.py"), "w+b").write("pass")
 
-                    errMsg = "function 'preprocess(req)' "
-                    errMsg += "in preprocess script '%s' " % script
-                    errMsg += "had issues in a test run ('%s'). " % getSafeExString(ex)
-                    errMsg += "You can find a template script at '%s'" % filename
+                    errMsg = "函数 'preprocess(req)' "
+                    errMsg += "位于预处理脚本 '%s' 中 " % script
+                    errMsg += "在测试运行中出现问题 ('%s')。 " % getSafeExString(ex)
+                    errMsg += "你可以在 '%s' 找到模板脚本" % filename
                     raise SqlmapGenericException(errMsg)
 
 def _setPostprocessFunctions():
@@ -964,25 +964,25 @@ def _setPostprocessFunctions():
                     continue
 
                 if not os.path.exists(script):
-                    errMsg = "postprocess script '%s' does not exist" % script
+                    errMsg = "后处理脚本 '%s' 不存在" % script
                     raise SqlmapFilePathException(errMsg)
 
                 elif not script.endswith(".py"):
-                    errMsg = "postprocess script '%s' should have an extension '.py'" % script
+                    errMsg = "后处理脚本 '%s' 的扩展名应为 '.py'" % script
                     raise SqlmapSyntaxException(errMsg)
             except UnicodeDecodeError:
-                errMsg = "invalid character provided in option '--postprocess'"
+                errMsg = "选项 '--postprocess' 中提供了无效字符"
                 raise SqlmapSyntaxException(errMsg)
 
             dirname, filename = os.path.split(script)
             dirname = os.path.abspath(dirname)
 
-            infoMsg = "loading postprocess module '%s'" % filename[:-3]
+            infoMsg = "正在加载后处理模块 '%s'" % filename[:-3]
             logger.info(infoMsg)
 
             if not os.path.exists(os.path.join(dirname, "__init__.py")):
-                errMsg = "make sure that there is an empty file '__init__.py' "
-                errMsg += "inside of postprocess scripts directory '%s'" % dirname
+                errMsg = "确保存在一个空文件 '__init__.py' "
+                errMsg += "在后处理脚本目录 '%s' 内" % dirname
                 raise SqlmapGenericException(errMsg)
 
             if dirname not in sys.path:
@@ -1003,8 +1003,8 @@ def _setPostprocessFunctions():
                     break
 
             if not found:
-                errMsg = "missing function 'postprocess(page, headers=None, code=None)' "
-                errMsg += "in postprocess script '%s'" % script
+                errMsg = "缺少函数 'postprocess(page, headers=None, code=None)' "
+                errMsg += "位于后处理脚本 '%s' 中" % script
                 raise SqlmapGenericException(errMsg)
             else:
                 try:
@@ -1016,10 +1016,10 @@ def _setPostprocessFunctions():
                     openFile(filename, "w+b").write("#!/usr/bin/env\n\ndef postprocess(page, headers=None, code=None):\n    return page, headers, code\n")
                     openFile(os.path.join(os.path.dirname(filename), "__init__.py"), "w+b").write("pass")
 
-                    errMsg = "function 'postprocess(page, headers=None, code=None)' "
-                    errMsg += "in postprocess script '%s' " % script
-                    errMsg += "should return a tuple '(page, headers, code)' "
-                    errMsg += "(Note: find template script at '%s')" % filename
+                    errMsg = "函数 'postprocess(page, headers=None, code=None)' "
+                    errMsg += "位于后处理脚本 '%s' 中 " % script
+                    errMsg += "应返回一个元组 '(page, headers, code)' "
+                    errMsg += "(注意: 模板脚本位于 '%s')" % filename
                     raise SqlmapGenericException(errMsg)
 
 def _setThreads():
@@ -1111,7 +1111,7 @@ def _setHTTPHandlers():
             conf.proxyList = conf.proxyList[1:] + conf.proxyList[:1]
 
             if len(conf.proxyList) > 1:
-                infoMsg = "loading proxy '%s' from a supplied proxy list file" % conf.proxy
+                infoMsg = "正在从所提供的代理列表文件加载代理 '%s'" % conf.proxy
                 logger.info(infoMsg)
 
         elif not conf.proxy:
@@ -1119,13 +1119,13 @@ def _setHTTPHandlers():
                 proxyHandler.proxies = {}
 
         if conf.proxy:
-            debugMsg = "setting the HTTP/SOCKS proxy for all HTTP requests"
+            debugMsg = "正在为所有 HTTP 请求设置 HTTP/SOCKS 代理"
             logger.debug(debugMsg)
 
             try:
                 _ = _urllib.parse.urlsplit(conf.proxy)
             except Exception as ex:
-                errMsg = "invalid proxy address '%s' ('%s')" % (conf.proxy, getSafeExString(ex))
+                errMsg = "无效的代理地址 '%s' ('%s')" % (conf.proxy, getSafeExString(ex))
                 raise SqlmapSyntaxException(errMsg)
 
             hostnamePort = _.netloc.rsplit(":", 1)
@@ -1143,14 +1143,14 @@ def _setHTTPHandlers():
                     pass  # drops into the next check block
 
             if not all((scheme, hasattr(PROXY_TYPE, scheme), hostname, port)):
-                errMsg = "proxy value must be in format '(%s)://address:port'" % "|".join(_[0].lower() for _ in getPublicTypeMembers(PROXY_TYPE))
+                errMsg = "代理值必须为格式 '(%s)://address:port'" % "|".join(_[0].lower() for _ in getPublicTypeMembers(PROXY_TYPE))
                 raise SqlmapSyntaxException(errMsg)
 
             if conf.proxyCred:
                 _ = re.search(r"\A(.*?):(.*?)\Z", conf.proxyCred)
                 if not _:
-                    errMsg = "proxy authentication credentials "
-                    errMsg += "value must be in format username:password"
+                    errMsg = "代理认证凭据 "
+                    errMsg += "值必须为格式 username:password"
                     raise SqlmapSyntaxException(errMsg)
                 else:
                     username = _.group(1)
@@ -1160,7 +1160,7 @@ def _setHTTPHandlers():
                 proxyHandler.proxies = {}
 
                 if scheme == PROXY_TYPE.SOCKS4:
-                    warnMsg = "SOCKS4 does not support resolving (DNS) names (i.e. causing DNS leakage)"
+                    warnMsg = "SOCKS4 不支持解析（DNS）名称（即会导致 DNS 泄露）"
                     singleTimeWarnMessage(warnMsg)
 
                 socks.setdefaultproxy(socks.PROXY_TYPE_SOCKS5 if scheme == PROXY_TYPE.SOCKS5 else socks.PROXY_TYPE_SOCKS4, hostname, port, username=username, password=password)
@@ -1184,7 +1184,7 @@ def _setHTTPHandlers():
                 if hasattr(proxyHandler, "%s_open" % _):
                     delattr(proxyHandler, "%s_open" % _)
 
-        debugMsg = "creating HTTP requests opener object"
+        debugMsg = "正在创建 HTTP 请求 opener 对象"
         logger.debug(debugMsg)
 
         handlers = filterNone([multipartPostHandler, proxyHandler if proxyHandler.proxies else None, authHandler, redirectHandler, rangeHandler, chunkedHandler if conf.chunked else None, httpsHandler])
@@ -1200,14 +1200,14 @@ def _setHTTPHandlers():
 
         # Reference: http://www.w3.org/Protocols/rfc2616/rfc2616-sec8.html
         if conf.keepAlive:
-            warnMsg = "persistent HTTP(s) connections, Keep-Alive, has "
-            warnMsg += "been disabled because of its incompatibility "
+            warnMsg = "持久 HTTP(s) 连接（Keep-Alive）已 "
+            warnMsg += "已被禁用，因为它不兼容 "
 
             if conf.proxy:
-                warnMsg += "with HTTP(s) proxy"
+                warnMsg += "使用 HTTP(s) 代理"
                 logger.warning(warnMsg)
             elif conf.authType:
-                warnMsg += "with authentication methods"
+                warnMsg += "使用认证方法"
                 logger.warning(warnMsg)
             else:
                 handlers.append(keepAliveHandler)
@@ -1262,7 +1262,7 @@ def _setSafeVisit():
             else:
                 kb.safeReq.post = None
         else:
-            errMsg = "invalid format of a safe request file"
+            errMsg = "安全请求文件格式无效"
             raise SqlmapSyntaxException(errMsg)
     else:
         if not re.search(r"(?i)\Ahttp[s]*://", conf.safeUrl):
@@ -1272,7 +1272,7 @@ def _setSafeVisit():
                 conf.safeUrl = "http://%s" % conf.safeUrl
 
     if (conf.safeFreq or 0) <= 0:
-        errMsg = "please provide a valid value (>0) for safe frequency ('--safe-freq') while using safe visit features"
+        errMsg = "使用安全访问功能时，请为安全频率 ('--safe-freq') 提供有效值 (>0)"
         raise SqlmapSyntaxException(errMsg)
 
 def _setPrefixSuffix():
@@ -1328,40 +1328,40 @@ def _setHTTPAuthentication():
         conf.authType = AUTH_TYPE.PKI
 
     elif conf.authType and not conf.authCred and not conf.authFile:
-        errMsg = "you specified the HTTP authentication type, but "
-        errMsg += "did not provide the credentials"
+        errMsg = "你指定了 HTTP 认证类型，但 "
+        errMsg += "未提供凭据"
         raise SqlmapSyntaxException(errMsg)
 
     elif not conf.authType and conf.authCred:
-        errMsg = "you specified the HTTP authentication credentials, "
-        errMsg += "but did not provide the type (e.g. --auth-type=\"basic\")"
+        errMsg = "你指定了 HTTP 认证凭据，"
+        errMsg += "但未提供类型 (例如 --auth-type=\"basic\")"
         raise SqlmapSyntaxException(errMsg)
 
     elif (conf.authType or "").lower() not in (AUTH_TYPE.BASIC, AUTH_TYPE.DIGEST, AUTH_TYPE.BEARER, AUTH_TYPE.NTLM, AUTH_TYPE.PKI):
-        errMsg = "HTTP authentication type value must be "
+        errMsg = "HTTP 认证类型值必须为 "
         errMsg += "Basic, Digest, Bearer, NTLM or PKI"
         raise SqlmapSyntaxException(errMsg)
 
     if not conf.authFile:
-        debugMsg = "setting the HTTP authentication type and credentials"
+        debugMsg = "正在设置 HTTP 认证类型和凭据"
         logger.debug(debugMsg)
 
         authType = conf.authType.lower()
 
         if authType in (AUTH_TYPE.BASIC, AUTH_TYPE.DIGEST):
             regExp = "^(.*?):(.*?)$"
-            errMsg = "HTTP %s authentication credentials " % authType
-            errMsg += "value must be in format 'username:password'"
+            errMsg = "HTTP %s 认证凭据 " % authType
+            errMsg += "值必须为格式 'username:password'"
         elif authType == AUTH_TYPE.BEARER:
             conf.httpHeaders.append((HTTP_HEADER.AUTHORIZATION, "Bearer %s" % conf.authCred.strip()))
             return
         elif authType == AUTH_TYPE.NTLM:
             regExp = "^(.*\\\\.*):(.*?)$"
-            errMsg = "HTTP NTLM authentication credentials value must "
-            errMsg += "be in format 'DOMAIN\\username:password'"
+            errMsg = "HTTP NTLM 认证凭据值必须 "
+            errMsg += "格式为 'DOMAIN\\username:password'"
         elif authType == AUTH_TYPE.PKI:
-            errMsg = "HTTP PKI authentication require "
-            errMsg += "usage of option `--auth-file`"
+            errMsg = "HTTP PKI 认证需要 "
+            errMsg += "使用选项 `--auth-file`"
             raise SqlmapSyntaxException(errMsg)
 
         aCredRegExp = re.search(regExp, conf.authCred)
@@ -1386,14 +1386,14 @@ def _setHTTPAuthentication():
             try:
                 from ntlm import HTTPNtlmAuthHandler
             except ImportError:
-                errMsg = "sqlmap requires Python NTLM third-party library "
-                errMsg += "in order to authenticate via NTLM. Download from "
+                errMsg = "sqlmap 需要 Python NTLM 第三方库 "
+                errMsg += "以便通过 NTLM 进行认证。下载地址 "
                 errMsg += "'https://github.com/mullender/python-ntlm'"
                 raise SqlmapMissingDependence(errMsg)
 
             authHandler = HTTPNtlmAuthHandler.HTTPNtlmAuthHandler(kb.passwordMgr)
     else:
-        debugMsg = "setting the HTTP(s) authentication PEM private key"
+        debugMsg = "正在设置 HTTP(s) 认证 PEM 私钥"
         logger.debug(debugMsg)
 
         _ = safeExpandUser(conf.authFile)
@@ -1402,7 +1402,7 @@ def _setHTTPAuthentication():
 
 def _setHTTPExtraHeaders():
     if conf.headers:
-        debugMsg = "setting extra HTTP headers"
+        debugMsg = "正在设置额外的 HTTP 头部"
         logger.debug(debugMsg)
 
         conf.headers = conf.headers.split("\n") if "\n" in conf.headers else conf.headers.split("\\n")
@@ -1420,7 +1420,7 @@ def _setHTTPExtraHeaders():
                 checkFile(headerValue[1:])
                 kb.headersFile = headerValue[1:]
             else:
-                errMsg = "invalid header value: %s. Valid header format is 'name:value'" % repr(headerValue).lstrip('u')
+                errMsg = "无效的头部值: %s。有效的头部格式为 'name:value'" % repr(headerValue).lstrip('u')
                 raise SqlmapSyntaxException(errMsg)
 
     elif not conf.requestFile and len(conf.httpHeaders or []) < 2:
@@ -1442,7 +1442,7 @@ def _setHTTPUserAgent():
           file choosed as user option
     """
 
-    debugMsg = "setting the HTTP User-Agent header"
+    debugMsg = "正在设置 HTTP User-Agent 头"
     logger.debug(debugMsg)
 
     if conf.mobile:
@@ -1450,8 +1450,8 @@ def _setHTTPUserAgent():
             _ = random.sample([_[1] for _ in getPublicTypeMembers(MOBILES, True)], 1)[0]
             conf.httpHeaders.append((HTTP_HEADER.USER_AGENT, _))
         else:
-            message = "which smartphone do you want sqlmap to imitate "
-            message += "through HTTP User-Agent header?\n"
+            message = "你想让 sqlmap 模拟哪款智能手机 "
+            message += "通过 HTTP User-Agent 头部？\n"
             items = sorted(getPublicTypeMembers(MOBILES, True))
 
             for count in xrange(len(items)):
@@ -1484,8 +1484,8 @@ def _setHTTPUserAgent():
     else:
         userAgent = fetchRandomAgent()
 
-        infoMsg = "fetched random HTTP User-Agent header value '%s' from " % userAgent
-        infoMsg += "file '%s'" % paths.USER_AGENTS
+        infoMsg = "已获取随机 HTTP User-Agent 头值 '%s'，来源 " % userAgent
+        infoMsg += "文件 '%s'" % paths.USER_AGENTS
         logger.info(infoMsg)
 
         conf.httpHeaders.append((HTTP_HEADER.USER_AGENT, userAgent))
@@ -1496,7 +1496,7 @@ def _setHTTPReferer():
     """
 
     if conf.referer:
-        debugMsg = "setting the HTTP Referer header"
+        debugMsg = "正在设置 HTTP Referer 头"
         logger.debug(debugMsg)
 
         conf.httpHeaders.append((HTTP_HEADER.REFERER, conf.referer))
@@ -1507,7 +1507,7 @@ def _setHTTPHost():
     """
 
     if conf.host:
-        debugMsg = "setting the HTTP Host header"
+        debugMsg = "正在设置 HTTP Host 头"
         logger.debug(debugMsg)
 
         conf.httpHeaders.append((HTTP_HEADER.HOST, conf.host))
@@ -1518,7 +1518,7 @@ def _setHTTPCookies():
     """
 
     if conf.cookie:
-        debugMsg = "setting the HTTP Cookie header"
+        debugMsg = "正在设置 HTTP Cookie 头"
         logger.debug(debugMsg)
 
         conf.httpHeaders.append((HTTP_HEADER.COOKIE, conf.cookie))
@@ -1532,8 +1532,8 @@ def _setHostname():
         try:
             conf.hostname = _urllib.parse.urlsplit(conf.url).netloc.split(':')[0]
         except ValueError as ex:
-            errMsg = "problem occurred while "
-            errMsg += "parsing an URL '%s' ('%s')" % (conf.url, getSafeExString(ex))
+            errMsg = "发生问题，当 "
+            errMsg += "正在解析 URL '%s' ('%s')" % (conf.url, getSafeExString(ex))
             raise SqlmapDataException(errMsg)
 
 def _setHTTPTimeout():
@@ -1542,14 +1542,14 @@ def _setHTTPTimeout():
     """
 
     if conf.timeout:
-        debugMsg = "setting the HTTP timeout"
+        debugMsg = "正在设置 HTTP 超时"
         logger.debug(debugMsg)
 
         conf.timeout = float(conf.timeout)
 
         if conf.timeout < 3.0:
-            warnMsg = "the minimum HTTP timeout is 3 seconds, sqlmap "
-            warnMsg += "will going to reset it"
+            warnMsg = "最小 HTTP 超时为 3 秒，sqlmap "
+            warnMsg += "将重置它"
             logger.warning(warnMsg)
 
             conf.timeout = 3.0
@@ -1588,13 +1588,13 @@ def _createHomeDirectories():
             os.remove(_)
 
             if conf.get("outputDir") and context == "output":
-                warnMsg = "using '%s' as the %s directory" % (directory, context)
+                warnMsg = "正在使用 '%s' 作为 %s 目录" % (directory, context)
                 logger.warning(warnMsg)
         except (OSError, IOError) as ex:
             tempDir = tempfile.mkdtemp(prefix="sqlmap%s" % context)
-            warnMsg = "unable to %s %s directory " % ("create" if not os.path.isdir(directory) else "write to the", context)
+            warnMsg = "无法 %s %s 目录 " % ("create" if not os.path.isdir(directory) else "write to the", context)
             warnMsg += "'%s' (%s). " % (directory, getUnicode(ex))
-            warnMsg += "Using temporary directory '%s' instead" % getUnicode(tempDir)
+            warnMsg += "改用临时目录 '%s'" % getUnicode(tempDir)
             logger.warning(warnMsg)
 
             paths["SQLMAP_%s_PATH" % context.upper()] = tempDir
@@ -1619,22 +1619,22 @@ def _createTemporaryDirectory():
 
             tempfile.tempdir = conf.tmpDir
 
-            warnMsg = "using '%s' as the temporary directory" % conf.tmpDir
+            warnMsg = "正在使用 '%s' 作为临时目录" % conf.tmpDir
             logger.warning(warnMsg)
         except (OSError, IOError) as ex:
-            errMsg = "there has been a problem while accessing "
-            errMsg += "temporary directory location(s) ('%s')" % getSafeExString(ex)
+            errMsg = "访问时出现问题 "
+            errMsg += "临时目录位置 ('%s')" % getSafeExString(ex)
             raise SqlmapSystemException(errMsg)
     else:
         try:
             if not os.path.isdir(tempfile.gettempdir()):
                 os.makedirs(tempfile.gettempdir())
         except Exception as ex:
-            warnMsg = "there has been a problem while accessing "
-            warnMsg += "system's temporary directory location(s) ('%s'). Please " % getSafeExString(ex)
-            warnMsg += "make sure that there is enough disk space left. If problem persists, "
-            warnMsg += "try to set environment variable 'TEMP' to a location "
-            warnMsg += "writeable by the current user"
+            warnMsg = "访问时出现问题 "
+            warnMsg += "系统的临时目录位置 ('%s')。请 " % getSafeExString(ex)
+            warnMsg += "确保有足够的剩余磁盘空间。如果问题持续存在，"
+            warnMsg += "尝试将环境变量 'TEMP' 设为某个位置 "
+            warnMsg += "当前用户可写"
             logger.warning(warnMsg)
 
     if "sqlmap" not in (tempfile.tempdir or "") or conf.tmpDir and tempfile.tempdir == conf.tmpDir:
@@ -1649,8 +1649,8 @@ def _createTemporaryDirectory():
         try:
             os.makedirs(tempfile.tempdir)
         except Exception as ex:
-            errMsg = "there has been a problem while setting "
-            errMsg += "temporary directory location ('%s')" % getSafeExString(ex)
+            errMsg = "设置时出现问题 "
+            errMsg += "临时目录位置 ('%s')" % getSafeExString(ex)
             raise SqlmapSystemException(errMsg)
 
     if six.PY3:
@@ -1665,10 +1665,10 @@ def _cleanupOptions():
         try:
             codecs.lookup(conf.encoding)
         except LookupError:
-            errMsg = "unknown encoding '%s'" % conf.encoding
+            errMsg = "未知的编码 '%s'" % conf.encoding
             raise SqlmapValueException(errMsg)
 
-    debugMsg = "cleaning up configuration parameters"
+    debugMsg = "正在清理配置参数"
     logger.debug(debugMsg)
 
     width = getConsoleWidth()
@@ -1696,7 +1696,7 @@ def _cleanupOptions():
             try:
                 conf.ignoreCode = [int(_) for _ in re.split(PARAMETER_SPLITTING_REGEX, conf.ignoreCode)]
             except ValueError:
-                errMsg = "option '--ignore-code' should contain a list of integer values or a wildcard value '%s'" % IGNORE_CODE_WILDCARD
+                errMsg = "选项 '--ignore-code' 应包含一组整数值或通配符值 '%s'" % IGNORE_CODE_WILDCARD
                 raise SqlmapSyntaxException(errMsg)
     else:
         conf.ignoreCode = []
@@ -1705,7 +1705,7 @@ def _cleanupOptions():
         try:
             conf.abortCode = [int(_) for _ in re.split(PARAMETER_SPLITTING_REGEX, conf.abortCode)]
         except ValueError:
-            errMsg = "option '--abort-code' should contain a list of integer values"
+            errMsg = "选项 '--abort-code' 应包含一组整数值"
             raise SqlmapSyntaxException(errMsg)
     else:
         conf.abortCode = []
@@ -1819,7 +1819,7 @@ def _cleanupOptions():
             re.compile(conf.csrfToken)
 
             if re.escape(conf.csrfToken) != conf.csrfToken:
-                message = "provided value for option '--csrf-token' is a regular expression? [y/N] "
+                message = "为选项 '--csrf-token' 提供的值是正则表达式吗？[y/N] "
                 if not readInput(message, default='N', boolean=True):
                     conf.csrfToken = re.escape(conf.csrfToken)
         except re.error:
@@ -1844,9 +1844,9 @@ def _cleanupOptions():
             conf.timeSec = 2 * conf.timeSec
             kb.adjustTimeDelay = ADJUST_TIME_DELAY.DISABLE
 
-            warnMsg = "increasing default value for "
-            warnMsg += "option '--time-sec' to %d because " % conf.timeSec
-            warnMsg += "switch '--tor' was provided"
+            warnMsg = "正在提高默认值，针对 "
+            warnMsg += "选项 '--time-sec' 提高到 %d，因为 " % conf.timeSec
+            warnMsg += "提供了开关 '--tor'"
             logger.warning(warnMsg)
     else:
         kb.adjustTimeDelay = ADJUST_TIME_DELAY.DISABLE
@@ -1928,7 +1928,7 @@ def _cleanupOptions():
 
     envProxy = max(os.environ.get(_, "") for _ in PROXY_ENVIRONMENT_VARIABLES)
     if re.search(r"\A(https?|socks[45])://.+:\d+\Z", envProxy) and conf.proxy is None:
-        debugMsg = "using environment proxy '%s'" % envProxy
+        debugMsg = "正在使用环境代理 '%s'" % envProxy
         logger.debug(debugMsg)
 
         conf.proxy = envProxy
@@ -1967,7 +1967,7 @@ def _setConfAttributes():
     singleton.
     """
 
-    debugMsg = "initializing the configuration"
+    debugMsg = "正在初始化配置"
     logger.debug(debugMsg)
 
     conf.authUsername = None
@@ -2004,7 +2004,7 @@ def _setKnowledgeBaseAttributes(flushAll=True):
     singleton.
     """
 
-    debugMsg = "initializing the knowledge base"
+    debugMsg = "正在初始化知识库"
     logger.debug(debugMsg)
 
     kb.absFilePaths = set()
@@ -2221,28 +2221,28 @@ def _useWizardInterface():
     if not conf.wizard:
         return
 
-    logger.info("starting wizard interface")
+    logger.info("正在启动向导界面")
 
     while not conf.url:
-        message = "Please enter full target URL (-u): "
+        message = "请输入完整的目标 URL (-u): "
         conf.url = readInput(message, default=None, checkBatch=False)
 
-    message = "%s data (--data) [Enter for None]: " % ((conf.method if conf.method != HTTPMETHOD.GET else None) or HTTPMETHOD.POST)
+    message = "%s 数据 (--data) [回车表示无]: " % ((conf.method if conf.method != HTTPMETHOD.GET else None) or HTTPMETHOD.POST)
     conf.data = readInput(message, default=None)
 
     if not (any('=' in _ for _ in (conf.url, conf.data)) or '*' in conf.url):
-        warnMsg = "no GET and/or %s parameter(s) found for testing " % ((conf.method if conf.method != HTTPMETHOD.GET else None) or HTTPMETHOD.POST)
-        warnMsg += "(e.g. GET parameter 'id' in 'http://www.site.com/vuln.php?id=1'). "
+        warnMsg = "未找到可供测试的 GET 和/或 %s 参数 " % ((conf.method if conf.method != HTTPMETHOD.GET else None) or HTTPMETHOD.POST)
+        warnMsg += "(例如 'http://www.site.com/vuln.php?id=1' 中的 GET 参数 'id')。 "
         if not conf.crawlDepth and not conf.forms:
-            warnMsg += "Will search for forms"
+            warnMsg += "将搜索表单"
             conf.forms = True
         logger.warning(warnMsg)
 
     choice = None
 
     while choice is None or choice not in ("", "1", "2", "3"):
-        message = "Injection difficulty (--level/--risk). Please choose:\n"
-        message += "[1] Normal (default)\n[2] Medium\n[3] Hard"
+        message = "注入难度 (--level/--risk)。请选择:\n"
+        message += "[1] 普通（默认）\n[2] 中等\n[3] 困难"
         choice = readInput(message, default='1')
 
         if choice == '2':
@@ -2259,8 +2259,8 @@ def _useWizardInterface():
         choice = None
 
         while choice is None or choice not in ("", "1", "2", "3"):
-            message = "Enumeration (--banner/--current-user/etc). Please choose:\n"
-            message += "[1] Basic (default)\n[2] Intermediate\n[3] All"
+            message = "枚举 (--banner/--current-user/等)。请选择:\n"
+            message += "[1] 基本（默认）\n[2] 中级\n[3] 全部"
             choice = readInput(message, default='1')
 
             if choice == '2':
@@ -2273,13 +2273,13 @@ def _useWizardInterface():
             for _ in options:
                 conf.__setitem__(_, True)
 
-    logger.debug("muting sqlmap.. it will do the magic for you")
+    logger.debug("正在静默 sqlmap.. 它将为你完成这一切")
     conf.verbose = 0
 
     conf.batch = True
     conf.threads = 4
 
-    dataToStdout("\nsqlmap is running, please wait..\n\n")
+    dataToStdout("\nsqlmap 正在运行，请稍候..\n\n")
 
     kb.wizardMode = True
 
@@ -2292,12 +2292,12 @@ def _saveConfig():
     if not conf.saveConfig:
         return
 
-    debugMsg = "saving command line options to a sqlmap configuration INI file"
+    debugMsg = "正在将命令行选项保存到 sqlmap 配置 INI 文件"
     logger.debug(debugMsg)
 
     saveConfig(conf, conf.saveConfig)
 
-    infoMsg = "saved command line options to the configuration file '%s'" % conf.saveConfig
+    infoMsg = "已将命令行选项保存到配置文件 '%s'" % conf.saveConfig
     logger.info(infoMsg)
 
 def setVerbosity():
@@ -2419,7 +2419,7 @@ def _mergeOptions(inputOptions, overrideOptions):
 
 def _setTrafficOutputFP():
     if conf.trafficFile:
-        infoMsg = "setting file for logging HTTP traffic"
+        infoMsg = "正在设置用于记录 HTTP 流量的文件"
         logger.info(infoMsg)
 
         conf.trafficFP = openFile(conf.trafficFile, "w+")
@@ -2434,7 +2434,7 @@ def _setDNSServer():
     if not conf.dnsDomain:
         return
 
-    infoMsg = "setting up DNS server instance"
+    infoMsg = "正在设置 DNS 服务器实例"
     logger.info(infoMsg)
 
     isAdmin = runningAsAdmin()
@@ -2444,14 +2444,14 @@ def _setDNSServer():
             conf.dnsServer = DNSServer()
             conf.dnsServer.run()
         except socket.error as ex:
-            errMsg = "there was an error while setting up "
-            errMsg += "DNS server instance ('%s')" % getSafeExString(ex)
+            errMsg = "设置时出错 "
+            errMsg += "DNS 服务器实例 ('%s')" % getSafeExString(ex)
             raise SqlmapGenericException(errMsg)
     else:
-        errMsg = "you need to run sqlmap as an administrator "
-        errMsg += "if you want to perform a DNS data exfiltration attack "
-        errMsg += "as it will need to listen on privileged UDP port 53 "
-        errMsg += "for incoming address resolution attempts"
+        errMsg = "你需要以管理员身份运行 sqlmap "
+        errMsg += "如果你想执行 DNS 数据外带攻击 "
+        errMsg += "因为它需要监听特权 UDP 端口 53 "
+        errMsg += "用于接收地址解析尝试"
         raise SqlmapMissingPrivileges(errMsg)
 
 def _setProxyList():
@@ -2473,7 +2473,7 @@ def _setTorProxySettings():
         _setTorSocksProxySettings()
 
 def _setTorHttpProxySettings():
-    infoMsg = "setting Tor HTTP proxy settings"
+    infoMsg = "正在设置 Tor HTTP 代理设置"
     logger.info(infoMsg)
 
     port = findLocalPort(DEFAULT_TOR_HTTP_PORTS if not conf.torPort else (conf.torPort,))
@@ -2481,29 +2481,29 @@ def _setTorHttpProxySettings():
     if port:
         conf.proxy = "http://%s:%d" % (LOCALHOST, port)
     else:
-        errMsg = "can't establish connection with the Tor HTTP proxy. "
-        errMsg += "Please make sure that you have Tor (bundle) installed and setup "
-        errMsg += "so you could be able to successfully use switch '--tor' "
+        errMsg = "无法与 Tor HTTP 代理建立连接。 "
+        errMsg += "请确保你已安装并配置好 Tor（套件） "
+        errMsg += "以便你能够成功使用开关 '--tor' "
         raise SqlmapConnectionException(errMsg)
 
     if not conf.checkTor:
-        warnMsg = "use switch '--check-tor' at "
-        warnMsg += "your own convenience when accessing "
-        warnMsg += "Tor anonymizing network because of "
-        warnMsg += "known issues with default settings of various 'bundles' "
+        warnMsg = "使用开关 '--check-tor'，在 "
+        warnMsg += "你自己访问时的方便 "
+        warnMsg += "Tor 匿名网络，因为 "
+        warnMsg += "各种 'bundle' 默认设置的已知问题 "
         warnMsg += "(e.g. Vidalia)"
         logger.warning(warnMsg)
 
 def _setTorSocksProxySettings():
-    infoMsg = "setting Tor SOCKS proxy settings"
+    infoMsg = "正在设置 Tor SOCKS 代理设置"
     logger.info(infoMsg)
 
     port = findLocalPort(DEFAULT_TOR_SOCKS_PORTS if not conf.torPort else (conf.torPort,))
 
     if not port:
-        errMsg = "can't establish connection with the Tor SOCKS proxy. "
-        errMsg += "Please make sure that you have Tor service installed and setup "
-        errMsg += "so you could be able to successfully use switch '--tor' "
+        errMsg = "无法与 Tor SOCKS 代理建立连接。 "
+        errMsg += "请确保你已安装并配置好 Tor 服务 "
+        errMsg += "以便你能够成功使用开关 '--tor' "
         raise SqlmapConnectionException(errMsg)
 
     # SOCKS5 to prevent DNS leaks (http://en.wikipedia.org/wiki/Tor_%28anonymity_network%29)
@@ -2529,15 +2529,15 @@ def _checkWebSocket():
         try:
             from websocket import ABNF
         except ImportError:
-            errMsg = "sqlmap requires third-party module 'websocket-client' "
-            errMsg += "in order to use WebSocket functionality"
+            errMsg = "sqlmap 需要第三方模块 'websocket-client' "
+            errMsg += "以便使用 WebSocket 功能"
             raise SqlmapMissingDependence(errMsg)
 
 def _checkTor():
     if not conf.checkTor:
         return
 
-    infoMsg = "checking Tor connection"
+    infoMsg = "正在检查 Tor 连接"
     logger.info(infoMsg)
 
     try:
@@ -2546,132 +2546,132 @@ def _checkTor():
         page = None
 
     if not page or "Congratulations" not in page:
-        errMsg = "it appears that Tor is not properly set. Please try using options '--tor-type' and/or '--tor-port'"
+        errMsg = "Tor 似乎未正确设置。请尝试使用选项 '--tor-type' 和/或 '--tor-port'"
         raise SqlmapConnectionException(errMsg)
     else:
-        infoMsg = "Tor is properly being used"
+        infoMsg = "Tor 正被正确使用"
         logger.info(infoMsg)
 
 def _basicOptionValidation():
     if conf.limitStart is not None and not (isinstance(conf.limitStart, int) and conf.limitStart > 0):
-        errMsg = "value for option '--start' (limitStart) must be an integer value greater than zero (>0)"
+        errMsg = "选项 '--start' (limitStart) 的值必须是大于零的整数 (>0)"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.limitStop is not None and not (isinstance(conf.limitStop, int) and conf.limitStop > 0):
-        errMsg = "value for option '--stop' (limitStop) must be an integer value greater than zero (>0)"
+        errMsg = "选项 '--stop' (limitStop) 的值必须是大于零的整数 (>0)"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.level is not None and not (isinstance(conf.level, int) and conf.level >= 1 and conf.level <= 5):
-        errMsg = "value for option '--level' must be an integer value from range [1, 5]"
+        errMsg = "选项 '--level' 的值必须是 [1, 5] 范围内的整数"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.risk is not None and not (isinstance(conf.risk, int) and conf.risk >= 1 and conf.risk <= 3):
-        errMsg = "value for option '--risk' must be an integer value from range [1, 3]"
+        errMsg = "选项 '--risk' 的值必须是 [1, 3] 范围内的整数"
         raise SqlmapSyntaxException(errMsg)
 
     if isinstance(conf.limitStart, int) and conf.limitStart > 0 and \
        isinstance(conf.limitStop, int) and conf.limitStop < conf.limitStart:
-        warnMsg = "usage of option '--start' (limitStart) which is bigger than value for --stop (limitStop) option is considered unstable"
+        warnMsg = "使用值大于 --stop (limitStop) 选项的选项 '--start' (limitStart) 被认为是不稳定的"
         logger.warning(warnMsg)
 
     if isinstance(conf.firstChar, int) and conf.firstChar > 0 and \
        isinstance(conf.lastChar, int) and conf.lastChar < conf.firstChar:
-        errMsg = "value for option '--first' (firstChar) must be smaller than or equal to value for --last (lastChar) option"
+        errMsg = "选项 '--first' (firstChar) 的值必须小于或等于 --last (lastChar) 选项的值"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.proxyFile and not any((conf.randomAgent, conf.mobile, conf.agent, conf.requestFile)):
-        warnMsg = "usage of switch '--random-agent' is strongly recommended when "
-        warnMsg += "using option '--proxy-file'"
+        warnMsg = "强烈建议使用开关 '--random-agent'，当 "
+        warnMsg += "使用选项 '--proxy-file'"
         logger.warning(warnMsg)
 
     if conf.textOnly and conf.nullConnection:
-        errMsg = "switch '--text-only' is incompatible with switch '--null-connection'"
+        errMsg = "开关 '--text-only' 与开关 '--null-connection' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.uValues and conf.uChar:
-        errMsg = "option '--union-values' is incompatible with option '--union-char'"
+        errMsg = "选项 '--union-values' 与选项 '--union-char' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.base64Parameter and conf.tamper:
-        errMsg = "option '--base64' is incompatible with option '--tamper'"
+        errMsg = "选项 '--base64' 与选项 '--tamper' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.eta and conf.verbose > defaults.verbose:
-        errMsg = "switch '--eta' is incompatible with option '-v'"
+        errMsg = "开关 '--eta' 与选项 '-v' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.secondUrl and conf.secondReq:
-        errMsg = "option '--second-url' is incompatible with option '--second-req')"
+        errMsg = "选项 '--second-url' 与选项 '--second-req' 不兼容)"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.direct and conf.url:
-        errMsg = "option '-d' is incompatible with option '-u' ('--url')"
+        errMsg = "选项 '-d' 与选项 '-u' ('--url') 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.direct and conf.dbms:
-        errMsg = "option '-d' is incompatible with option '--dbms'"
+        errMsg = "选项 '-d' 与选项 '--dbms' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.titles and conf.nullConnection:
-        errMsg = "switch '--titles' is incompatible with switch '--null-connection'"
+        errMsg = "开关 '--titles' 与开关 '--null-connection' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.dumpTable and conf.search:
-        errMsg = "switch '--dump' is incompatible with switch '--search'"
+        errMsg = "开关 '--dump' 与开关 '--search' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.chunked and not any((conf.data, conf.requestFile, conf.forms)):
-        errMsg = "switch '--chunked' requires usage of (POST) options/switches '--data', '-r' or '--forms'"
+        errMsg = "开关 '--chunked' 需要配合 (POST) 选项/开关 '--data'、'-r' 或 '--forms' 使用"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.api and not conf.configFile:
-        errMsg = "switch '--api' requires usage of option '-c'"
+        errMsg = "开关 '--api' 需要配合选项 '-c' 使用"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.data and conf.nullConnection:
-        errMsg = "option '--data' is incompatible with switch '--null-connection'"
+        errMsg = "选项 '--data' 与开关 '--null-connection' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.string and conf.nullConnection:
-        errMsg = "option '--string' is incompatible with switch '--null-connection'"
+        errMsg = "选项 '--string' 与开关 '--null-connection' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.notString and conf.nullConnection:
-        errMsg = "option '--not-string' is incompatible with switch '--null-connection'"
+        errMsg = "选项 '--not-string' 与开关 '--null-connection' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.tor and conf.osPwn:
-        errMsg = "option '--tor' is incompatible with switch '--os-pwn'"
+        errMsg = "选项 '--tor' 与开关 '--os-pwn' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.noCast and conf.hexConvert:
-        errMsg = "switch '--no-cast' is incompatible with switch '--hex'"
+        errMsg = "开关 '--no-cast' 与开关 '--hex' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.crawlDepth:
         try:
             xrange(conf.crawlDepth)
         except OverflowError as ex:
-            errMsg = "invalid value used for option '--crawl' ('%s')" % getSafeExString(ex)
+            errMsg = "选项 '--crawl' 使用了无效的值 ('%s')" % getSafeExString(ex)
             raise SqlmapSyntaxException(errMsg)
 
     if conf.dumpAll and conf.search:
-        errMsg = "switch '--dump-all' is incompatible with switch '--search'"
+        errMsg = "开关 '--dump-all' 与开关 '--search' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.string and conf.notString:
-        errMsg = "option '--string' is incompatible with switch '--not-string'"
+        errMsg = "选项 '--string' 与开关 '--not-string' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.regexp and conf.nullConnection:
-        errMsg = "option '--regexp' is incompatible with switch '--null-connection'"
+        errMsg = "选项 '--regexp' 与开关 '--null-connection' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.regexp:
         try:
             re.compile(conf.regexp)
         except Exception as ex:
-            errMsg = "invalid regular expression '%s' ('%s')" % (conf.regexp, getSafeExString(ex))
+            errMsg = "无效的正则表达式 '%s' ('%s')" % (conf.regexp, getSafeExString(ex))
             raise SqlmapSyntaxException(errMsg)
 
     if conf.paramExclude:
@@ -2681,200 +2681,200 @@ def _basicOptionValidation():
         try:
             re.compile(conf.paramExclude)
         except Exception as ex:
-            errMsg = "invalid regular expression '%s' ('%s')" % (conf.paramExclude, getSafeExString(ex))
+            errMsg = "无效的正则表达式 '%s' ('%s')" % (conf.paramExclude, getSafeExString(ex))
             raise SqlmapSyntaxException(errMsg)
 
     if conf.retryOn:
         try:
             re.compile(conf.retryOn)
         except Exception as ex:
-            errMsg = "invalid regular expression '%s' ('%s')" % (conf.retryOn, getSafeExString(ex))
+            errMsg = "无效的正则表达式 '%s' ('%s')" % (conf.retryOn, getSafeExString(ex))
             raise SqlmapSyntaxException(errMsg)
 
         if conf.retries == defaults.retries:
             conf.retries = 5 * conf.retries
 
-            warnMsg = "increasing default value for "
-            warnMsg += "option '--retries' to %d because " % conf.retries
-            warnMsg += "option '--retry-on' was provided"
+            warnMsg = "正在提高默认值，针对 "
+            warnMsg += "选项 '--retries' 提高到 %d，因为 " % conf.retries
+            warnMsg += "提供了选项 '--retry-on'"
             logger.warning(warnMsg)
 
     if conf.cookieDel and len(conf.cookieDel) != 1:
-        errMsg = "option '--cookie-del' should contain a single character (e.g. ';')"
+        errMsg = "选项 '--cookie-del' 应包含单个字符 (例如 ';')"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.crawlExclude:
         try:
             re.compile(conf.crawlExclude)
         except Exception as ex:
-            errMsg = "invalid regular expression '%s' ('%s')" % (conf.crawlExclude, getSafeExString(ex))
+            errMsg = "无效的正则表达式 '%s' ('%s')" % (conf.crawlExclude, getSafeExString(ex))
             raise SqlmapSyntaxException(errMsg)
 
     if conf.scope:
         try:
             re.compile(conf.scope)
         except Exception as ex:
-            errMsg = "invalid regular expression '%s' ('%s')" % (conf.scope, getSafeExString(ex))
+            errMsg = "无效的正则表达式 '%s' ('%s')" % (conf.scope, getSafeExString(ex))
             raise SqlmapSyntaxException(errMsg)
 
     if conf.dumpTable and conf.dumpAll:
-        errMsg = "switch '--dump' is incompatible with switch '--dump-all'"
+        errMsg = "开关 '--dump' 与开关 '--dump-all' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.predictOutput and (conf.threads > 1 or conf.optimize):
-        errMsg = "switch '--predict-output' is incompatible with option '--threads' and switch '-o'"
+        errMsg = "开关 '--predict-output' 与选项 '--threads' 和开关 '-o' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.threads > MAX_NUMBER_OF_THREADS and not conf.get("skipThreadCheck"):
-        errMsg = "maximum number of used threads is %d avoiding potential connection issues" % MAX_NUMBER_OF_THREADS
+        errMsg = "所用线程的最大数量为 %d，以避免潜在的连接问题" % MAX_NUMBER_OF_THREADS
         raise SqlmapSyntaxException(errMsg)
 
     if conf.forms and not any((conf.url, conf.googleDork, conf.bulkFile)):
-        errMsg = "switch '--forms' requires usage of option '-u' ('--url'), '-g' or '-m'"
+        errMsg = "开关 '--forms' 需要配合选项 '-u' ('--url')、'-g' 或 '-m' 使用"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.crawlExclude and not conf.crawlDepth:
-        errMsg = "option '--crawl-exclude' requires usage of switch '--crawl'"
+        errMsg = "选项 '--crawl-exclude' 需要配合开关 '--crawl' 使用"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.safePost and not conf.safeUrl:
-        errMsg = "option '--safe-post' requires usage of option '--safe-url'"
+        errMsg = "选项 '--safe-post' 需要配合选项 '--safe-url' 使用"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.safeFreq and not any((conf.safeUrl, conf.safeReqFile)):
-        errMsg = "option '--safe-freq' requires usage of option '--safe-url' or '--safe-req'"
+        errMsg = "选项 '--safe-freq' 需要配合选项 '--safe-url' 或 '--safe-req' 使用"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.safeReqFile and any((conf.safeUrl, conf.safePost)):
-        errMsg = "option '--safe-req' is incompatible with option '--safe-url' and option '--safe-post'"
+        errMsg = "选项 '--safe-req' 与选项 '--safe-url' 和选项 '--safe-post' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.csrfUrl and not conf.csrfToken:
-        errMsg = "option '--csrf-url' requires usage of option '--csrf-token'"
+        errMsg = "选项 '--csrf-url' 需要配合选项 '--csrf-token' 使用"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.csrfMethod and not conf.csrfToken:
-        errMsg = "option '--csrf-method' requires usage of option '--csrf-token'"
+        errMsg = "选项 '--csrf-method' 需要配合选项 '--csrf-token' 使用"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.csrfData and not conf.csrfToken:
-        errMsg = "option '--csrf-data' requires usage of option '--csrf-token'"
+        errMsg = "选项 '--csrf-data' 需要配合选项 '--csrf-token' 使用"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.csrfToken and conf.threads > 1:
-        errMsg = "option '--csrf-url' is incompatible with option '--threads'"
+        errMsg = "选项 '--csrf-url' 与选项 '--threads' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.requestFile and conf.url and conf.url != DUMMY_URL:
-        errMsg = "option '-r' is incompatible with option '-u' ('--url')"
+        errMsg = "选项 '-r' 与选项 '-u' ('--url') 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.direct and conf.proxy:
-        errMsg = "option '-d' is incompatible with option '--proxy'"
+        errMsg = "选项 '-d' 与选项 '--proxy' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.direct and conf.tor:
-        errMsg = "option '-d' is incompatible with switch '--tor'"
+        errMsg = "选项 '-d' 与开关 '--tor' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if not conf.technique:
-        errMsg = "option '--technique' can't be empty"
+        errMsg = "选项 '--technique' 不能为空"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.tor and conf.ignoreProxy:
-        errMsg = "switch '--tor' is incompatible with switch '--ignore-proxy'"
+        errMsg = "开关 '--tor' 与开关 '--ignore-proxy' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.tor and conf.proxy:
-        errMsg = "switch '--tor' is incompatible with option '--proxy'"
+        errMsg = "开关 '--tor' 与选项 '--proxy' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.proxy and conf.proxyFile:
-        errMsg = "switch '--proxy' is incompatible with option '--proxy-file'"
+        errMsg = "开关 '--proxy' 与选项 '--proxy-file' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.proxyFreq and not conf.proxyFile:
-        errMsg = "option '--proxy-freq' requires usage of option '--proxy-file'"
+        errMsg = "选项 '--proxy-freq' 需要配合选项 '--proxy-file' 使用"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.checkTor and not any((conf.tor, conf.proxy)):
-        errMsg = "switch '--check-tor' requires usage of switch '--tor' (or option '--proxy' with HTTP proxy address of Tor service)"
+        errMsg = "开关 '--check-tor' 需要配合开关 '--tor' 使用（或使用带 Tor 服务 HTTP 代理地址的选项 '--proxy'）"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.torPort is not None and not (isinstance(conf.torPort, int) and conf.torPort >= 0 and conf.torPort <= 65535):
-        errMsg = "value for option '--tor-port' must be in range [0, 65535]"
+        errMsg = "选项 '--tor-port' 的值必须在范围 [0, 65535] 内"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.torType not in getPublicTypeMembers(PROXY_TYPE, True):
-        errMsg = "option '--tor-type' accepts one of following values: %s" % ", ".join(getPublicTypeMembers(PROXY_TYPE, True))
+        errMsg = "选项 '--tor-type' 接受以下值之一: %s" % ", ".join(getPublicTypeMembers(PROXY_TYPE, True))
         raise SqlmapSyntaxException(errMsg)
 
     if conf.dumpFormat not in getPublicTypeMembers(DUMP_FORMAT, True):
-        errMsg = "option '--dump-format' accepts one of following values: %s" % ", ".join(getPublicTypeMembers(DUMP_FORMAT, True))
+        errMsg = "选项 '--dump-format' 接受以下值之一: %s" % ", ".join(getPublicTypeMembers(DUMP_FORMAT, True))
         raise SqlmapSyntaxException(errMsg)
 
     if conf.uValues and (not re.search(r"\A['\w\s.,()%s-]+\Z" % CUSTOM_INJECTION_MARK_CHAR, conf.uValues) or conf.uValues.count(CUSTOM_INJECTION_MARK_CHAR) != 1):
-        errMsg = "option '--union-values' must contain valid UNION column values, along with the injection position "
+        errMsg = "选项 '--union-values' 必须包含有效的 UNION 列值，以及注入位置 "
         errMsg += "(e.g. 'NULL,1,%s,NULL')" % CUSTOM_INJECTION_MARK_CHAR
         raise SqlmapSyntaxException(errMsg)
 
     if conf.skip and conf.testParameter:
         if intersect(conf.skip, conf.testParameter):
-            errMsg = "option '--skip' is incompatible with option '-p'"
+            errMsg = "选项 '--skip' 与选项 '-p' 不兼容"
             raise SqlmapSyntaxException(errMsg)
 
     if conf.rParam and conf.testParameter:
         if intersect(conf.rParam, conf.testParameter):
-            errMsg = "option '--randomize' is incompatible with option '-p'"
+            errMsg = "选项 '--randomize' 与选项 '-p' 不兼容"
             raise SqlmapSyntaxException(errMsg)
 
     if conf.mobile and conf.agent:
-        errMsg = "switch '--mobile' is incompatible with option '--user-agent'"
+        errMsg = "开关 '--mobile' 与选项 '--user-agent' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.proxy and conf.ignoreProxy:
-        errMsg = "option '--proxy' is incompatible with switch '--ignore-proxy'"
+        errMsg = "选项 '--proxy' 与开关 '--ignore-proxy' 不兼容"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.alert and conf.alert.startswith('-'):
-        errMsg = "value for option '--alert' must be valid operating system command(s)"
+        errMsg = "选项 '--alert' 的值必须是有效的操作系统命令"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.timeSec < 1:
-        errMsg = "value for option '--time-sec' must be a positive integer"
+        errMsg = "选项 '--time-sec' 的值必须是正整数"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.hashFile and any((conf.direct, conf.url, conf.logFile, conf.bulkFile, conf.googleDork, conf.configFile, conf.requestFile, conf.updateAll, conf.smokeTest, conf.wizard, conf.dependencies, conf.purge, conf.listTampers)):
-        errMsg = "option '--crack' should be used as a standalone"
+        errMsg = "选项 '--crack' 应作为独立选项使用 "
         raise SqlmapSyntaxException(errMsg)
 
     if isinstance(conf.uCols, six.string_types):
         if not conf.uCols.isdigit() and ("-" not in conf.uCols or len(conf.uCols.split("-")) != 2):
-            errMsg = "value for option '--union-cols' must be a range with hyphon "
-            errMsg += "(e.g. 1-10) or integer value (e.g. 5)"
+            errMsg = "选项 '--union-cols' 的值必须是带连字符的范围 "
+            errMsg += "(例如 1-10) 或整数值 (例如 5)"
             raise SqlmapSyntaxException(errMsg)
 
     if conf.dbmsCred and ':' not in conf.dbmsCred:
-        errMsg = "value for option '--dbms-cred' must be in "
-        errMsg += "format <username>:<password> (e.g. \"root:pass\")"
+        errMsg = "选项 '--dbms-cred' 的值必须为 "
+        errMsg += "格式 <username>:<password> (例如 \"root:pass\")"
         raise SqlmapSyntaxException(errMsg)
 
     if conf.encoding:
         _ = checkCharEncoding(conf.encoding, False)
         if _ is None:
-            errMsg = "unknown encoding '%s'. Please visit " % conf.encoding
-            errMsg += "'%s' to get the full list of " % CODECS_LIST_PAGE
-            errMsg += "supported encodings"
+            errMsg = "未知的编码 '%s'。请访问 " % conf.encoding
+            errMsg += "'%s' 以获取完整列表 " % CODECS_LIST_PAGE
+            errMsg += "支持的编码"
             raise SqlmapSyntaxException(errMsg)
         else:
             conf.encoding = _
 
     if conf.fileWrite and not os.path.isfile(conf.fileWrite):
-        errMsg = "file '%s' does not exist" % os.path.abspath(conf.fileWrite)
+        errMsg = "文件 '%s' 不存在" % os.path.abspath(conf.fileWrite)
         raise SqlmapFilePathException(errMsg)
 
     if conf.loadCookies and not os.path.exists(conf.loadCookies):
-        errMsg = "cookies file '%s' does not exist" % os.path.abspath(conf.loadCookies)
+        errMsg = "cookies 文件 '%s' 不存在" % os.path.abspath(conf.loadCookies)
         raise SqlmapFilePathException(errMsg)
 
 def initOptions(inputOptions=AttribDict(), overrideOptions=False):

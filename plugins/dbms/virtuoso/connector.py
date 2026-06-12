@@ -10,6 +10,6 @@ from plugins.generic.connector import Connector as GenericConnector
 
 class Connector(GenericConnector):
     def connect(self):
-        errMsg = "on Virtuoso it is not (currently) possible to establish a "
-        errMsg += "direct connection"
+        errMsg = "在 Virtuoso 上（当前）无法建立 "
+        errMsg += "直接连接"
         raise SqlmapUnsupportedFeatureException(errMsg)

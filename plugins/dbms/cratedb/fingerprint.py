@@ -65,19 +65,19 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.CRATEDB
+        infoMsg = "正在测试 %s" % DBMS.CRATEDB
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("IGNORE3VL(NULL IS NULL)")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.CRATEDB
+            infoMsg = "正在确认 %s" % DBMS.CRATEDB
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("1~1")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.CRATEDB
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.CRATEDB
                 logger.warning(warnMsg)
 
                 return False
@@ -88,7 +88,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.CRATEDB
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.CRATEDB
             logger.warning(warnMsg)
 
             return False

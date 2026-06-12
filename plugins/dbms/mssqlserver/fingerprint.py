@@ -74,7 +74,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.MSSQL
+        infoMsg = "正在测试 %s" % DBMS.MSSQL
         logger.info(infoMsg)
 
         # NOTE: SELECT LEN(@@VERSION)=LEN(@@VERSION) FROM DUAL does not
@@ -85,7 +85,7 @@ class Fingerprint(GenericFingerprint):
             result = inject.checkBooleanExpression("UNICODE(SQUARE(NULL)) IS NULL")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.MSSQL
+            infoMsg = "正在确认 %s" % DBMS.MSSQL
             logger.info(infoMsg)
 
             for version, check in (
@@ -118,7 +118,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.MSSQL
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.MSSQL
             logger.warning(warnMsg)
 
             return False
@@ -133,11 +133,11 @@ class Fingerprint(GenericFingerprint):
         if not detailed:
             return
 
-        infoMsg = "fingerprinting the back-end DBMS operating system "
-        infoMsg += "version and service pack"
+        infoMsg = "正在对后端 DBMS 操作系统进行指纹识别 "
+        infoMsg += "版本和 service pack"
         logger.info(infoMsg)
 
-        infoMsg = "the back-end DBMS operating system is %s" % Backend.getOs()
+        infoMsg = "后端 DBMS 操作系统是 %s" % Backend.getOs()
 
         self.createSupportTbl(self.fileTblName, self.tblField, "varchar(1000)")
         inject.goStacked("INSERT INTO %s(%s) VALUES (%s)" % (self.fileTblName, self.tblField, "@@VERSION"))
@@ -171,8 +171,8 @@ class Fingerprint(GenericFingerprint):
             Backend.setOsVersion("2003")
             Backend.setOsServicePack(2)
 
-            warnMsg = "unable to fingerprint the underlying operating "
-            warnMsg += "system version, assuming it is Windows "
+            warnMsg = "无法对底层操作 "
+            warnMsg += "系统版本，假定它是 Windows "
             warnMsg += "%s Service Pack %d" % (Backend.getOsVersion(), Backend.getOsServicePack())
             logger.warning(warnMsg)
 
@@ -192,7 +192,7 @@ class Fingerprint(GenericFingerprint):
                 break
 
         if not Backend.getOsServicePack():
-            debugMsg = "assuming the operating system has no service pack"
+            debugMsg = "假定操作系统没有 service pack"
             logger.debug(debugMsg)
 
             Backend.setOsServicePack(0)

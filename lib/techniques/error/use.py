@@ -71,13 +71,13 @@ def _oneShotErrorUse(expression, field=None, chunkTest=False):
 
     if retVal and PARTIAL_VALUE_MARKER in retVal:
         partialValue = retVal = retVal.replace(PARTIAL_VALUE_MARKER, "")
-        logger.info("resuming partial value: '%s'" % _formatPartialContent(partialValue))
+        logger.info("正在恢复部分值: '%s'" % _formatPartialContent(partialValue))
         offset += len(partialValue)
 
     threadData.resumed = retVal is not None and not partialValue
 
     if any(Backend.isDbms(dbms) for dbms in (DBMS.MYSQL, DBMS.MSSQL, DBMS.SYBASE, DBMS.ORACLE)) and kb.errorChunkLength is None and not chunkTest and not kb.testMode:
-        debugMsg = "searching for error chunk length..."
+        debugMsg = "正在搜索错误块长度..."
         logger.debug(debugMsg)
 
         seen = set()
@@ -164,8 +164,8 @@ def _oneShotErrorUse(expression, field=None, chunkTest=False):
 
                     if trimmed:
                         if not chunkTest:
-                            warnMsg = "possible server trimmed output detected "
-                            warnMsg += "(due to its length and/or content): "
+                            warnMsg = "检测到服务器可能截断了输出 "
+                            warnMsg += "(由于其长度和/或内容): "
                             warnMsg += safecharencode(trimmed)
                             logger.warning(warnMsg)
 
@@ -342,23 +342,23 @@ def errorUse(expression, dump=False):
                 else:
                     stopLimit = int(count)
 
-                    debugMsg = "used SQL query returns "
+                    debugMsg = "所用的 SQL 查询返回 "
                     debugMsg += "%d %s" % (stopLimit, "entries" if stopLimit > 1 else "entry")
                     logger.debug(debugMsg)
 
             elif count and not count.isdigit():
-                warnMsg = "it was not possible to count the number "
-                warnMsg += "of entries for the SQL query provided. "
-                warnMsg += "sqlmap will assume that it returns only "
-                warnMsg += "one entry"
+                warnMsg = "无法计算数量 "
+                warnMsg += "所提供 SQL 查询的条目。 "
+                warnMsg += "sqlmap 将假定它只返回 "
+                warnMsg += "一个条目"
                 logger.warning(warnMsg)
 
                 stopLimit = 1
 
             elif not isNumPosStrValue(count):
                 if not count:
-                    warnMsg = "the SQL query provided does not "
-                    warnMsg += "return any output"
+                    warnMsg = "所提供的 SQL 查询不 "
+                    warnMsg += "返回任何输出"
                     logger.warning(warnMsg)
                 else:
                     value = []  # for empty tables
@@ -366,8 +366,8 @@ def errorUse(expression, dump=False):
 
             if isNumPosStrValue(count) and int(count) > 1:
                 if " ORDER BY " in expression and (stopLimit - startLimit) > SLOW_ORDER_COUNT_THRESHOLD:
-                    message = "due to huge table size do you want to remove "
-                    message += "ORDER BY clause gaining speed over consistency? [y/N] "
+                    message = "由于表很大，你想移除 "
+                    message += "ORDER BY 子句以速度换取一致性吗？[y/N] "
 
                     if readInput(message, default='N', boolean=True):
                         expression = expression[:expression.index(" ORDER BY ")]
@@ -379,8 +379,8 @@ def errorUse(expression, dump=False):
                 try:
                     threadData.shared.limits = iter(xrange(startLimit, stopLimit))
                 except OverflowError:
-                    errMsg = "boundary limits (%d,%d) are too large. Please rerun " % (startLimit, stopLimit)
-                    errMsg += "with switch '--fresh-queries'"
+                    errMsg = "边界限制 (%d,%d) 过大。请重新运行 " % (startLimit, stopLimit)
+                    errMsg += "使用开关 '--fresh-queries'"
                     raise SqlmapDataException(errMsg)
 
                 threadData.shared.value = BigArray()
@@ -396,14 +396,14 @@ def errorUse(expression, dump=False):
                     for field in expressionFieldsList:
                         if _oneShotErrorUse("SELECT COUNT(%s) FROM %s" % (field, kb.dumpTable)) == '0':
                             emptyFields.append(field)
-                            debugMsg = "column '%s' of table '%s' will not be " % (field, kb.dumpTable)
-                            debugMsg += "dumped as it appears to be empty"
+                            debugMsg = "列 '%s'（位于表 '%s'）将不会 " % (field, kb.dumpTable)
+                            debugMsg += "因其似乎为空而未导出"
                             logger.debug(debugMsg)
 
                 if stopLimit > TURN_OFF_RESUME_INFO_LIMIT:
                     kb.suppressResumeInfo = True
-                    debugMsg = "suppressing possible resume console info because of "
-                    debugMsg += "large number of rows. It might take too long"
+                    debugMsg = "正在抑制可能的恢复控制台信息，因为 "
+                    debugMsg += "大量的行。可能耗时过长"
                     logger.debug(debugMsg)
 
                 try:
@@ -443,8 +443,8 @@ def errorUse(expression, dump=False):
 
                 except KeyboardInterrupt:
                     abortedFlag = True
-                    warnMsg = "user aborted during enumeration. sqlmap "
-                    warnMsg += "will display partial output"
+                    warnMsg = "用户在枚举期间中止。sqlmap "
+                    warnMsg += "将显示部分输出"
                     logger.warning(warnMsg)
 
                 finally:
@@ -464,7 +464,7 @@ def errorUse(expression, dump=False):
     duration = calculateDeltaSeconds(start)
 
     if not kb.bruteMode:
-        debugMsg = "performed %d quer%s in %.2f seconds" % (kb.counters[getTechnique()], 'y' if kb.counters[getTechnique()] == 1 else "ies", duration)
+        debugMsg = "执行了 %d 个查询%s，耗时 %.2f 秒" % (kb.counters[getTechnique()], 'y' if kb.counters[getTechnique()] == 1 else "ies", duration)
         logger.debug(debugMsg)
 
     return value

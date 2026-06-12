@@ -72,7 +72,7 @@ class Databases(object):
         kb.data.cachedStatements = []
 
     def getCurrentDb(self):
-        infoMsg = "fetching current database"
+        infoMsg = "正在获取当前数据库"
         logger.info(infoMsg)
 
         query = queries[Backend.getIdentifiedDbms()].current_db.query
@@ -84,14 +84,14 @@ class Databases(object):
             kb.data.currentDb = VERTICA_DEFAULT_SCHEMA
 
         if Backend.getIdentifiedDbms() in (DBMS.ORACLE, DBMS.DB2, DBMS.PGSQL, DBMS.MONETDB, DBMS.DERBY, DBMS.VERTICA, DBMS.PRESTO, DBMS.MIMERSQL, DBMS.CRATEDB, DBMS.CACHE, DBMS.FRONTBASE):
-            warnMsg = "on %s you'll need to use " % Backend.getIdentifiedDbms()
-            warnMsg += "schema names for enumeration as the counterpart to database "
-            warnMsg += "names on other DBMSes"
+            warnMsg = "在 %s 上你需要使用 " % Backend.getIdentifiedDbms()
+            warnMsg += "架构名用于枚举，作为数据库 "
+            warnMsg += "其他 DBMS 上的名称"
             singleTimeWarnMessage(warnMsg)
         elif Backend.getIdentifiedDbms() in (DBMS.ALTIBASE, DBMS.CUBRID):
-            warnMsg = "on %s you'll need to use " % Backend.getIdentifiedDbms()
-            warnMsg += "user names for enumeration as the counterpart to database "
-            warnMsg += "names on other DBMSes"
+            warnMsg = "在 %s 上你需要使用 " % Backend.getIdentifiedDbms()
+            warnMsg += "用户名用于枚举，作为数据库 "
+            warnMsg += "其他 DBMS 上的名称"
             singleTimeWarnMessage(warnMsg)
 
         return kb.data.currentDb
@@ -103,29 +103,29 @@ class Databases(object):
         infoMsg = None
 
         if Backend.isDbms(DBMS.MYSQL) and not kb.data.has_information_schema:
-            warnMsg = "information_schema not available, "
-            warnMsg += "back-end DBMS is MySQL < 5. database "
-            warnMsg += "names will be fetched from 'mysql' database"
+            warnMsg = "information_schema 不可用，"
+            warnMsg += "后端 DBMS 是 MySQL < 5。数据库 "
+            warnMsg += "将从 'mysql' 数据库获取名称"
             logger.warning(warnMsg)
 
         elif Backend.getIdentifiedDbms() in (DBMS.ORACLE, DBMS.DB2, DBMS.PGSQL, DBMS.MONETDB, DBMS.DERBY, DBMS.VERTICA, DBMS.PRESTO, DBMS.MIMERSQL, DBMS.CRATEDB, DBMS.CACHE, DBMS.FRONTBASE):
-            warnMsg = "schema names are going to be used on %s " % Backend.getIdentifiedDbms()
-            warnMsg += "for enumeration as the counterpart to database "
-            warnMsg += "names on other DBMSes"
+            warnMsg = "将在 %s 上使用架构名 " % Backend.getIdentifiedDbms()
+            warnMsg += "用于枚举，作为数据库 "
+            warnMsg += "其他 DBMS 上的名称"
             logger.warning(warnMsg)
 
-            infoMsg = "fetching database (schema) names"
+            infoMsg = "正在获取数据库（架构）名"
 
         elif Backend.getIdentifiedDbms() in (DBMS.ALTIBASE, DBMS.CUBRID):
-            warnMsg = "user names are going to be used on %s " % Backend.getIdentifiedDbms()
-            warnMsg += "for enumeration as the counterpart to database "
-            warnMsg += "names on other DBMSes"
+            warnMsg = "将在 %s 上使用用户名 " % Backend.getIdentifiedDbms()
+            warnMsg += "用于枚举，作为数据库 "
+            warnMsg += "其他 DBMS 上的名称"
             logger.warning(warnMsg)
 
-            infoMsg = "fetching database (user) names"
+            infoMsg = "正在获取数据库（用户）名"
 
         else:
-            infoMsg = "fetching database names"
+            infoMsg = "正在获取数据库名"
 
         if infoMsg:
             logger.info(infoMsg)
@@ -143,7 +143,7 @@ class Databases(object):
                 kb.data.cachedDbs = arrayizeValue(values)
 
         if not kb.data.cachedDbs and isInferenceAvailable() and not conf.direct:
-            infoMsg = "fetching number of databases"
+            infoMsg = "正在获取数据库数量"
             logger.info(infoMsg)
 
             if Backend.isDbms(DBMS.MYSQL) and not kb.data.has_information_schema:
@@ -153,7 +153,7 @@ class Databases(object):
             count = inject.getValue(query, union=False, error=False, expected=EXPECTED.INT, charsetType=CHARSET_TYPE.DIGITS)
 
             if not isNumPosStrValue(count):
-                errMsg = "unable to retrieve the number of databases"
+                errMsg = "无法获取数据库的数量"
                 logger.error(errMsg)
             else:
                 plusOne = Backend.getIdentifiedDbms() in PLUS_ONE_DBMSES
@@ -193,14 +193,14 @@ class Databases(object):
                     break
 
         if not kb.data.cachedDbs:
-            infoMsg = "falling back to current database"
+            infoMsg = "回退到当前数据库"
             logger.info(infoMsg)
             self.getCurrentDb()
 
             if kb.data.currentDb:
                 kb.data.cachedDbs = [kb.data.currentDb]
             else:
-                errMsg = "unable to retrieve the database names"
+                errMsg = "无法获取数据库名"
                 raise SqlmapNoneDataException(errMsg)
         else:
             kb.data.cachedDbs.sort()
@@ -218,8 +218,8 @@ class Databases(object):
 
         if bruteForce is None:
             if Backend.isDbms(DBMS.MYSQL) and not kb.data.has_information_schema:
-                warnMsg = "information_schema not available, "
-                warnMsg += "back-end DBMS is MySQL < 5.0"
+                warnMsg = "information_schema 不可用，"
+                warnMsg += "后端 DBMS 是 MySQL < 5.0"
                 logger.warning(warnMsg)
                 bruteForce = True
 
@@ -233,8 +233,8 @@ class Databases(object):
                     tables = None
 
                 if not tables:
-                    warnMsg = "cannot retrieve table names, "
-                    warnMsg += "back-end DBMS is %s" % Backend.getIdentifiedDbms()
+                    warnMsg = "无法获取表名，"
+                    warnMsg += "后端 DBMS 是 %s" % Backend.getIdentifiedDbms()
                     logger.warning(warnMsg)
                     bruteForce = True
                 else:
@@ -274,7 +274,7 @@ class Databases(object):
 
                 return kb.data.cachedTables
 
-            message = "do you want to use common table existence check? %s " % ("[Y/n/q]" if Backend.getIdentifiedDbms() in (DBMS.ACCESS, DBMS.MCKOI, DBMS.EXTREMEDB) else "[y/N/q]")
+            message = "你想使用常见表存在性检查吗？%s " % ("[Y/n/q]" if Backend.getIdentifiedDbms() in (DBMS.ACCESS, DBMS.MCKOI, DBMS.EXTREMEDB) else "[y/N/q]")
             choice = readInput(message, default='Y' if 'Y' in message else 'N').upper()
 
             if choice == 'N':
@@ -284,7 +284,7 @@ class Databases(object):
             else:
                 return tableExists(paths.COMMON_TABLES)
 
-        infoMsg = "fetching tables for database"
+        infoMsg = "正在获取数据库的表"
         infoMsg += "%s: '%s'" % ("s" if len(dbs) > 1 else "", ", ".join(unsafeSQLIdentificatorNaming(unArrayizeValue(db)) for db in sorted(dbs)))
         logger.info(infoMsg)
 
@@ -302,7 +302,7 @@ class Databases(object):
                         query += " WHERE %s" % condition
 
                         if conf.excludeSysDbs:
-                            infoMsg = "skipping system database%s '%s'" % ("s" if len(self.excludeDbsList) > 1 else "", ", ".join(unsafeSQLIdentificatorNaming(db) for db in self.excludeDbsList))
+                            infoMsg = "正在跳过系统数据库%s '%s'" % ("s" if len(self.excludeDbsList) > 1 else "", ", ".join(unsafeSQLIdentificatorNaming(db) for db in self.excludeDbsList))
                             logger.info(infoMsg)
                             query += " IN (%s)" % ','.join("'%s'" % unsafeSQLIdentificatorNaming(db) for db in sorted(dbs) if db not in self.excludeDbsList)
                         else:
@@ -337,13 +337,13 @@ class Databases(object):
 
                                 comment = unArrayizeValue(inject.getValue(query, blind=False, time=False))
                                 if not isNoneValue(comment):
-                                    infoMsg = "retrieved comment '%s' for table '%s'" % (comment, unsafeSQLIdentificatorNaming(table))
+                                    infoMsg = "已获取注释 '%s'，针对表 '%s'" % (comment, unsafeSQLIdentificatorNaming(table))
                                     if METADB_SUFFIX not in db:
-                                        infoMsg += " in database '%s'" % unsafeSQLIdentificatorNaming(db)
+                                        infoMsg += " 位于数据库 '%s'" % unsafeSQLIdentificatorNaming(db)
                                     logger.info(infoMsg)
                             else:
-                                warnMsg = "on %s it is not " % Backend.getIdentifiedDbms()
-                                warnMsg += "possible to get table comments"
+                                warnMsg = "在 %s 上不 " % Backend.getIdentifiedDbms()
+                                warnMsg += "能够获取表注释"
                                 singleTimeWarnMessage(warnMsg)
 
                         if db not in kb.data.cachedTables:
@@ -354,12 +354,12 @@ class Databases(object):
         if not kb.data.cachedTables and isInferenceAvailable() and not conf.direct:
             for db in dbs:
                 if conf.excludeSysDbs and db in self.excludeDbsList:
-                    infoMsg = "skipping system database '%s'" % unsafeSQLIdentificatorNaming(db)
+                    infoMsg = "正在跳过系统数据库 '%s'" % unsafeSQLIdentificatorNaming(db)
                     logger.info(infoMsg)
                     continue
 
                 if conf.exclude and re.search(conf.exclude, db, re.I) is not None:
-                    infoMsg = "skipping database '%s'" % unsafeSQLIdentificatorNaming(db)
+                    infoMsg = "正在跳过数据库 '%s'" % unsafeSQLIdentificatorNaming(db)
                     singleTimeLogMessage(infoMsg)
                     continue
 
@@ -367,8 +367,8 @@ class Databases(object):
                     if _query is None:
                         break
 
-                    infoMsg = "fetching number of tables for "
-                    infoMsg += "database '%s'" % unsafeSQLIdentificatorNaming(db)
+                    infoMsg = "正在获取表数量，针对 "
+                    infoMsg += "数据库 '%s'" % unsafeSQLIdentificatorNaming(db)
                     logger.info(infoMsg)
 
                     if Backend.getIdentifiedDbms() not in (DBMS.SQLITE, DBMS.FIREBIRD, DBMS.MAXDB, DBMS.ACCESS, DBMS.MCKOI, DBMS.EXTREMEDB):
@@ -379,14 +379,14 @@ class Databases(object):
                     count = inject.getValue(query, union=False, error=False, expected=EXPECTED.INT, charsetType=CHARSET_TYPE.DIGITS)
 
                     if count == 0:
-                        warnMsg = "database '%s' " % unsafeSQLIdentificatorNaming(db)
-                        warnMsg += "appears to be empty"
+                        warnMsg = "数据库 '%s' " % unsafeSQLIdentificatorNaming(db)
+                        warnMsg += "似乎为空"
                         logger.warning(warnMsg)
                         break
 
                     elif not isNumPosStrValue(count):
-                        warnMsg = "unable to retrieve the number of "
-                        warnMsg += "tables for database '%s'" % unsafeSQLIdentificatorNaming(db)
+                        warnMsg = "无法获取数量，针对 "
+                        warnMsg += "数据库 '%s' 的表" % unsafeSQLIdentificatorNaming(db)
                         singleTimeWarnMessage(warnMsg)
                         continue
 
@@ -428,26 +428,26 @@ class Databases(object):
 
                                     comment = unArrayizeValue(inject.getValue(query, union=False, error=False))
                                     if not isNoneValue(comment):
-                                        infoMsg = "retrieved comment '%s' for table '%s'" % (comment, unsafeSQLIdentificatorNaming(table))
+                                        infoMsg = "已获取注释 '%s'，针对表 '%s'" % (comment, unsafeSQLIdentificatorNaming(table))
                                         if METADB_SUFFIX not in db:
-                                            infoMsg += " in database '%s'" % unsafeSQLIdentificatorNaming(db)
+                                            infoMsg += " 位于数据库 '%s'" % unsafeSQLIdentificatorNaming(db)
                                         logger.info(infoMsg)
                                 else:
-                                    warnMsg = "on %s it is not " % Backend.getIdentifiedDbms()
-                                    warnMsg += "possible to get table comments"
+                                    warnMsg = "在 %s 上不 " % Backend.getIdentifiedDbms()
+                                    warnMsg += "能够获取表注释"
                                     singleTimeWarnMessage(warnMsg)
 
                         break
                     else:
-                        warnMsg = "unable to retrieve the table names "
-                        warnMsg += "for database '%s'" % unsafeSQLIdentificatorNaming(db)
+                        warnMsg = "无法获取表名 "
+                        warnMsg += "针对数据库 '%s'" % unsafeSQLIdentificatorNaming(db)
                         logger.warning(warnMsg)
 
         if isNoneValue(kb.data.cachedTables):
             kb.data.cachedTables.clear()
 
         if not kb.data.cachedTables:
-            errMsg = "unable to retrieve the table names for any database"
+            errMsg = "无法获取任何数据库的表名"
             if bruteForce is None:
                 logger.error(errMsg)
                 return self.getTables(bruteForce=True)
@@ -468,16 +468,16 @@ class Databases(object):
 
         if conf.db is None or conf.db == CURRENT_DB:
             if conf.db is None:
-                warnMsg = "missing database parameter. sqlmap is going "
-                warnMsg += "to use the current database to enumerate "
-                warnMsg += "table(s) columns"
+                warnMsg = "缺少数据库参数。sqlmap 将 "
+                warnMsg += "使用当前数据库来枚举 "
+                warnMsg += "表的列"
                 logger.warning(warnMsg)
 
             conf.db = self.getCurrentDb()
 
             if not conf.db:
-                errMsg = "unable to retrieve the current "
-                errMsg += "database name"
+                errMsg = "无法获取当前 "
+                errMsg += "数据库名"
                 raise SqlmapNoneDataException(errMsg)
 
         elif conf.db is not None:
@@ -485,8 +485,8 @@ class Databases(object):
                 conf.db = conf.db.upper()
 
             if ',' in conf.db:
-                errMsg = "only one database name is allowed when enumerating "
-                errMsg += "the tables' columns"
+                errMsg = "枚举时只允许一个数据库名 "
+                errMsg += "表的列"
                 raise SqlmapMissingMandatoryOptionException(errMsg)
 
         conf.db = safeSQLIdentificatorNaming(conf.db)
@@ -526,9 +526,9 @@ class Databases(object):
 
                 tblList = list(tblList)
             elif not conf.search:
-                errMsg = "unable to retrieve the tables"
+                errMsg = "无法获取表"
                 if METADB_SUFFIX not in conf.db:
-                    errMsg += " in database '%s'" % unsafeSQLIdentificatorNaming(conf.db)
+                    errMsg += " 位于数据库 '%s'" % unsafeSQLIdentificatorNaming(conf.db)
                 raise SqlmapNoneDataException(errMsg)
             else:
                 return kb.data.cachedColumns
@@ -540,14 +540,14 @@ class Databases(object):
 
         if bruteForce is None:
             if Backend.isDbms(DBMS.MYSQL) and not kb.data.has_information_schema:
-                warnMsg = "information_schema not available, "
-                warnMsg += "back-end DBMS is MySQL < 5.0"
+                warnMsg = "information_schema 不可用，"
+                warnMsg += "后端 DBMS 是 MySQL < 5.0"
                 logger.warning(warnMsg)
                 bruteForce = True
 
             elif Backend.getIdentifiedDbms() in (DBMS.ACCESS, DBMS.MCKOI, DBMS.EXTREMEDB, DBMS.RAIMA):
-                warnMsg = "cannot retrieve column names, "
-                warnMsg += "back-end DBMS is %s" % Backend.getIdentifiedDbms()
+                warnMsg = "无法获取列名，"
+                warnMsg += "后端 DBMS 是 %s" % Backend.getIdentifiedDbms()
                 singleTimeWarnMessage(warnMsg)
                 bruteForce = True
 
@@ -579,7 +579,7 @@ class Databases(object):
                 return kb.data.cachedColumns
 
             if kb.choices.columnExists is None:
-                message = "do you want to use common column existence check? %s" % ("[Y/n/q]" if Backend.getIdentifiedDbms() in (DBMS.ACCESS, DBMS.MCKOI, DBMS.EXTREMEDB) else "[y/N/q]")
+                message = "你想使用常见列存在性检查吗？%s" % ("[Y/n/q]" if Backend.getIdentifiedDbms() in (DBMS.ACCESS, DBMS.MCKOI, DBMS.EXTREMEDB) else "[y/N/q]")
                 kb.choices.columnExists = readInput(message, default='Y' if 'Y' in message else 'N').upper()
 
             if kb.choices.columnExists == 'N':
@@ -601,13 +601,13 @@ class Databases(object):
                 if conf.db is not None and len(kb.data.cachedColumns) > 0 \
                    and conf.db in kb.data.cachedColumns and tbl in \
                    kb.data.cachedColumns[conf.db]:
-                    infoMsg = "fetched table columns from "
-                    infoMsg += "database '%s'" % unsafeSQLIdentificatorNaming(conf.db)
+                    infoMsg = "已获取表的列，来源 "
+                    infoMsg += "数据库 '%s'" % unsafeSQLIdentificatorNaming(conf.db)
                     logger.info(infoMsg)
 
                     return {conf.db: kb.data.cachedColumns[conf.db]}
 
-                infoMsg = "fetching columns "
+                infoMsg = "正在获取列 "
                 condQuery = ""
 
                 if len(colList) > 0:
@@ -647,9 +647,9 @@ class Databases(object):
                 if dumpMode and colList:
                     values = [(_,) for _ in colList]
                 else:
-                    infoMsg += "for table '%s' " % unsafeSQLIdentificatorNaming(tbl)
+                    infoMsg += "针对表 '%s' " % unsafeSQLIdentificatorNaming(tbl)
                     if METADB_SUFFIX not in conf.db:
-                        infoMsg += "in database '%s'" % unsafeSQLIdentificatorNaming(conf.db)
+                        infoMsg += "位于数据库 '%s'" % unsafeSQLIdentificatorNaming(conf.db)
                     logger.info(infoMsg)
 
                     values = None
@@ -700,11 +700,11 @@ class Databases(object):
 
                                         comment = unArrayizeValue(inject.getValue(query, blind=False, time=False))
                                         if not isNoneValue(comment):
-                                            infoMsg = "retrieved comment '%s' for column '%s'" % (comment, name)
+                                            infoMsg = "已获取注释 '%s'，针对列 '%s'" % (comment, name)
                                             logger.info(infoMsg)
                                     else:
-                                        warnMsg = "on %s it is not " % Backend.getIdentifiedDbms()
-                                        warnMsg += "possible to get column comments"
+                                        warnMsg = "在 %s 上不 " % Backend.getIdentifiedDbms()
+                                        warnMsg += "能够获取列注释"
                                         singleTimeWarnMessage(warnMsg)
 
                                 if len(columnData) == 1:
@@ -737,13 +737,13 @@ class Databases(object):
                 if conf.db is not None and len(kb.data.cachedColumns) > 0 \
                    and conf.db in kb.data.cachedColumns and tbl in \
                    kb.data.cachedColumns[conf.db]:
-                    infoMsg = "fetched table columns from "
-                    infoMsg += "database '%s'" % unsafeSQLIdentificatorNaming(conf.db)
+                    infoMsg = "已获取表的列，来源 "
+                    infoMsg += "数据库 '%s'" % unsafeSQLIdentificatorNaming(conf.db)
                     logger.info(infoMsg)
 
                     return {conf.db: kb.data.cachedColumns[conf.db]}
 
-                infoMsg = "fetching columns "
+                infoMsg = "正在获取列 "
                 condQuery = ""
 
                 if len(colList) > 0:
@@ -797,9 +797,9 @@ class Databases(object):
                     for value in colList:
                         columns[safeSQLIdentificatorNaming(value)] = None
                 else:
-                    infoMsg += "for table '%s' " % unsafeSQLIdentificatorNaming(tbl)
+                    infoMsg += "针对表 '%s' " % unsafeSQLIdentificatorNaming(tbl)
                     if METADB_SUFFIX not in conf.db:
-                        infoMsg += "in database '%s'" % unsafeSQLIdentificatorNaming(conf.db)
+                        infoMsg += "位于数据库 '%s'" % unsafeSQLIdentificatorNaming(conf.db)
                     logger.info(infoMsg)
 
                     count = inject.getValue(query, union=False, error=False, expected=EXPECTED.INT, charsetType=CHARSET_TYPE.DIGITS)
@@ -818,10 +818,10 @@ class Databases(object):
                                     index += 1
 
                         if not columns:
-                            errMsg = "unable to retrieve the %scolumns " % ("number of " if not Backend.isDbms(DBMS.MSSQL) else "")
-                            errMsg += "for table '%s' " % unsafeSQLIdentificatorNaming(tbl)
+                            errMsg = "无法获取 %s列 " % ("number of " if not Backend.isDbms(DBMS.MSSQL) else "")
+                            errMsg += "针对表 '%s' " % unsafeSQLIdentificatorNaming(tbl)
                             if METADB_SUFFIX not in conf.db:
-                                errMsg += "in database '%s'" % unsafeSQLIdentificatorNaming(conf.db)
+                                errMsg += "位于数据库 '%s'" % unsafeSQLIdentificatorNaming(conf.db)
                             logger.error(errMsg)
                             continue
 
@@ -872,11 +872,11 @@ class Databases(object):
 
                                 comment = unArrayizeValue(inject.getValue(query, union=False, error=False))
                                 if not isNoneValue(comment):
-                                    infoMsg = "retrieved comment '%s' for column '%s'" % (comment, column)
+                                    infoMsg = "已获取注释 '%s'，针对列 '%s'" % (comment, column)
                                     logger.info(infoMsg)
                             else:
-                                warnMsg = "on %s it is not " % Backend.getIdentifiedDbms()
-                                warnMsg += "possible to get column comments"
+                                warnMsg = "在 %s 上不 " % Backend.getIdentifiedDbms()
+                                warnMsg += "能够获取列注释"
                                 singleTimeWarnMessage(warnMsg)
 
                         if not onlyColNames:
@@ -921,10 +921,10 @@ class Databases(object):
                         kb.data.cachedColumns[safeSQLIdentificatorNaming(conf.db)] = table
 
         if not kb.data.cachedColumns:
-            warnMsg = "unable to retrieve column names for "
+            warnMsg = "无法获取列名，针对 "
             warnMsg += ("table '%s' " % unsafeSQLIdentificatorNaming(unArrayizeValue(tblList))) if len(tblList) == 1 else "any table "
             if METADB_SUFFIX not in conf.db:
-                warnMsg += "in database '%s'" % unsafeSQLIdentificatorNaming(conf.db)
+                warnMsg += "位于数据库 '%s'" % unsafeSQLIdentificatorNaming(conf.db)
             logger.warning(warnMsg)
 
             if bruteForce is None:
@@ -934,7 +934,7 @@ class Databases(object):
 
     @stackedmethod
     def getSchema(self):
-        infoMsg = "enumerating database management system schema"
+        infoMsg = "正在枚举数据库管理系统的架构"
         logger.info(infoMsg)
 
         try:
@@ -947,7 +947,7 @@ class Databases(object):
 
             self.getTables()
 
-            infoMsg = "fetched tables: "
+            infoMsg = "已获取的表: "
             infoMsg += ", ".join(["%s" % ", ".join("'%s%s%s'" % (unsafeSQLIdentificatorNaming(db), ".." if Backend.isDbms(DBMS.MSSQL) or Backend.isDbms(DBMS.SYBASE) else '.', unsafeSQLIdentificatorNaming(_)) if db else "'%s'" % unsafeSQLIdentificatorNaming(_) for _ in tbl) for db, tbl in kb.data.cachedTables.items()])
             logger.info(infoMsg)
 
@@ -991,9 +991,9 @@ class Databases(object):
 
     def getCount(self):
         if not conf.tbl:
-            warnMsg = "missing table parameter, sqlmap will retrieve "
-            warnMsg += "the number of entries for all database "
-            warnMsg += "management system databases' tables"
+            warnMsg = "缺少表参数，sqlmap 将获取 "
+            warnMsg += "所有数据库的条目数 "
+            warnMsg += "管理系统数据库的表"
             logger.warning(warnMsg)
 
         elif "." in conf.tbl:
@@ -1001,9 +1001,9 @@ class Databases(object):
                 conf.db, conf.tbl = conf.tbl.split('.', 1)
 
         if conf.tbl is not None and conf.db is None and Backend.getIdentifiedDbms() not in (DBMS.SQLITE, DBMS.ACCESS, DBMS.FIREBIRD, DBMS.MCKOI, DBMS.EXTREMEDB):
-            warnMsg = "missing database parameter. sqlmap is going to "
-            warnMsg += "use the current database to retrieve the "
-            warnMsg += "number of entries for table '%s'" % unsafeSQLIdentificatorNaming(conf.tbl)
+            warnMsg = "缺少数据库参数。sqlmap 将 "
+            warnMsg += "使用当前数据库来获取 "
+            warnMsg += "表 '%s' 的条目数" % unsafeSQLIdentificatorNaming(conf.tbl)
             logger.warning(warnMsg)
 
             conf.db = self.getCurrentDb()
@@ -1023,7 +1023,7 @@ class Databases(object):
         return kb.data.cachedCounts
 
     def getStatements(self):
-        infoMsg = "fetching SQL statements"
+        infoMsg = "正在获取 SQL 语句"
         logger.info(infoMsg)
 
         rootQuery = queries[Backend.getIdentifiedDbms()].statements
@@ -1051,7 +1051,7 @@ class Databases(object):
                 break
 
         if not kb.data.cachedStatements and isInferenceAvailable() and not conf.direct:
-            infoMsg = "fetching number of statements"
+            infoMsg = "正在获取语句数量"
             logger.info(infoMsg)
 
             query = rootQuery.blind.count
@@ -1064,7 +1064,7 @@ class Databases(object):
             if count == 0:
                 return kb.data.cachedStatements
             elif not isNumPosStrValue(count):
-                errMsg = "unable to retrieve the number of statements"
+                errMsg = "无法获取语句的数量"
                 raise SqlmapNoneDataException(errMsg)
 
             plusOne = Backend.getIdentifiedDbms() in PLUS_ONE_DBMSES
@@ -1093,7 +1093,7 @@ class Databases(object):
                     kb.data.cachedStatements.append(value)
 
         if not kb.data.cachedStatements:
-            errMsg = "unable to retrieve the statements"
+            errMsg = "无法获取语句"
             logger.error(errMsg)
         else:
             kb.data.cachedStatements = [_.replace(REFLECTED_VALUE_MARKER, "<payload>") for _ in kb.data.cachedStatements]

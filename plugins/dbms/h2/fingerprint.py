@@ -84,19 +84,19 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.H2
+        infoMsg = "正在测试 %s" % DBMS.H2
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("ZERO()=0")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.H2
+            infoMsg = "正在确认 %s" % DBMS.H2
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("LEAST(ROUNDMAGIC(PI()),3)=3")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.H2
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.H2
                 logger.warning(warnMsg)
 
                 return False
@@ -107,11 +107,11 @@ class Fingerprint(GenericFingerprint):
 
                 return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.H2
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.H2
             logger.warning(warnMsg)
 
             return False
 
     def getHostname(self):
-        warnMsg = "on H2 it is not possible to enumerate the hostname"
+        warnMsg = "在 H2 上无法枚举主机名"
         logger.warning(warnMsg)

@@ -87,7 +87,7 @@ class Dump(object):
             try:
                 self._outputFP.write(text)
             except IOError as ex:
-                errMsg = "error occurred while writing to log file ('%s')" % getSafeExString(ex)
+                errMsg = "写入日志文件时发生错误 ('%s')" % getSafeExString(ex)
                 raise SqlmapGenericException(errMsg)
 
             if multiThreadMode:
@@ -111,7 +111,7 @@ class Dump(object):
         try:
             self._outputFP = openFile(self._outputFile, "ab" if not conf.flushSession else "wb")
         except IOError as ex:
-            errMsg = "error occurred while opening log file ('%s')" % getSafeExString(ex)
+            errMsg = "打开日志文件时发生错误 ('%s')" % getSafeExString(ex)
             raise SqlmapGenericException(errMsg)
 
     def singleString(self, data, content_type=None):
@@ -392,7 +392,7 @@ class Dump(object):
 
                 self._write("+%s+%s+\n" % (lines1, lines2))
         else:
-            logger.error("unable to retrieve the number of entries for any table")
+            logger.error("无法获取任何表的条目数")
 
     def dbTableValues(self, tableValues):
         replication = None
@@ -419,8 +419,8 @@ class Dump(object):
                 dumpDbPath = os.path.join(conf.dumpPath, normalizeUnicode(unsafeSQLIdentificatorNaming(db)))
             except (UnicodeError, OSError):
                 tempDir = tempfile.mkdtemp(prefix="sqlmapdb")
-                warnMsg = "currently unable to use regular dump directory. "
-                warnMsg += "Using temporary directory '%s' instead" % tempDir
+                warnMsg = "当前无法使用常规导出目录。 "
+                warnMsg += "改用临时目录 '%s'" % tempDir
                 logger.warning(warnMsg)
 
                 dumpDbPath = tempDir
@@ -442,9 +442,9 @@ class Dump(object):
                             os.makedirs(dumpDbPath)
                         except Exception as ex:
                             tempDir = tempfile.mkdtemp(prefix="sqlmapdb")
-                            warnMsg = "unable to create dump directory "
+                            warnMsg = "无法创建导出目录 "
                             warnMsg += "'%s' (%s). " % (dumpDbPath, getSafeExString(ex))
-                            warnMsg += "Using temporary directory '%s' instead" % tempDir
+                            warnMsg += "改用临时目录 '%s'" % tempDir
                             logger.warning(warnMsg)
 
                             dumpDbPath = tempDir
@@ -583,9 +583,9 @@ class Dump(object):
             rtable.beginTransaction()
 
         if count > TRIM_STDOUT_DUMP_SIZE:
-            warnMsg = "console output will be trimmed to "
-            warnMsg += "last %d rows due to " % TRIM_STDOUT_DUMP_SIZE
-            warnMsg += "large table size"
+            warnMsg = "控制台输出将被截断为 "
+            warnMsg += "最后 %d 行，因为 " % TRIM_STDOUT_DUMP_SIZE
+            warnMsg += "表的大小较大"
             logger.warning(warnMsg)
 
         for i in xrange(count):
@@ -623,7 +623,7 @@ class Dump(object):
 
                                 _ = re.sub(r"[^\w]", UNSAFE_DUMP_FILEPATH_REPLACEMENT, normalizeUnicode(unsafeSQLIdentificatorNaming(column)))
                                 filepath = os.path.join(dumpDbPath, "%s-%d.bin" % (_, randomInt(8)))
-                                warnMsg = "writing binary ('%s') content to file '%s' " % (mimetype, filepath)
+                                warnMsg = "正在将二进制 ('%s') 内容写入文件 '%s' " % (mimetype, filepath)
                                 logger.warning(warnMsg)
 
                                 with openFile(filepath, "w+b", None) as f:
@@ -659,7 +659,7 @@ class Dump(object):
 
         if conf.dumpFormat == DUMP_FORMAT.SQLITE:
             rtable.endTransaction()
-            logger.info("table '%s.%s' dumped to SQLITE database '%s'" % (db, table, replication.dbpath))
+            logger.info("表 '%s.%s' 已导出到 SQLITE 数据库 '%s'" % (db, table, replication.dbpath))
 
         elif conf.dumpFormat in (DUMP_FORMAT.CSV, DUMP_FORMAT.HTML):
             if conf.dumpFormat == DUMP_FORMAT.HTML:
@@ -668,7 +668,7 @@ class Dump(object):
                 dataToDumpFile(dumpFP, "\n")
             dumpFP.close()
 
-            msg = "table '%s.%s' dumped to %s file '%s'" % (db, table, conf.dumpFormat, dumpFileName)
+            msg = "表 '%s.%s' 已导出到 %s 文件 '%s'" % (db, table, conf.dumpFormat, dumpFileName)
             if not warnFile:
                 logger.info(msg)
             else:
@@ -701,8 +701,8 @@ class Dump(object):
                             continue
 
             if found:
-                msg = "column%s found in the " % colConsiderStr
-                msg += "following databases:"
+                msg = "列%s 已找到，位于 " % colConsiderStr
+                msg += "以下数据库: "
                 self._write(msg)
 
                 self.dbTableColumns(found)

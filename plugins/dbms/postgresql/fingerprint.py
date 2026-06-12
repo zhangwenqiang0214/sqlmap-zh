@@ -105,20 +105,20 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.PGSQL
+        infoMsg = "正在测试 %s" % DBMS.PGSQL
         logger.info(infoMsg)
 
         # NOTE: Vertica works too without the CONVERT_TO()
         result = inject.checkBooleanExpression("CONVERT_TO('[RANDSTR]', QUOTE_IDENT(NULL)) IS NULL")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.PGSQL
+            infoMsg = "正在确认 %s" % DBMS.PGSQL
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("COALESCE([RANDNUM], NULL)=[RANDNUM]")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.PGSQL
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.PGSQL
                 logger.warning(warnMsg)
 
                 return False
@@ -130,7 +130,7 @@ class Fingerprint(GenericFingerprint):
             if not conf.extensiveFp:
                 return True
 
-            infoMsg = "actively fingerprinting %s" % DBMS.PGSQL
+            infoMsg = "正在主动对 %s 进行指纹识别" % DBMS.PGSQL
             logger.info(infoMsg)
 
             if inject.checkBooleanExpression("JSON_QUERY(NULL::jsonb, '$') IS NULL"):
@@ -196,7 +196,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.PGSQL
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.PGSQL
             logger.warning(warnMsg)
 
             return False
@@ -205,7 +205,7 @@ class Fingerprint(GenericFingerprint):
         if Backend.getOs():
             return
 
-        infoMsg = "fingerprinting the back-end DBMS operating system"
+        infoMsg = "正在对后端 DBMS 操作系统进行指纹识别"
         logger.info(infoMsg)
 
         self.createSupportTbl(self.fileTblName, self.tblField, "character(10000)")
@@ -227,7 +227,7 @@ class Fingerprint(GenericFingerprint):
         if Backend.getOs() is None:
             Backend.setOs(OS.LINUX)
 
-        infoMsg = "the back-end DBMS operating system is %s" % Backend.getOs()
+        infoMsg = "后端 DBMS 操作系统是 %s" % Backend.getOs()
         logger.info(infoMsg)
 
         self.cleanup(onlyFileTbl=True)

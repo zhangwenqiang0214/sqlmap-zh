@@ -51,12 +51,12 @@ class Wordlist(six.Iterator):
                 try:
                     _ = zipfile.ZipFile(self.current, 'r')
                 except zipfile.error as ex:
-                    errMsg = "something appears to be wrong with "
-                    errMsg += "the file '%s' ('%s'). Please make " % (self.current, getSafeExString(ex))
-                    errMsg += "sure that you haven't made any changes to it"
+                    errMsg = "似乎出现了问题，关于 "
+                    errMsg += "文件 '%s' ('%s')。请确保 " % (self.current, getSafeExString(ex))
+                    errMsg += "确保你没有对其做任何更改"
                     raise SqlmapInstallationException(errMsg)
                 if len(_.namelist()) == 0:
-                    errMsg = "no file(s) inside '%s'" % self.current
+                    errMsg = "'%s' 内没有文件" % self.current
                     raise SqlmapDataException(errMsg)
                 self.fp = _.open(_.namelist()[0])
             else:
@@ -77,9 +77,9 @@ class Wordlist(six.Iterator):
             try:
                 retVal = next(self.iter).rstrip()
             except zipfile.error as ex:
-                errMsg = "something appears to be wrong with "
-                errMsg += "the file '%s' ('%s'). Please make " % (self.current, getSafeExString(ex))
-                errMsg += "sure that you haven't made any changes to it"
+                errMsg = "似乎出现了问题，关于 "
+                errMsg += "文件 '%s' ('%s')。请确保 " % (self.current, getSafeExString(ex))
+                errMsg += "确保你没有对其做任何更改"
                 raise SqlmapInstallationException(errMsg)
             except StopIteration:
                 self.adjust()

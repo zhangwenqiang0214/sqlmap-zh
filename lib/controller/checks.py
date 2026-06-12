@@ -155,8 +155,8 @@ def checkSqlInjection(place, parameter, value):
                 # DBMS
 
                 if kb.reduceTests is None and not conf.testFilter and (intersect(Backend.getErrorParsedDBMSes(), SUPPORTED_DBMS, True) or kb.heuristicDbms or injection.dbms):
-                    msg = "it looks like the back-end DBMS is '%s'. " % (Format.getErrorParsedDBMSes() or kb.heuristicDbms or joinValue(injection.dbms, '/'))
-                    msg += "Do you want to skip test payloads specific for other DBMSes? [Y/n]"
+                    msg = "看起来后端 DBMS 是 '%s'。 " % (Format.getErrorParsedDBMSes() or kb.heuristicDbms or joinValue(injection.dbms, '/'))
+                    msg += "你想跳过其他 DBMS 专用的测试 payload 吗？[Y/n]"
                     kb.reduceTests = (Backend.getErrorParsedDBMSes() or [kb.heuristicDbms]) if readInput(msg, default='Y', boolean=True) else []
 
             # If the DBMS has been fingerprinted (via DBMS-specific error
@@ -164,8 +164,8 @@ def checkSqlInjection(place, parameter, value):
             # payload), ask the user to extend the tests to all DBMS-specific,
             # regardless of --level and --risk values provided
             if kb.extendTests is None and not conf.testFilter and (conf.level < 5 or conf.risk < 3) and (intersect(Backend.getErrorParsedDBMSes(), SUPPORTED_DBMS, True) or kb.heuristicDbms or injection.dbms):
-                msg = "for the remaining tests, do you want to include all tests "
-                msg += "for '%s' extending provided " % (Format.getErrorParsedDBMSes() or kb.heuristicDbms or joinValue(injection.dbms, '/'))
+                msg = "对于剩余的测试，你想包含 "
+                msg += "针对 '%s' 的所有测试，扩展所提供的 " % (Format.getErrorParsedDBMSes() or kb.heuristicDbms or joinValue(injection.dbms, '/'))
                 msg += "level (%d)" % conf.level if conf.level < 5 else ""
                 msg += " and " if conf.level < 5 and conf.risk < 3 else ""
                 msg += "risk (%d)" % conf.risk if conf.risk < 3 else ""
@@ -205,8 +205,8 @@ def checkSqlInjection(place, parameter, value):
                         title = title.replace("[COLSTOP]", str(conf.uColsStop))
 
                 elif conf.uCols is not None:
-                    debugMsg = "skipping test '%s' because the user " % title
-                    debugMsg += "provided custom column range %s" % conf.uCols
+                    debugMsg = "正在跳过测试 '%s'，因为用户 " % title
+                    debugMsg += "提供了自定义列范围 %s" % conf.uCols
                     logger.debug(debugMsg)
                     continue
 
@@ -225,18 +225,18 @@ def checkSqlInjection(place, parameter, value):
             # Skip test if the user's wants to test only for a specific
             # technique
             if conf.technique and isinstance(conf.technique, list) and stype not in conf.technique:
-                debugMsg = "skipping test '%s' because user " % title
-                debugMsg += "specified testing of only "
-                debugMsg += "%s techniques" % " & ".join(PAYLOAD.SQLINJECTION[_] for _ in conf.technique)
+                debugMsg = "正在跳过测试 '%s'，因为用户 " % title
+                debugMsg += "指定只测试 "
+                debugMsg += "%s 技术" % " & ".join(PAYLOAD.SQLINJECTION[_] for _ in conf.technique)
                 logger.debug(debugMsg)
                 continue
 
             # Skip test if it is the same SQL injection type already
             # identified by another test
             if injection.data and stype in injection.data:
-                debugMsg = "skipping test '%s' because " % title
-                debugMsg += "the payload for %s has " % PAYLOAD.SQLINJECTION[stype]
-                debugMsg += "already been identified"
+                debugMsg = "正在跳过测试 '%s'，因为 " % title
+                debugMsg += "用于 %s 的 payload 已 " % PAYLOAD.SQLINJECTION[stype]
+                debugMsg += "已被识别"
                 logger.debug(debugMsg)
                 continue
 
@@ -249,16 +249,16 @@ def checkSqlInjection(place, parameter, value):
             # Skip tests if title, vector or DBMS is not included by the
             # given test filter
             if conf.testFilter and not any(conf.testFilter in str(item) or re.search(conf.testFilter, str(item), re.I) for item in (test.title, test.vector, payloadDbms)):
-                debugMsg = "skipping test '%s' because its " % title
-                debugMsg += "name/vector/DBMS is not included by the given filter"
+                debugMsg = "正在跳过测试 '%s'，因为它的 " % title
+                debugMsg += "名称/向量/DBMS 未被所给的过滤器包含"
                 logger.debug(debugMsg)
                 continue
 
             # Skip tests if title, vector or DBMS is included by the
             # given skip filter
             if conf.testSkip and any(conf.testSkip in str(item) or re.search(conf.testSkip, str(item), re.I) for item in (test.title, test.vector, payloadDbms)):
-                debugMsg = "skipping test '%s' because its " % title
-                debugMsg += "name/vector/DBMS is included by the given skip filter"
+                debugMsg = "正在跳过测试 '%s'，因为它的 " % title
+                debugMsg += "名称/向量/DBMS 已被所给的 skip 过滤器包含"
                 logger.debug(debugMsg)
                 continue
 
@@ -266,14 +266,14 @@ def checkSqlInjection(place, parameter, value):
                 # Skip DBMS-specific test if it does not match the user's
                 # provided DBMS
                 if conf.dbms and not intersect(payloadDbms, conf.dbms, True):
-                    debugMsg = "skipping test '%s' because " % title
-                    debugMsg += "its declared DBMS is different than provided"
+                    debugMsg = "正在跳过测试 '%s'，因为 " % title
+                    debugMsg += "它声明的 DBMS 与所提供的不同"
                     logger.debug(debugMsg)
                     continue
 
                 elif kb.dbmsFilter and not intersect(payloadDbms, kb.dbmsFilter, True):
-                    debugMsg = "skipping test '%s' because " % title
-                    debugMsg += "its declared DBMS is different than provided"
+                    debugMsg = "正在跳过测试 '%s'，因为 " % title
+                    debugMsg += "它声明的 DBMS 与所提供的不同"
                     logger.debug(debugMsg)
                     continue
 
@@ -283,17 +283,17 @@ def checkSqlInjection(place, parameter, value):
                 # Skip DBMS-specific test if it does not match the
                 # previously identified DBMS (via DBMS-specific payload)
                 elif injection.dbms and not intersect(payloadDbms, injection.dbms, True):
-                    debugMsg = "skipping test '%s' because " % title
-                    debugMsg += "its declared DBMS is different than identified"
+                    debugMsg = "正在跳过测试 '%s'，因为 " % title
+                    debugMsg += "它声明的 DBMS 与识别出的不同"
                     logger.debug(debugMsg)
                     continue
 
                 # Skip DBMS-specific test if it does not match the
                 # previously identified DBMS (via DBMS-specific error message)
                 elif kb.reduceTests and not intersect(payloadDbms, kb.reduceTests, True):
-                    debugMsg = "skipping test '%s' because the heuristic " % title
-                    debugMsg += "tests showed that the back-end DBMS "
-                    debugMsg += "could be '%s'" % unArrayizeValue(kb.reduceTests)
+                    debugMsg = "正在跳过测试 '%s'，因为启发式 " % title
+                    debugMsg += "测试表明后端 DBMS "
+                    debugMsg += "可能是 '%s'" % unArrayizeValue(kb.reduceTests)
                     logger.debug(debugMsg)
                     continue
 
@@ -306,16 +306,16 @@ def checkSqlInjection(place, parameter, value):
                 # Skip test if the risk is higher than the provided (or default)
                 # value
                 if test.risk > conf.risk:
-                    debugMsg = "skipping test '%s' because the risk (%d) " % (title, test.risk)
-                    debugMsg += "is higher than the provided (%d)" % conf.risk
+                    debugMsg = "正在跳过测试 '%s'，因为风险 (%d) " % (title, test.risk)
+                    debugMsg += "高于所提供的 (%d)" % conf.risk
                     logger.debug(debugMsg)
                     continue
 
                 # Skip test if the level is higher than the provided (or default)
                 # value
                 if test.level > conf.level:
-                    debugMsg = "skipping test '%s' because the level (%d) " % (title, test.level)
-                    debugMsg += "is higher than the provided (%d)" % conf.level
+                    debugMsg = "正在跳过测试 '%s'，因为级别 (%d) " % (title, test.level)
+                    debugMsg += "高于所提供的 (%d)" % conf.level
                     logger.debug(debugMsg)
                     continue
 
@@ -329,15 +329,15 @@ def checkSqlInjection(place, parameter, value):
                     break
 
             if clause != [0] and injection.clause and injection.clause != [0] and not clauseMatch:
-                debugMsg = "skipping test '%s' because the clauses " % title
-                debugMsg += "differ from the clause already identified"
+                debugMsg = "正在跳过测试 '%s'，因为子句 " % title
+                debugMsg += "与已识别的子句不同"
                 logger.debug(debugMsg)
                 continue
 
             # Skip test if the user provided custom character (for UNION-based payloads)
             if conf.uChar is not None and ("random number" in title or "(NULL)" in title):
-                debugMsg = "skipping test '%s' because the user " % title
-                debugMsg += "provided a specific character, %s" % conf.uChar
+                debugMsg = "正在跳过测试 '%s'，因为用户 " % title
+                debugMsg += "提供了特定字符 %s" % conf.uChar
                 logger.debug(debugMsg)
                 continue
 
@@ -347,19 +347,19 @@ def checkSqlInjection(place, parameter, value):
                     _ = test.request.columns.split('-')[-1]
                     if conf.uCols is None and _.isdigit():
                         if kb.futileUnion is None:
-                            msg = "it is recommended to perform "
-                            msg += "only basic UNION tests if there is not "
-                            msg += "at least one other (potential) "
-                            msg += "technique found. Do you want to reduce "
-                            msg += "the number of requests? [Y/n] "
+                            msg = "建议仅执行 "
+                            msg += "基本的 UNION 测试，如果不存在 "
+                            msg += "至少另一个（潜在的） "
+                            msg += "找到的技术。你想减少 "
+                            msg += "请求数量吗？[Y/n] "
                             kb.futileUnion = readInput(msg, default='Y', boolean=True)
 
                         if kb.futileUnion and int(_) > 10:
-                            debugMsg = "skipping test '%s'" % title
+                            debugMsg = "正在跳过测试 '%s'" % title
                             logger.debug(debugMsg)
                             continue
 
-            infoMsg = "testing '%s'" % title
+            infoMsg = "正在测试 '%s'" % title
             logger.info(infoMsg)
 
             # Force back-end DBMS according to the current test DBMS value
@@ -546,7 +546,7 @@ def checkSqlInjection(place, parameter, value):
                                         _ = comparison(kb.heuristicPage, None, getRatioValue=True)
                                         if (_ or 0) > (kb.matchRatio or 0):
                                             kb.matchRatio = _
-                                            logger.debug("adjusting match ratio for current parameter to %.3f" % kb.matchRatio)
+                                            logger.debug("将当前参数的匹配比率调整为 %.3f" % kb.matchRatio)
 
                                     # Reducing false-positive "appears" messages in heavily dynamic environment
                                     if kb.heavilyDynamic and not Request.queryPage(reqPayload, place, raise404=False):
@@ -574,7 +574,7 @@ def checkSqlInjection(place, parameter, value):
                                                     suggestion = conf.string = candidate
                                                     injectable = True
 
-                                                    infoMsg = "%sparameter '%s' appears to be '%s' injectable (with --string=\"%s\")" % ("%s " % paramType if paramType != parameter else "", parameter, title, repr(conf.string).lstrip('u').strip("'"))
+                                                    infoMsg = "%s参数 '%s' 似乎是 '%s' 可注入的 (使用 --string=\"%s\")" % ("%s " % paramType if paramType != parameter else "", parameter, title, repr(conf.string).lstrip('u').strip("'"))
                                                     logger.info(infoMsg)
 
                                                     break
@@ -584,7 +584,7 @@ def checkSqlInjection(place, parameter, value):
                                     if all((falseCode, trueCode)) and falseCode != trueCode and trueCode != kb.heuristicCode:
                                         suggestion = conf.code = trueCode
 
-                                        infoMsg = "%sparameter '%s' appears to be '%s' injectable (with --code=%d)" % ("%s " % paramType if paramType != parameter else "", parameter, title, conf.code)
+                                        infoMsg = "%s参数 '%s' 似乎是 '%s' 可注入的 (使用 --code=%d)" % ("%s " % paramType if paramType != parameter else "", parameter, title, conf.code)
                                         logger.info(infoMsg)
                                     else:
                                         trueSet = set(extractTextTagContent(trueRawResponse))
@@ -609,7 +609,7 @@ def checkSqlInjection(place, parameter, value):
 
                                             suggestion = conf.string = candidate
 
-                                            infoMsg = "%sparameter '%s' appears to be '%s' injectable (with --string=\"%s\")" % ("%s " % paramType if paramType != parameter else "", parameter, title, repr(conf.string).lstrip('u').strip("'"))
+                                            infoMsg = "%s参数 '%s' 似乎是 '%s' 可注入的 (使用 --string=\"%s\")" % ("%s " % paramType if paramType != parameter else "", parameter, title, repr(conf.string).lstrip('u').strip("'"))
                                             logger.info(infoMsg)
 
                                         if not any((conf.string, conf.notString)):
@@ -623,11 +623,11 @@ def checkSqlInjection(place, parameter, value):
 
                                                 suggestion = conf.notString = candidate
 
-                                                infoMsg = "%sparameter '%s' appears to be '%s' injectable (with --not-string=\"%s\")" % ("%s " % paramType if paramType != parameter else "", parameter, title, repr(conf.notString).lstrip('u').strip("'"))
+                                                infoMsg = "%s参数 '%s' 似乎是 '%s' 可注入的 (使用 --not-string=\"%s\")" % ("%s " % paramType if paramType != parameter else "", parameter, title, repr(conf.notString).lstrip('u').strip("'"))
                                                 logger.info(infoMsg)
 
                                 if not suggestion:
-                                    infoMsg = "%sparameter '%s' appears to be '%s' injectable " % ("%s " % paramType if paramType != parameter else "", parameter, title)
+                                    infoMsg = "%s参数 '%s' 似乎是 '%s' 可注入的 " % ("%s " % paramType if paramType != parameter else "", parameter, title)
                                     singleTimeLogMessage(infoMsg)
 
                         # In case of error-based SQL injection
@@ -645,15 +645,15 @@ def checkSqlInjection(place, parameter, value):
                                     result = output == '1'
 
                                     if result:
-                                        infoMsg = "%sparameter '%s' is '%s' injectable " % ("%s " % paramType if paramType != parameter else "", parameter, title)
+                                        infoMsg = "%s参数 '%s' 是 '%s' 可注入的 " % ("%s " % paramType if paramType != parameter else "", parameter, title)
                                         logger.info(infoMsg)
 
                                         injectable = True
 
                             except SqlmapConnectionException as ex:
-                                debugMsg = "problem occurred most likely because the "
-                                debugMsg += "server hasn't recovered as expected from the "
-                                debugMsg += "used error-based payload ('%s')" % getSafeExString(ex)
+                                debugMsg = "发生问题，很可能是因为 "
+                                debugMsg += "服务器未按预期恢复，由于 "
+                                debugMsg += "所用的基于报错的 payload ('%s')" % getSafeExString(ex)
                                 logger.debug(debugMsg)
 
                         # In case of time-based blind or stacked queries
@@ -674,7 +674,7 @@ def checkSqlInjection(place, parameter, value):
                                 trueResult = Request.queryPage(reqPayload, place, timeBasedCompare=True, raise404=False)
 
                                 if trueResult:
-                                    infoMsg = "%sparameter '%s' appears to be '%s' injectable " % ("%s " % paramType if paramType != parameter else "", parameter, title)
+                                    infoMsg = "%s参数 '%s' 似乎是 '%s' 可注入的 " % ("%s " % paramType if paramType != parameter else "", parameter, title)
                                     logger.info(infoMsg)
 
                                     injectable = True
@@ -694,26 +694,26 @@ def checkSqlInjection(place, parameter, value):
                             elif not Backend.getIdentifiedDbms():
                                 if kb.heuristicDbms is None:
                                     if kb.heuristicTest == HEURISTIC_TEST.POSITIVE or injection.data:
-                                        warnMsg = "using unescaped version of the test "
-                                        warnMsg += "because of zero knowledge of the "
-                                        warnMsg += "back-end DBMS. You can try to "
-                                        warnMsg += "explicitly set it with option '--dbms'"
+                                        warnMsg = "正在使用测试的未转义版本 "
+                                        warnMsg += "因为完全不了解 "
+                                        warnMsg += "后端 DBMS。你可以尝试 "
+                                        warnMsg += "使用选项 '--dbms' 显式设置它"
                                         singleTimeWarnMessage(warnMsg)
                                 else:
                                     Backend.forceDbms(kb.heuristicDbms)
 
                             if unionExtended:
-                                infoMsg = "automatically extending ranges for UNION "
-                                infoMsg += "query injection technique tests as "
-                                infoMsg += "there is at least one other (potential) "
-                                infoMsg += "technique found"
+                                infoMsg = "正在自动扩展 UNION "
+                                infoMsg += "查询注入技术测试，因为 "
+                                infoMsg += "至少还有另一个（潜在的） "
+                                infoMsg += "找到的技术"
                                 singleTimeLogMessage(infoMsg)
 
                             # Test for UNION query SQL injection
                             reqPayload, vector = unionTest(comment, place, parameter, value, prefix, suffix)
 
                             if isinstance(reqPayload, six.string_types):
-                                infoMsg = "%sparameter '%s' is '%s' injectable" % ("%s " % paramType if paramType != parameter else "", parameter, title)
+                                infoMsg = "%s参数 '%s' 是 '%s' 可注入的" % ("%s " % paramType if paramType != parameter else "", parameter, title)
                                 logger.info(infoMsg)
 
                                 injectable = True
@@ -798,14 +798,14 @@ def checkSqlInjection(place, parameter, value):
             Backend.flushForcedDbms()
 
         except KeyboardInterrupt:
-            warnMsg = "user aborted during detection phase"
+            warnMsg = "用户在检测阶段中止"
             logger.warning(warnMsg)
 
             if conf.multipleTargets:
-                msg = "how do you want to proceed? [ne(X)t target/(s)kip current test/(e)nd detection phase/(n)ext parameter/(c)hange verbosity/(q)uit]"
+                msg = "你想如何继续？[ne(X)t 下一个目标/(s)跳过当前测试/(e)结束检测阶段/(n)下一个参数/(c)更改详细级别/(q)退出]"
                 choice = readInput(msg, default='X', checkBatch=False).upper()
             else:
-                msg = "how do you want to proceed? [(S)kip current test/(e)nd detection phase/(n)ext parameter/(c)hange verbosity/(q)uit]"
+                msg = "你想如何继续？[(S)跳过当前测试/(e)结束检测阶段/(n)下一个参数/(c)更改详细级别/(q)退出]"
                 choice = readInput(msg, default='S', checkBatch=False).upper()
 
             if choice == 'X':
@@ -815,8 +815,8 @@ def checkSqlInjection(place, parameter, value):
                 choice = None
                 while not ((choice or "").isdigit() and 0 <= int(choice) <= 6):
                     if choice:
-                        logger.warning("invalid value")
-                    msg = "enter new verbosity level: [0-6] "
+                        logger.warning("无效的值")
+                    msg = "输入新的详细级别: [0-6] "
                     choice = readInput(msg, default=str(conf.verbose), checkBatch=False)
                 conf.verbose = int(choice)
                 setVerbosity()
@@ -840,9 +840,9 @@ def checkSqlInjection(place, parameter, value):
     # Return the injection object
     if injection.place is not None and injection.parameter is not None:
         if not conf.dropSetCookie and PAYLOAD.TECHNIQUE.BOOLEAN in injection.data and injection.data[PAYLOAD.TECHNIQUE.BOOLEAN].vector.startswith('OR'):
-            warnMsg = "in OR boolean-based injection cases, please consider usage "
-            warnMsg += "of switch '--drop-set-cookie' if you experience any "
-            warnMsg += "problems during data retrieval"
+            warnMsg = "在基于 OR 布尔的注入情形中，请考虑使用 "
+            warnMsg += "开关 '--drop-set-cookie' 的，如果你遇到任何 "
+            warnMsg += "数据获取期间出现问题"
             logger.warning(warnMsg)
 
         if not checkFalsePositives(injection):
@@ -897,8 +897,8 @@ def heuristicCheckDbms(injection):
     kb.injection = popValue()
 
     if retVal:
-        infoMsg = "heuristic (extended) test shows that the back-end DBMS "  # Not as important as "parsing" counter-part (because of false-positives)
-        infoMsg += "could be '%s' " % retVal
+        infoMsg = "启发式（扩展）测试显示后端 DBMS "  # Not as important as "parsing" counter-part (because of false-positives)
+        infoMsg += "可能是 '%s' " % retVal
         logger.info(infoMsg)
 
         kb.heuristicExtendedDbms = retVal
@@ -916,8 +916,8 @@ def checkFalsePositives(injection):
     if all(_ in (PAYLOAD.TECHNIQUE.BOOLEAN, PAYLOAD.TECHNIQUE.TIME, PAYLOAD.TECHNIQUE.STACKED) for _ in injection.data) or (len(injection.data) == 1 and PAYLOAD.TECHNIQUE.UNION in injection.data and "Generic" in injection.data[PAYLOAD.TECHNIQUE.UNION].title):
         pushValue(kb.injection)
 
-        infoMsg = "checking if the injection point on %s " % injection.place
-        infoMsg += "parameter '%s' is a false positive" % injection.parameter
+        infoMsg = "正在检查 %s 上的注入点 " % injection.place
+        infoMsg += "参数 '%s' 是误报" % injection.parameter
         logger.info(infoMsg)
 
         def _():
@@ -965,7 +965,7 @@ def checkFalsePositives(injection):
                 break
 
         if not retVal:
-            warnMsg = "false positive or unexploitable injection point detected"
+            warnMsg = "检测到误报或不可利用的注入点"
             logger.warning(warnMsg)
 
         kb.injection = popValue()
@@ -979,8 +979,8 @@ def checkSuhosinPatch(injection):
     """
 
     if injection.place in (PLACE.GET, PLACE.URI):
-        debugMsg = "checking for parameter length "
-        debugMsg += "constraining mechanisms"
+        debugMsg = "正在检查参数长度 "
+        debugMsg += "约束机制"
         logger.debug(debugMsg)
 
         pushValue(kb.injection)
@@ -989,16 +989,16 @@ def checkSuhosinPatch(injection):
         randInt = randomInt()
 
         if not checkBooleanExpression("%d=%s%d" % (randInt, ' ' * SUHOSIN_MAX_VALUE_LENGTH, randInt)):
-            warnMsg = "parameter length constraining "
-            warnMsg += "mechanism detected (e.g. Suhosin patch). "
-            warnMsg += "Potential problems in enumeration phase can be expected"
+            warnMsg = "参数长度约束 "
+            warnMsg += "检测到机制（例如 Suhosin 补丁）。 "
+            warnMsg += "枚举阶段可能会出现潜在问题"
             logger.warning(warnMsg)
 
         kb.injection = popValue()
 
 @stackedmethod
 def checkFilteredChars(injection):
-    debugMsg = "checking for filtered characters"
+    debugMsg = "正在检查被过滤的字符"
     logger.debug(debugMsg)
 
     pushValue(kb.injection)
@@ -1009,18 +1009,18 @@ def checkFilteredChars(injection):
     # all other techniques are already using parentheses in tests
     if len(injection.data) == 1 and PAYLOAD.TECHNIQUE.BOOLEAN in injection.data:
         if not checkBooleanExpression("(%d)=%d" % (randInt, randInt)):
-            warnMsg = "it appears that some non-alphanumeric characters (i.e. ()) are "
-            warnMsg += "filtered by the back-end server. There is a strong "
-            warnMsg += "possibility that sqlmap won't be able to properly "
-            warnMsg += "exploit this vulnerability"
+            warnMsg = "似乎某些非字母数字字符 (即 ()) 被 "
+            warnMsg += "被后端服务器过滤。很有 "
+            warnMsg += "sqlmap 可能无法正确 "
+            warnMsg += "利用此漏洞"
             logger.warning(warnMsg)
 
     # inference techniques depend on character '>'
     if not any(_ in injection.data for _ in (PAYLOAD.TECHNIQUE.ERROR, PAYLOAD.TECHNIQUE.UNION, PAYLOAD.TECHNIQUE.QUERY)):
         if not checkBooleanExpression("%d>%d" % (randInt + 1, randInt)):
-            warnMsg = "it appears that the character '>' is "
-            warnMsg += "filtered by the back-end server. You are strongly "
-            warnMsg += "advised to rerun with the '--tamper=between'"
+            warnMsg = "字符 '>' 似乎被 "
+            warnMsg += "被后端服务器过滤。强烈建议你 "
+            warnMsg += "建议使用 '--tamper=between' 重新运行"
             logger.warning(warnMsg)
 
     kb.injection = popValue()
@@ -1059,7 +1059,7 @@ def heuristicCheckSqlInjection(place, parameter):
     parseFilePaths(page)
     result = wasLastResponseDBMSError()
 
-    infoMsg = "heuristic (basic) test shows that %sparameter '%s' might " % ("%s " % paramType if paramType != parameter else "", parameter)
+    infoMsg = "启发式（基本）测试显示 %s参数 '%s' 可能 " % ("%s " % paramType if paramType != parameter else "", parameter)
 
     def _(page):
         return any(_ in (page or "") for _ in FORMAT_EXCEPTION_STRINGS)
@@ -1081,12 +1081,12 @@ def heuristicCheckSqlInjection(place, parameter):
     kb.heuristicTest = HEURISTIC_TEST.CASTED if casting else HEURISTIC_TEST.NEGATIVE if not result else HEURISTIC_TEST.POSITIVE
 
     if kb.heavilyDynamic:
-        debugMsg = "heuristic check stopped because of heavy dynamicity"
+        debugMsg = "由于动态性过强，启发式检查已停止"
         logger.debug(debugMsg)
         return kb.heuristicTest
 
     if casting:
-        errMsg = "possible %s casting detected (e.g. '" % ("integer" if origValue.isdigit() else "type")
+        errMsg = "检测到可能的 %s 类型转换 (例如 '" % ("integer" if origValue.isdigit() else "type")
 
         platform = conf.url.split('.')[-1].lower()
         if platform == WEB_PLATFORM.ASP:
@@ -1098,21 +1098,21 @@ def heuristicCheckSqlInjection(place, parameter):
         else:
             errMsg += "$%s=intval($_REQUEST[\"%s\"])" % (parameter, parameter)
 
-        errMsg += "') at the back-end web application"
+        errMsg += "') 于后端 Web 应用"
         logger.error(errMsg)
 
         if kb.ignoreCasted is None:
-            message = "do you want to skip those kind of cases (and save scanning time)? %s " % ("[Y/n]" if conf.multipleTargets else "[y/N]")
+            message = "你想跳过这类情况吗（以节省扫描时间）？%s " % ("[Y/n]" if conf.multipleTargets else "[y/N]")
             kb.ignoreCasted = readInput(message, default='Y' if conf.multipleTargets else 'N', boolean=True)
 
     elif result:
-        infoMsg += "be injectable"
+        infoMsg += "可注入"
         if Backend.getErrorParsedDBMSes():
-            infoMsg += " (possible DBMS: '%s')" % Format.getErrorParsedDBMSes()
+            infoMsg += " (可能的 DBMS: '%s')" % Format.getErrorParsedDBMSes()
         logger.info(infoMsg)
 
     else:
-        infoMsg += "not be injectable"
+        infoMsg += "不可注入"
         logger.warning(infoMsg)
 
     kb.heuristicMode = True
@@ -1128,7 +1128,7 @@ def heuristicCheckSqlInjection(place, parameter):
 
     # Reference: https://bugs.python.org/issue18183
     if value.upper() in (page or "").upper():
-        infoMsg = "heuristic (XSS) test shows that %sparameter '%s' might be vulnerable to cross-site scripting (XSS) attacks" % ("%s " % paramType if paramType != parameter else "", parameter)
+        infoMsg = "启发式 (XSS) 测试显示 %s参数 '%s' 可能存在跨站脚本 (XSS) 攻击漏洞" % ("%s " % paramType if paramType != parameter else "", parameter)
         logger.info(infoMsg)
 
         if conf.beep:
@@ -1136,7 +1136,7 @@ def heuristicCheckSqlInjection(place, parameter):
 
     for match in re.finditer(FI_ERROR_REGEX, page or ""):
         if randStr1.lower() in match.group(0).lower():
-            infoMsg = "heuristic (FI) test shows that %sparameter '%s' might be vulnerable to file inclusion (FI) attacks" % ("%s " % paramType if paramType != parameter else "", parameter)
+            infoMsg = "启发式 (FI) 测试显示 %s参数 '%s' 可能存在文件包含 (FI) 攻击漏洞" % ("%s " % paramType if paramType != parameter else "", parameter)
             logger.info(infoMsg)
 
             if conf.beep:
@@ -1165,7 +1165,7 @@ def checkDynParam(place, parameter, value):
 
     paramType = conf.method if conf.method not in (None, HTTPMETHOD.GET, HTTPMETHOD.POST) else place
 
-    infoMsg = "testing if %sparameter '%s' is dynamic" % ("%s " % paramType if paramType != parameter else "", parameter)
+    infoMsg = "正在测试 %s参数 '%s' 是否为动态" % ("%s " % paramType if paramType != parameter else "", parameter)
     logger.info(infoMsg)
 
     try:
@@ -1185,14 +1185,14 @@ def checkDynamicContent(firstPage, secondPage):
     """
 
     if kb.nullConnection:
-        debugMsg = "dynamic content checking skipped "
-        debugMsg += "because NULL connection used"
+        debugMsg = "已跳过动态内容检查 "
+        debugMsg += "因为使用了 NULL 连接"
         logger.debug(debugMsg)
         return
 
     if any(page is None for page in (firstPage, secondPage)):
-        warnMsg = "can't check dynamic content "
-        warnMsg += "because of lack of page content"
+        warnMsg = "无法检查动态内容 "
+        warnMsg += "因为页面内容不足"
         logger.critical(warnMsg)
         return
 
@@ -1219,15 +1219,15 @@ def checkDynamicContent(firstPage, secondPage):
             count += 1
 
             if count > conf.retries:
-                warnMsg = "target URL content appears to be too dynamic. "
-                warnMsg += "Switching to '--text-only' "
+                warnMsg = "目标 URL 内容似乎过于动态。 "
+                warnMsg += "切换到 '--text-only' "
                 logger.warning(warnMsg)
 
                 conf.textOnly = True
                 return
 
-            warnMsg = "target URL content appears to be heavily dynamic. "
-            warnMsg += "sqlmap is going to retry the request(s)"
+            warnMsg = "目标 URL 内容似乎高度动态。 "
+            warnMsg += "sqlmap 将重试该请求"
             singleTimeLogMessage(warnMsg, logging.CRITICAL)
 
             kb.heavilyDynamic = True
@@ -1246,7 +1246,7 @@ def checkStability():
     like for instance string matching (--string).
     """
 
-    infoMsg = "testing if the target URL content is stable"
+    infoMsg = "正在测试目标 URL 内容是否稳定"
     logger.info(infoMsg)
 
     firstPage = kb.originalPage  # set inside checkConnection()
@@ -1264,24 +1264,24 @@ def checkStability():
 
     if kb.pageStable:
         if firstPage:
-            infoMsg = "target URL content is stable"
+            infoMsg = "目标 URL 内容稳定"
             logger.info(infoMsg)
         else:
-            errMsg = "there was an error checking the stability of page "
-            errMsg += "because of lack of content. Please check the "
-            errMsg += "page request results (and probable errors) by "
-            errMsg += "using higher verbosity levels"
+            errMsg = "检查页面稳定性时出错 "
+            errMsg += "因为内容不足。请检查 "
+            errMsg += "页面请求结果（以及可能的错误），通过 "
+            errMsg += "使用更高的详细级别 "
             logger.error(errMsg)
 
     else:
-        warnMsg = "target URL content is not stable (i.e. content differs). sqlmap will base the page "
-        warnMsg += "comparison on a sequence matcher. If no dynamic nor "
-        warnMsg += "injectable parameters are detected, or in case of "
-        warnMsg += "junk results, refer to user's manual paragraph "
-        warnMsg += "'Page comparison'"
+        warnMsg = "目标 URL 内容不稳定（即内容存在差异）。sqlmap 将基于页面 "
+        warnMsg += "基于序列匹配器进行比较。如果既没有动态也没有 "
+        warnMsg += "检测到可注入参数，或者在出现 "
+        warnMsg += "垃圾结果，请参阅用户手册章节 "
+        warnMsg += "'页面比较'"
         logger.warning(warnMsg)
 
-        message = "how do you want to proceed? [(C)ontinue/(s)tring/(r)egex/(q)uit] "
+        message = "你想如何继续？[(C)继续/(s)字符串/(r)正则/(q)退出] "
         choice = readInput(message, default='C').upper()
 
         if choice == 'Q':
@@ -1290,37 +1290,37 @@ def checkStability():
         elif choice == 'S':
             showStaticWords(firstPage, secondPage)
 
-            message = "please enter value for parameter 'string': "
+            message = "请输入参数 'string' 的值: "
             string = readInput(message)
 
             if string:
                 conf.string = string
 
                 if kb.nullConnection:
-                    debugMsg = "turning off NULL connection "
-                    debugMsg += "support because of string checking"
+                    debugMsg = "正在关闭 NULL 连接 "
+                    debugMsg += "支持，由于字符串检查 "
                     logger.debug(debugMsg)
 
                     kb.nullConnection = None
             else:
-                errMsg = "Empty value supplied"
+                errMsg = "提供的值为空"
                 raise SqlmapNoneDataException(errMsg)
 
         elif choice == 'R':
-            message = "please enter value for parameter 'regex': "
+            message = "请输入参数 'regex' 的值: "
             regex = readInput(message)
 
             if regex:
                 conf.regex = regex
 
                 if kb.nullConnection:
-                    debugMsg = "turning off NULL connection "
-                    debugMsg += "support because of regex checking"
+                    debugMsg = "正在关闭 NULL 连接 "
+                    debugMsg += "支持，由于正则检查 "
                     logger.debug(debugMsg)
 
                     kb.nullConnection = None
             else:
-                errMsg = "Empty value supplied"
+                errMsg = "提供的值为空"
                 raise SqlmapNoneDataException(errMsg)
 
         else:
@@ -1343,16 +1343,16 @@ def checkWaf():
     _ = hashDBRetrieve(HASHDB_KEYS.CHECK_WAF_RESULT, True)
     if _ is not None:
         if _:
-            warnMsg = "previous heuristics detected that the target "
-            warnMsg += "is protected by some kind of WAF/IPS"
+            warnMsg = "之前的启发式检测发现目标 "
+            warnMsg += "受某种 WAF/IPS 保护"
             logger.critical(warnMsg)
         return _
 
     if not kb.originalPage:
         return None
 
-    infoMsg = "checking if the target is protected by "
-    infoMsg += "some kind of WAF/IPS"
+    infoMsg = "正在检查目标是否受到 "
+    infoMsg += "某种 WAF/IPS"
     logger.info(infoMsg)
 
     retVal = False
@@ -1388,19 +1388,19 @@ def checkWaf():
 
     if retVal:
         if not kb.identifiedWafs:
-            warnMsg = "heuristics detected that the target "
-            warnMsg += "is protected by some kind of WAF/IPS"
+            warnMsg = "启发式检测发现目标 "
+            warnMsg += "受某种 WAF/IPS 保护"
             logger.critical(warnMsg)
 
-        message = "are you sure that you want to "
-        message += "continue with further target testing? [Y/n] "
+        message = "你确定要 "
+        message += "继续进行后续目标测试吗？[Y/n] "
         choice = readInput(message, default='Y', boolean=True)
 
         if not choice:
             raise SqlmapUserQuitException
         else:
             if not conf.tamper:
-                warnMsg = "please consider usage of tamper scripts (option '--tamper')"
+                warnMsg = "请考虑使用 tamper 脚本 (选项 '--tamper')"
                 singleTimeWarnMessage(warnMsg)
 
     return retVal
@@ -1423,7 +1423,7 @@ def checkNullConnection():
             logger.debug(dbgMsg)
 
     else:
-        infoMsg = "testing NULL connection to the target URL"
+        infoMsg = "正在测试到目标 URL 的 NULL 连接"
         logger.info(infoMsg)
 
         pushValue(kb.pageCompress)
@@ -1435,7 +1435,7 @@ def checkNullConnection():
             if not page and HTTP_HEADER.CONTENT_LENGTH in (headers or {}):
                 kb.nullConnection = NULLCONNECTION.HEAD
 
-                infoMsg = "NULL connection is supported with HEAD method ('Content-Length')"
+                infoMsg = "HEAD 方法支持 NULL 连接 ('Content-Length')"
                 logger.info(infoMsg)
             else:
                 page, headers, _ = Request.getPage(auxHeaders={HTTP_HEADER.RANGE: "bytes=-1"})
@@ -1443,7 +1443,7 @@ def checkNullConnection():
                 if page and len(page) == 1 and HTTP_HEADER.CONTENT_RANGE in (headers or {}):
                     kb.nullConnection = NULLCONNECTION.RANGE
 
-                    infoMsg = "NULL connection is supported with GET method ('Range')"
+                    infoMsg = "GET 方法支持 NULL 连接 ('Range')"
                     logger.info(infoMsg)
                 else:
                     _, headers, _ = Request.getPage(skipRead=True)
@@ -1451,7 +1451,7 @@ def checkNullConnection():
                     if HTTP_HEADER.CONTENT_LENGTH in (headers or {}):
                         kb.nullConnection = NULLCONNECTION.SKIP_READ
 
-                        infoMsg = "NULL connection is supported with 'skip-read' method"
+                        infoMsg = "'skip-read' 方法支持 NULL 连接"
                         logger.info(infoMsg)
 
         except SqlmapConnectionException:
@@ -1470,23 +1470,23 @@ def checkConnection(suppressOutput=False):
     if not re.search(r"\A\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\Z", conf.hostname):
         if not any((conf.proxy, conf.tor, conf.dummy, conf.offline)):
             try:
-                debugMsg = "resolving hostname '%s'" % conf.hostname
+                debugMsg = "正在解析主机名 '%s'" % conf.hostname
                 logger.debug(debugMsg)
                 socket.getaddrinfo(conf.hostname, None)
             except socket.gaierror:
-                errMsg = "host '%s' does not exist" % conf.hostname
+                errMsg = "主机 '%s' 不存在" % conf.hostname
                 raise SqlmapConnectionException(errMsg)
             except socket.error as ex:
-                errMsg = "problem occurred while "
-                errMsg += "resolving a host name '%s' ('%s')" % (conf.hostname, getSafeExString(ex))
+                errMsg = "发生问题，当 "
+                errMsg += "正在解析主机名 '%s' ('%s')" % (conf.hostname, getSafeExString(ex))
                 raise SqlmapConnectionException(errMsg)
             except UnicodeError as ex:
-                errMsg = "problem occurred while "
-                errMsg += "handling a host name '%s' ('%s')" % (conf.hostname, getSafeExString(ex))
+                errMsg = "发生问题，当 "
+                errMsg += "正在处理主机名 '%s' ('%s')" % (conf.hostname, getSafeExString(ex))
                 raise SqlmapDataException(errMsg)
 
     if not suppressOutput and not conf.dummy and not conf.offline:
-        infoMsg = "testing connection to the target URL"
+        infoMsg = "正在测试到目标 URL 的连接"
         logger.info(infoMsg)
 
     try:
@@ -1496,45 +1496,45 @@ def checkConnection(suppressOutput=False):
         rawResponse = "%s%s" % (listToStrValue(headers.headers if headers else ""), page)
 
         if conf.string:
-            infoMsg = "testing if the provided string is within the "
-            infoMsg += "target URL page content"
+            infoMsg = "正在测试所提供的字符串是否在 "
+            infoMsg += "目标 URL 页面内容"
             logger.info(infoMsg)
 
             if conf.string not in rawResponse:
-                warnMsg = "you provided '%s' as the string to " % conf.string
-                warnMsg += "match, but such a string is not within the target "
-                warnMsg += "URL raw response, sqlmap will carry on anyway"
+                warnMsg = "你提供了 '%s' 作为字符串，用于 " % conf.string
+                warnMsg += "匹配，但该字符串不在目标内 "
+                warnMsg += "URL 原始响应，sqlmap 仍将继续"
                 logger.warning(warnMsg)
 
         if conf.regexp:
-            infoMsg = "testing if the provided regular expression matches within "
-            infoMsg += "the target URL page content"
+            infoMsg = "正在测试所提供的正则表达式是否匹配于 "
+            infoMsg += "目标 URL 页面内容"
             logger.info(infoMsg)
 
             if not re.search(conf.regexp, rawResponse, re.I | re.M):
-                warnMsg = "you provided '%s' as the regular expression " % conf.regexp
-                warnMsg += "which does not have any match within the target URL raw response. sqlmap "
-                warnMsg += "will carry on anyway"
+                warnMsg = "你提供了 '%s' 作为正则表达式 " % conf.regexp
+                warnMsg += "它在目标 URL 原始响应中没有任何匹配。sqlmap "
+                warnMsg += "仍将继续"
                 logger.warning(warnMsg)
 
         kb.errorIsNone = False
 
         if any(_ in (kb.serverHeader or "") for _ in PRECONNECT_INCOMPATIBLE_SERVERS):
-            singleTimeWarnMessage("turning off pre-connect mechanism because of incompatible server ('%s')" % kb.serverHeader)
+            singleTimeWarnMessage("由于服务器不兼容，正在关闭预连接机制 ('%s')" % kb.serverHeader)
             conf.disablePrecon = True
 
         if not kb.originalPage and wasLastResponseHTTPError():
             if getLastRequestHTTPError() not in (conf.ignoreCode or []):
-                errMsg = "unable to retrieve page content"
+                errMsg = "无法获取页面内容"
                 raise SqlmapConnectionException(errMsg)
         elif wasLastResponseDBMSError():
-            warnMsg = "there is a DBMS error found in the HTTP response body "
-            warnMsg += "which could interfere with the results of the tests"
+            warnMsg = "在 HTTP 响应主体中发现了 DBMS 错误 "
+            warnMsg += "这可能会干扰测试结果"
             logger.warning(warnMsg)
         elif wasLastResponseHTTPError():
             if getLastRequestHTTPError() not in (conf.ignoreCode or []):
-                warnMsg = "the web server responded with an HTTP error code (%d) " % getLastRequestHTTPError()
-                warnMsg += "which could interfere with the results of the tests"
+                warnMsg = "Web 服务器返回了 HTTP 错误代码 (%d) " % getLastRequestHTTPError()
+                warnMsg += "这可能会干扰测试结果"
                 logger.warning(warnMsg)
         else:
             kb.errorIsNone = True
@@ -1548,11 +1548,11 @@ def checkConnection(suppressOutput=False):
 
     except SqlmapConnectionException as ex:
         if conf.ipv6:
-            warnMsg = "check connection to a provided "
-            warnMsg += "IPv6 address with a tool like ping6 "
+            warnMsg = "检查与所提供 "
+            warnMsg += "使用 ping6 之类工具得到的 IPv6 地址 "
             warnMsg += "(e.g. 'ping6 -I eth0 %s') " % conf.hostname
-            warnMsg += "prior to running sqlmap to avoid "
-            warnMsg += "any addressing issues"
+            warnMsg += "在运行 sqlmap 之前，以避免 "
+            warnMsg += "任何寻址问题"
             singleTimeWarnMessage(warnMsg)
 
         if any(code in kb.httpErrorCodes for code in (_http_client.NOT_FOUND, )):
@@ -1562,7 +1562,7 @@ def checkConnection(suppressOutput=False):
             if conf.multipleTargets:
                 return False
 
-            msg = "it is not recommended to continue in this kind of cases. Do you want to quit and make sure that everything is set up properly? [Y/n] "
+            msg = "不建议在这类情况下继续。你想退出并确保一切设置正确吗？[Y/n] "
             if readInput(msg, default='Y', boolean=True):
                 raise SqlmapSilentQuitException
             else:
@@ -1576,9 +1576,9 @@ def checkConnection(suppressOutput=False):
     if conf.cj and not conf.cookie and not any(_[0] == HTTP_HEADER.COOKIE for _ in conf.httpHeaders) and not conf.dropSetCookie:
         candidate = DEFAULT_COOKIE_DELIMITER.join("%s=%s" % (_.name, _.value) for _ in conf.cj)
 
-        message = "you have not declared cookie(s), while "
-        message += "server wants to set its own ('%s'). " % re.sub(r"(=[^=;]{10}[^=;])[^=;]+([^=;]{10})", r"\g<1>...\g<2>", candidate)
-        message += "Do you want to use those [Y/n] "
+        message = "你没有声明 cookie，而 "
+        message += "服务器想设置它自己的（'%s'）。 " % re.sub(r"(=[^=;]{10}[^=;])[^=;]+([^=;]{10})", r"\g<1>...\g<2>", candidate)
+        message += "你想使用这些吗 [Y/n] "
         if readInput(message, default='Y', boolean=True):
             kb.mergeCookies = True
             conf.httpHeaders.append((HTTP_HEADER.COOKIE, candidate))

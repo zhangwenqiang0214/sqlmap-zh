@@ -31,12 +31,12 @@ class Connector(object):
 
     def printConnected(self):
         if self.hostname and self.port:
-            infoMsg = "connection to %s server '%s:%d' established" % (conf.dbms, self.hostname, self.port)
+            infoMsg = "已与 %s 服务器 '%s:%d' 建立连接" % (conf.dbms, self.hostname, self.port)
             logger.info(infoMsg)
 
     def closed(self):
         if self.hostname and self.port:
-            infoMsg = "connection to %s server '%s:%d' closed" % (conf.dbms, self.hostname, self.port)
+            infoMsg = "与 %s 服务器 '%s:%d' 的连接已关闭" % (conf.dbms, self.hostname, self.port)
             logger.info(infoMsg)
 
         self.connector = None
@@ -58,25 +58,25 @@ class Connector(object):
 
     def checkFileDb(self):
         if not os.path.exists(self.db):
-            errMsg = "the provided database file '%s' does not exist" % self.db
+            errMsg = "所提供的数据库文件 '%s' 不存在" % self.db
             raise SqlmapFilePathException(errMsg)
 
     def connect(self):
-        errMsg = "'connect' method must be defined "
-        errMsg += "inside the specific DBMS plugin"
+        errMsg = "必须定义 'connect' 方法 "
+        errMsg += "在特定 DBMS 插件内"
         raise SqlmapUndefinedMethod(errMsg)
 
     def fetchall(self):
-        errMsg = "'fetchall' method must be defined "
-        errMsg += "inside the specific DBMS plugin"
+        errMsg = "必须定义 'fetchall' 方法 "
+        errMsg += "在特定 DBMS 插件内"
         raise SqlmapUndefinedMethod(errMsg)
 
     def execute(self, query):
-        errMsg = "'execute' method must be defined "
-        errMsg += "inside the specific DBMS plugin"
+        errMsg = "必须定义 'execute' 方法 "
+        errMsg += "在特定 DBMS 插件内"
         raise SqlmapUndefinedMethod(errMsg)
 
     def select(self, query):
-        errMsg = "'select' method must be defined "
-        errMsg += "inside the specific DBMS plugin"
+        errMsg = "必须定义 'select' 方法 "
+        errMsg += "在特定 DBMS 插件内"
         raise SqlmapUndefinedMethod(errMsg)

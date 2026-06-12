@@ -25,7 +25,7 @@ class Filesystem(GenericFilesystem):
 
     def stackedReadFile(self, remoteFile):
         if not kb.bruteMode:
-            infoMsg = "fetching file: '%s'" % remoteFile
+            infoMsg = "正在获取文件: '%s'" % remoteFile
             logger.info(infoMsg)
 
         self.initEnv()
@@ -33,8 +33,8 @@ class Filesystem(GenericFilesystem):
         return self.udfEvalCmd(cmd=remoteFile, udfName="sys_fileread")
 
     def unionWriteFile(self, localFile, remoteFile, fileType=None, forceCheck=False):
-        errMsg = "PostgreSQL does not support file upload with UNION "
-        errMsg += "query SQL injection technique"
+        errMsg = "PostgreSQL 不支持通过 UNION 上传文件 "
+        errMsg += "查询 SQL 注入技术"
         raise SqlmapUnsupportedFeatureException(errMsg)
 
     def stackedWriteFile(self, localFile, remoteFile, fileType, forceCheck=False):
@@ -46,8 +46,8 @@ class Filesystem(GenericFilesystem):
 
         self.createSupportTbl(self.fileTblName, self.tblField, "text")
 
-        debugMsg = "create a new OID for a large object, it implicitly "
-        debugMsg += "adds an entry in the large objects system table"
+        debugMsg = "为大对象创建新的 OID，它会隐式 "
+        debugMsg += "在大对象系统表中添加一条记录"
         logger.debug(debugMsg)
 
         # References:
@@ -70,8 +70,8 @@ class Filesystem(GenericFilesystem):
 
             self.page += 1
 
-        debugMsg = "exporting the OID %s file content to " % fileType
-        debugMsg += "file '%s'" % remoteFile
+        debugMsg = "正在将 OID %s 文件内容导出到 " % fileType
+        debugMsg += "文件 '%s'" % remoteFile
         logger.debug(debugMsg)
 
         inject.goStacked("SELECT lo_export(%d, '%s')" % (self.oid, remoteFile), silent=True)

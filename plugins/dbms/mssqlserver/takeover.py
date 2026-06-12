@@ -61,9 +61,9 @@ class Takeover(GenericTakeover):
                 break
 
         if not addrs:
-            errMsg = "sqlmap can not exploit the stored procedure buffer "
-            errMsg += "overflow because it does not have a valid return "
-            errMsg += "code for the underlying operating system (Windows "
+            errMsg = "sqlmap 无法利用存储过程缓冲区 "
+            errMsg += "溢出，因为它没有有效的返回 "
+            errMsg += "针对底层操作系统的代码 (Windows "
             errMsg += "%s Service Pack %d)" % (Backend.getOsVersion(), Backend.getOsServicePack())
             raise SqlmapUnsupportedFeatureException(errMsg)
 
@@ -142,5 +142,5 @@ class Takeover(GenericTakeover):
 
         self.spExploit = self.spExploit.replace("    ", "").replace("\n", " ")
 
-        logger.info("triggering the buffer overflow vulnerability, please wait..")
+        logger.info("正在触发缓冲区溢出漏洞，请稍候..")
         inject.goStacked(self.spExploit, silent=True)

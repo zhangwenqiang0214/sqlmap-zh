@@ -47,13 +47,13 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
         if isStackingAvailable() or conf.direct:
             web = False
         elif not isStackingAvailable() and Backend.isDbms(DBMS.MYSQL):
-            infoMsg = "going to use a web backdoor for command execution"
+            infoMsg = "即将使用 Web 后门执行命令"
             logger.info(infoMsg)
 
             web = True
         else:
-            errMsg = "unable to execute operating system commands via "
-            errMsg += "the back-end DBMS"
+            errMsg = "无法执行操作系统命令，通过 "
+            errMsg += "后端 DBMS"
             raise SqlmapNotVulnerableException(errMsg)
 
         self.getRemoteTempPath()
@@ -69,14 +69,14 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
         if isStackingAvailable() or conf.direct:
             web = False
         elif not isStackingAvailable() and Backend.isDbms(DBMS.MYSQL):
-            infoMsg = "going to use a web backdoor for command prompt"
+            infoMsg = "即将使用 Web 后门提供命令提示符"
             logger.info(infoMsg)
 
             web = True
         else:
-            errMsg = "unable to prompt for an interactive operating "
-            errMsg += "system shell via the back-end DBMS because "
-            errMsg += "stacked queries SQL injection is not supported"
+            errMsg = "无法提示交互式操作 "
+            errMsg += "通过后端 DBMS 的系统 shell，因为 "
+            errMsg += "不支持堆叠查询 SQL 注入"
             raise SqlmapNotVulnerableException(errMsg)
 
         self.getRemoteTempPath()
@@ -85,7 +85,7 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
             self.initEnv(web=web)
         except SqlmapFilePathException:
             if not web and not conf.direct:
-                infoMsg = "falling back to web backdoor method..."
+                infoMsg = "回退到 Web 后门方法..."
                 logger.info(infoMsg)
 
                 web = True
@@ -109,9 +109,9 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
         self.checkDbmsOs()
 
         if Backend.isOs(OS.WINDOWS):
-            msg = "how do you want to establish the tunnel?"
-            msg += "\n[1] TCP: Metasploit Framework (default)"
-            msg += "\n[2] ICMP: icmpsh - ICMP tunneling"
+            msg = "你想如何建立隧道？"
+            msg += "\n[1] TCP: Metasploit Framework（默认）"
+            msg += "\n[2] ICMP: icmpsh - ICMP 隧道"
 
             while True:
                 tunnel = readInput(msg, default='1')
@@ -121,30 +121,30 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
                     break
 
                 else:
-                    warnMsg = "invalid value, valid values are '1' and '2'"
+                    warnMsg = "无效的值，有效值为 '1' 和 '2'"
                     logger.warning(warnMsg)
         else:
             tunnel = 1
 
-            debugMsg = "the tunnel can be established only via TCP when "
-            debugMsg += "the back-end DBMS is not Windows"
+            debugMsg = "隧道只能通过 TCP 建立，当 "
+            debugMsg += "后端 DBMS 不是 Windows"
             logger.debug(debugMsg)
 
         if tunnel == 2:
             isAdmin = runningAsAdmin()
 
             if not isAdmin:
-                errMsg = "you need to run sqlmap as an administrator "
-                errMsg += "if you want to establish an out-of-band ICMP "
-                errMsg += "tunnel because icmpsh uses raw sockets to "
-                errMsg += "sniff and craft ICMP packets"
+                errMsg = "你需要以管理员身份运行 sqlmap "
+                errMsg += "如果你想建立带外 ICMP "
+                errMsg += "隧道，因为 icmpsh 使用原始套接字来 "
+                errMsg += "嗅探并构造 ICMP 数据包"
                 raise SqlmapMissingPrivileges(errMsg)
 
             try:
                 __import__("impacket")
             except ImportError:
-                errMsg = "sqlmap requires 'python-impacket' third-party library "
-                errMsg += "in order to run icmpsh master. You can get it at "
+                errMsg = "sqlmap 需要第三方库 'python-impacket' "
+                errMsg += "以便运行 icmpsh master。你可以获取于 "
                 errMsg += "https://github.com/SecureAuthCorp/impacket"
                 raise SqlmapMissingDependence(errMsg)
 
@@ -155,16 +155,16 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
                     with openFile(filename, "wb") as f:
                         f.write("1")
                 except IOError as ex:
-                    errMsg = "there has been a file opening/writing error "
-                    errMsg += "for filename '%s' ('%s')" % (filename, getSafeExString(ex))
+                    errMsg = "发生了文件打开/写入错误 "
+                    errMsg += "针对文件名 '%s' ('%s')" % (filename, getSafeExString(ex))
                     raise SqlmapSystemException(errMsg)
             else:
-                errMsg = "you need to disable ICMP replies by your machine "
-                errMsg += "system-wide. For example run on Linux/Unix:\n"
+                errMsg = "你需要禁用你机器的 ICMP 回复 "
+                errMsg += "系统范围内。例如在 Linux/Unix 上运行:\n"
                 errMsg += "# sysctl -w net.ipv4.icmp_echo_ignore_all=1\n"
-                errMsg += "If you miss doing that, you will receive "
-                errMsg += "information from the database server and it "
-                errMsg += "is unlikely to receive commands sent from you"
+                errMsg += "如果你忘了这样做，你将收到 "
+                errMsg += "来自数据库服务器的信息，且它 "
+                errMsg += "不太可能接收到你发送的命令"
                 logger.error(errMsg)
 
             if Backend.getIdentifiedDbms() in (DBMS.MYSQL, DBMS.PGSQL):
@@ -179,10 +179,10 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
 
             if tunnel == 1:
                 if Backend.getIdentifiedDbms() in (DBMS.MYSQL, DBMS.PGSQL):
-                    msg = "how do you want to execute the Metasploit shellcode "
-                    msg += "on the back-end database underlying operating system?"
-                    msg += "\n[1] Via UDF 'sys_bineval' (in-memory way, anti-forensics, default)"
-                    msg += "\n[2] Via 'shellcodeexec' (file system way, preferred on 64-bit systems)"
+                    msg = "你想如何在后端数据库底层操作系统上执行 "
+                    msg += "Metasploit shellcode？"
+                    msg += "\n[1] 通过 UDF 'sys_bineval'（内存方式，反取证，默认）"
+                    msg += "\n[2] 通过 'shellcodeexec'（文件系统方式，64 位系统首选）"
 
                     while True:
                         choice = readInput(msg, default='1')
@@ -192,7 +192,7 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
                             break
 
                         else:
-                            warnMsg = "invalid value, valid values are '1' and '2'"
+                            warnMsg = "无效的值，有效值为 '1' 和 '2'"
                             logger.warning(warnMsg)
 
                     if choice == 1:
@@ -213,12 +213,12 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
                         if Backend.isDbms(DBMS.MYSQL):
                             fallbackToWeb = True
                         else:
-                            msg = "unable to mount the operating system takeover"
+                            msg = "无法挂载操作系统接管"
                             raise SqlmapFilePathException(msg)
 
                 if Backend.isOs(OS.WINDOWS) and Backend.isDbms(DBMS.MYSQL) and conf.privEsc:
-                    debugMsg = "by default MySQL on Windows runs as SYSTEM "
-                    debugMsg += "user, no need to privilege escalate"
+                    debugMsg = "默认情况下 Windows 上的 MySQL 以 SYSTEM 身份运行 "
+                    debugMsg += "用户，无需提升权限"
                     logger.debug(debugMsg)
 
             elif tunnel == 2:
@@ -228,16 +228,16 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
                     if Backend.isDbms(DBMS.MYSQL):
                         fallbackToWeb = True
                     else:
-                        msg = "unable to mount the operating system takeover"
+                        msg = "无法挂载操作系统接管"
                         raise SqlmapFilePathException(msg)
 
         if not setupSuccess and Backend.isDbms(DBMS.MYSQL) and not conf.direct and (not isStackingAvailable() or fallbackToWeb):
             web = True
 
             if fallbackToWeb:
-                infoMsg = "falling back to web backdoor to establish the tunnel"
+                infoMsg = "回退到 Web 后门以建立隧道"
             else:
-                infoMsg = "going to use a web backdoor to establish the tunnel"
+                infoMsg = "即将使用 Web 后门建立隧道"
             logger.info(infoMsg)
 
             self.initEnv(web=web, forceInit=fallbackToWeb)
@@ -248,9 +248,9 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
                     # system is not Windows
                     conf.privEsc = False
 
-                    warnMsg = "sqlmap does not implement any operating system "
-                    warnMsg += "user privilege escalation technique when the "
-                    warnMsg += "back-end DBMS underlying system is not Windows"
+                    warnMsg = "sqlmap 未实现任何操作系统 "
+                    warnMsg += "用户权限提升技术，当 "
+                    warnMsg += "后端 DBMS 所在系统不是 Windows"
                     logger.warning(warnMsg)
 
                 if tunnel == 1:
@@ -258,14 +258,14 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
                     setupSuccess = self.uploadShellcodeexec(web=web)
 
                     if setupSuccess is not True:
-                        msg = "unable to mount the operating system takeover"
+                        msg = "无法挂载操作系统接管"
                         raise SqlmapFilePathException(msg)
 
                 elif tunnel == 2:
                     setupSuccess = self.uploadIcmpshSlave(web=web)
 
                     if setupSuccess is not True:
-                        msg = "unable to mount the operating system takeover"
+                        msg = "无法挂载操作系统接管"
                         raise SqlmapFilePathException(msg)
 
         if setupSuccess:
@@ -274,7 +274,7 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
             elif tunnel == 2:
                 self.icmpPwn()
         else:
-            errMsg = "unable to prompt for an out-of-band session"
+            errMsg = "无法提示带外会话"
             raise SqlmapNotVulnerableException(errMsg)
 
         if not conf.cleanup:
@@ -284,43 +284,43 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
         self.checkDbmsOs()
 
         if not Backend.isOs(OS.WINDOWS):
-            errMsg = "the back-end DBMS underlying operating system is "
-            errMsg += "not Windows: it is not possible to perform the SMB "
-            errMsg += "relay attack"
+            errMsg = "后端 DBMS 所在的操作系统是 "
+            errMsg += "不是 Windows: 无法执行 SMB "
+            errMsg += "中继攻击"
             raise SqlmapUnsupportedDBMSException(errMsg)
 
         if not isStackingAvailable() and not conf.direct:
             if Backend.getIdentifiedDbms() in (DBMS.PGSQL, DBMS.MSSQL):
-                errMsg = "on this back-end DBMS it is only possible to "
-                errMsg += "perform the SMB relay attack if stacked "
-                errMsg += "queries are supported"
+                errMsg = "在此后端 DBMS 上只能 "
+                errMsg += "执行 SMB 中继攻击，如果堆叠 "
+                errMsg += "查询受支持"
                 raise SqlmapUnsupportedDBMSException(errMsg)
 
             elif Backend.isDbms(DBMS.MYSQL):
-                debugMsg = "since stacked queries are not supported, "
-                debugMsg += "sqlmap is going to perform the SMB relay "
-                debugMsg += "attack via inference blind SQL injection"
+                debugMsg = "由于不支持堆叠查询，"
+                debugMsg += "sqlmap 将执行 SMB 中继 "
+                debugMsg += "通过推理盲注 SQL 注入进行攻击"
                 logger.debug(debugMsg)
 
         printWarn = True
-        warnMsg = "it is unlikely that this attack will be successful "
+        warnMsg = "此攻击不太可能成功 "
 
         if Backend.isDbms(DBMS.MYSQL):
-            warnMsg += "because by default MySQL on Windows runs as "
-            warnMsg += "Local System which is not a real user, it does "
-            warnMsg += "not send the NTLM session hash when connecting to "
-            warnMsg += "a SMB service"
+            warnMsg += "因为默认情况下 Windows 上的 MySQL 以 "
+            warnMsg += "Local System 不是真实用户，它 "
+            warnMsg += "不发送 NTLM 会话哈希，当连接到 "
+            warnMsg += "一个 SMB 服务"
 
         elif Backend.isDbms(DBMS.PGSQL):
-            warnMsg += "because by default PostgreSQL on Windows runs "
-            warnMsg += "as postgres user which is a real user of the "
-            warnMsg += "system, but not within the Administrators group"
+            warnMsg += "因为默认情况下 Windows 上的 PostgreSQL 以 "
+            warnMsg += "作为 postgres 用户，它是 "
+            warnMsg += "系统，但不在 Administrators 组内"
 
         elif Backend.isDbms(DBMS.MSSQL) and Backend.isVersionWithin(("2005", "2008")):
-            warnMsg += "because often Microsoft SQL Server %s " % Backend.getVersion()
-            warnMsg += "runs as Network Service which is not a real user, "
-            warnMsg += "it does not send the NTLM session hash when "
-            warnMsg += "connecting to a SMB service"
+            warnMsg += "因为 Microsoft SQL Server %s 常常 " % Backend.getVersion()
+            warnMsg += "以 Network Service 身份运行，它不是真实用户，"
+            warnMsg += "它不会发送 NTLM 会话哈希，当 "
+            warnMsg += "正在连接到 SMB 服务"
 
         else:
             printWarn = False
@@ -335,19 +335,19 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
             return
 
         if not Backend.isDbms(DBMS.MSSQL) or not Backend.isVersionWithin(("2000", "2005")):
-            errMsg = "the back-end DBMS must be Microsoft SQL Server "
-            errMsg += "2000 or 2005 to be able to exploit the heap-based "
-            errMsg += "buffer overflow in the 'sp_replwritetovarbin' "
-            errMsg += "stored procedure (MS09-004)"
+            errMsg = "后端 DBMS 必须是 Microsoft SQL Server "
+            errMsg += "2000 或 2005 才能利用基于堆的 "
+            errMsg += "'sp_replwritetovarbin' 中的缓冲区溢出 "
+            errMsg += "存储过程 (MS09-004)"
             raise SqlmapUnsupportedDBMSException(errMsg)
 
-        infoMsg = "going to exploit the Microsoft SQL Server %s " % Backend.getVersion()
-        infoMsg += "'sp_replwritetovarbin' stored procedure heap-based "
-        infoMsg += "buffer overflow (MS09-004)"
+        infoMsg = "即将利用 Microsoft SQL Server %s " % Backend.getVersion()
+        infoMsg += "'sp_replwritetovarbin' 存储过程基于堆的 "
+        infoMsg += "缓冲区溢出 (MS09-004)"
         logger.info(infoMsg)
 
-        msg = "this technique is likely to DoS the DBMS process, are you "
-        msg += "sure that you want to carry with the exploit? [y/N] "
+        msg = "此技术可能会使 DBMS 进程拒绝服务，你 "
+        msg += "确定要继续利用吗？[y/N] "
 
         if readInput(msg, default='N', boolean=True):
             self.initEnv(mandatory=False, detailed=True)
@@ -356,8 +356,8 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
             self.bof()
 
     def uncPathRequest(self):
-        errMsg = "'uncPathRequest' method must be defined "
-        errMsg += "into the specific DBMS plugin"
+        errMsg = "必须定义 'uncPathRequest' 方法 "
+        errMsg += "到特定 DBMS 插件中"
         raise SqlmapUndefinedMethod(errMsg)
 
     def _regInit(self):
@@ -367,8 +367,8 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
         self.checkDbmsOs()
 
         if not Backend.isOs(OS.WINDOWS):
-            errMsg = "the back-end DBMS underlying operating system is "
-            errMsg += "not Windows"
+            errMsg = "后端 DBMS 所在的操作系统是 "
+            errMsg += "不是 Windows"
             raise SqlmapUnsupportedDBMSException(errMsg)
 
         self.initEnv()
@@ -379,19 +379,19 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
 
         if not conf.regKey:
             default = "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion"
-            msg = "which registry key do you want to read? [%s] " % default
+            msg = "你想读取哪个注册表键？[%s] " % default
             regKey = readInput(msg, default=default)
         else:
             regKey = conf.regKey
 
         if not conf.regVal:
             default = "ProductName"
-            msg = "which registry key value do you want to read? [%s] " % default
+            msg = "你想读取哪个注册表键值？[%s] " % default
             regVal = readInput(msg, default=default)
         else:
             regVal = conf.regVal
 
-        infoMsg = "reading Windows registry path '%s\\%s' " % (regKey, regVal)
+        infoMsg = "正在读取 Windows 注册表路径 '%s\\%s' " % (regKey, regVal)
         logger.info(infoMsg)
 
         return self.readRegKey(regKey, regVal, True)
@@ -399,10 +399,10 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
     def regAdd(self):
         self._regInit()
 
-        errMsg = "missing mandatory option"
+        errMsg = "缺少必需的选项"
 
         if not conf.regKey:
-            msg = "which registry key do you want to write? "
+            msg = "你想写入哪个注册表键？ "
             regKey = readInput(msg)
 
             if not regKey:
@@ -411,7 +411,7 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
             regKey = conf.regKey
 
         if not conf.regVal:
-            msg = "which registry key value do you want to write? "
+            msg = "你想写入哪个注册表键值？ "
             regVal = readInput(msg)
 
             if not regVal:
@@ -420,7 +420,7 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
             regVal = conf.regVal
 
         if not conf.regData:
-            msg = "which registry key value data do you want to write? "
+            msg = "你想写入什么注册表键值数据？ "
             regData = readInput(msg)
 
             if not regData:
@@ -430,16 +430,16 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
 
         if not conf.regType:
             default = "REG_SZ"
-            msg = "which registry key value data-type is it? "
+            msg = "它是什么注册表键值数据类型？ "
             msg += "[%s] " % default
             regType = readInput(msg, default=default)
         else:
             regType = conf.regType
 
-        infoMsg = "adding Windows registry path '%s\\%s' " % (regKey, regVal)
-        infoMsg += "with data '%s'. " % regData
-        infoMsg += "This will work only if the user running the database "
-        infoMsg += "process has privileges to modify the Windows registry."
+        infoMsg = "正在添加 Windows 注册表路径 '%s\\%s' " % (regKey, regVal)
+        infoMsg += "使用数据 '%s'。 " % regData
+        infoMsg += "仅当运行数据库的用户 "
+        infoMsg += "进程拥有修改 Windows 注册表的权限。"
         logger.info(infoMsg)
 
         self.addRegKey(regKey, regVal, regType, regData)
@@ -447,10 +447,10 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
     def regDel(self):
         self._regInit()
 
-        errMsg = "missing mandatory option"
+        errMsg = "缺少必需的选项"
 
         if not conf.regKey:
-            msg = "which registry key do you want to delete? "
+            msg = "你想删除哪个注册表键？ "
             regKey = readInput(msg)
 
             if not regKey:
@@ -459,7 +459,7 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
             regKey = conf.regKey
 
         if not conf.regVal:
-            msg = "which registry key value do you want to delete? "
+            msg = "你想删除哪个注册表键值？ "
             regVal = readInput(msg)
 
             if not regVal:
@@ -467,15 +467,15 @@ class Takeover(Abstraction, Metasploit, ICMPsh, Registry):
         else:
             regVal = conf.regVal
 
-        message = "are you sure that you want to delete the Windows "
-        message += "registry path '%s\\%s? [y/N] " % (regKey, regVal)
+        message = "你确定要删除 Windows "
+        message += "注册表路径 '%s\\%s 吗？[y/N] " % (regKey, regVal)
 
         if not readInput(message, default='N', boolean=True):
             return
 
-        infoMsg = "deleting Windows registry path '%s\\%s'. " % (regKey, regVal)
-        infoMsg += "This will work only if the user running the database "
-        infoMsg += "process has privileges to modify the Windows registry."
+        infoMsg = "正在删除 Windows 注册表路径 '%s\\%s'。 " % (regKey, regVal)
+        infoMsg += "仅当运行数据库的用户 "
+        infoMsg += "进程拥有修改 Windows 注册表的权限。"
         logger.info(infoMsg)
 
         self.delRegKey(regKey, regVal)

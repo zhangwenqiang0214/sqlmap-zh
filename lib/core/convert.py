@@ -51,8 +51,8 @@ def base64pickle(value):
     try:
         retVal = encodeBase64(pickle.dumps(value, PICKLE_PROTOCOL), binary=False)
     except:
-        warnMsg = "problem occurred while serializing "
-        warnMsg += "instance of a type '%s'" % type(value)
+        warnMsg = "序列化时发生问题 "
+        warnMsg += "类型 '%s' 的实例" % type(value)
         singleTimeWarnMessage(warnMsg)
 
         try:
@@ -445,12 +445,12 @@ def stdoutEncode(value):
             except UnicodeEncodeError as ex:
                 value = value[:ex.start] + "?" * (ex.end - ex.start) + value[ex.end:]
 
-                warnMsg = "cannot properly display (some) Unicode characters "
-                warnMsg += "inside your terminal ('%s') environment. All " % encoding
-                warnMsg += "unhandled occurrences will result in "
-                warnMsg += "replacement with '?' character. Please, find "
-                warnMsg += "proper character representation inside "
-                warnMsg += "corresponding output files"
+                warnMsg = "无法正确显示（某些）Unicode 字符 "
+                warnMsg += "在你的终端 ('%s') 环境内。所有 " % encoding
+                warnMsg += "未处理的情况将导致 "
+                warnMsg += "用 '?' 字符替换。请找到 "
+                warnMsg += "内部正确的字符表示 "
+                warnMsg += "相应的输出文件"
                 singleTimeWarnMessage(warnMsg)
 
         if six.PY3:

@@ -24,7 +24,7 @@ class Fingerprint(GenericFingerprint):
         GenericFingerprint.__init__(self, DBMS.MAXDB)
 
     def _versionCheck(self):
-        infoMsg = "executing %s SYSINFO version check" % DBMS.MAXDB
+        infoMsg = "正在执行 %s SYSINFO 版本检查" % DBMS.MAXDB
         logger.info(infoMsg)
 
         query = agent.prefixQuery("/* NoValue */")
@@ -33,7 +33,7 @@ class Fingerprint(GenericFingerprint):
         result = Request.queryPage(payload)
 
         if not result:
-            warnMsg = "unable to perform %s version check" % DBMS.MAXDB
+            warnMsg = "无法执行 %s 版本检查" % DBMS.MAXDB
             logger.warning(warnMsg)
 
             return None
@@ -99,19 +99,19 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.MAXDB
+        infoMsg = "正在测试 %s" % DBMS.MAXDB
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("ALPHA(NULL) IS NULL")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.MAXDB
+            infoMsg = "正在确认 %s" % DBMS.MAXDB
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("MAPCHAR(NULL,1,DEFAULTMAP) IS NULL")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.MAXDB
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.MAXDB
                 logger.warning(warnMsg)
 
                 return False
@@ -122,7 +122,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.MAXDB
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.MAXDB
             logger.warning(warnMsg)
 
             return False

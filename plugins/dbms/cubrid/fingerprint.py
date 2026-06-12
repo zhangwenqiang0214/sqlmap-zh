@@ -65,19 +65,19 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.CUBRID
+        infoMsg = "正在测试 %s" % DBMS.CUBRID
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("{} SUBSETEQ (CAST ({} AS SET))")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.CUBRID
+            infoMsg = "正在确认 %s" % DBMS.CUBRID
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("DRAND()<2")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.CUBRID
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.CUBRID
                 logger.warning(warnMsg)
 
                 return False
@@ -88,7 +88,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.CUBRID
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.CUBRID
             logger.warning(warnMsg)
 
             return False

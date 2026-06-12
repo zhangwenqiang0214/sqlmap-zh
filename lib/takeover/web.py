@@ -135,14 +135,14 @@ class Web(object):
             page, _, _ = Request.getPage(url=self.webStagerUrl, multipart=multipartParams, raise404=False)
 
             if "File uploaded" not in (page or ""):
-                warnMsg = "unable to upload the file through the web file "
-                warnMsg += "stager to '%s'" % directory
+                warnMsg = "无法通过 Web 文件 "
+                warnMsg += "上传器到 '%s'" % directory
                 logger.warning(warnMsg)
                 return False
             else:
                 return True
         else:
-            logger.error("sqlmap hasn't got a web backdoor nor a web file stager for %s" % self.webPlatform)
+            logger.error("sqlmap 没有适用于 %s 的 Web 后门或 Web 文件上传器" % self.webPlatform)
             return False
 
     def _webFileInject(self, fileContent, fileName, directory):
@@ -186,8 +186,8 @@ class Web(object):
         if not default:
             default = WEB_PLATFORM.ASP if Backend.isOs(OS.WINDOWS) else WEB_PLATFORM.PHP
 
-        message = "which web application language does the web server "
-        message += "support?\n"
+        message = "Web 服务器支持哪种 Web 应用 "
+        message += "语言？\n"
 
         for count in xrange(len(choices)):
             ext = choices[count]
@@ -202,18 +202,18 @@ class Web(object):
             choice = readInput(message, default=str(default))
 
             if not isDigit(choice):
-                logger.warning("invalid value, only digits are allowed")
+                logger.warning("无效的值，只允许数字")
 
             elif int(choice) < 1 or int(choice) > len(choices):
-                logger.warning("invalid value, it must be between 1 and %d" % len(choices))
+                logger.warning("无效的值，必须在 1 和 %d 之间" % len(choices))
 
             else:
                 self.webPlatform = choices[int(choice) - 1]
                 break
 
         if not kb.absFilePaths:
-            message = "do you want sqlmap to further try to "
-            message += "provoke the full path disclosure? [Y/n] "
+            message = "你想让 sqlmap 进一步尝试 "
+            message += "触发完整路径泄露吗？[Y/n] "
 
             if readInput(message, default='Y', boolean=True):
                 headers = {}
@@ -300,15 +300,15 @@ class Web(object):
                 directory += '/'
 
             # Upload the file stager with the LIMIT 0, 1 INTO DUMPFILE method
-            infoMsg = "trying to upload the file stager on '%s' " % directory
-            infoMsg += "via LIMIT 'LINES TERMINATED BY' method"
+            infoMsg = "正在尝试将文件上传器上传到 '%s' " % directory
+            infoMsg += "通过 LIMIT 'LINES TERMINATED BY' 方法"
             logger.info(infoMsg)
             self._webFileInject(stagerContent, stagerName, directory)
 
             for match in re.finditer('/', directory):
                 self.webBaseUrl = "%s://%s:%d%s/" % (conf.scheme, conf.hostname, conf.port, directory[match.start():].rstrip('/'))
                 self.webStagerUrl = _urllib.parse.urljoin(self.webBaseUrl, stagerName)
-                debugMsg = "trying to see if the file is accessible from '%s'" % self.webStagerUrl
+                debugMsg = "正在尝试查看文件是否可从 '%s' 访问" % self.webStagerUrl
                 logger.debug(debugMsg)
 
                 uplPage, _, _ = Request.getPage(url=self.webStagerUrl, direct=True, raise404=False)
@@ -320,13 +320,13 @@ class Web(object):
 
             # Fall-back to UNION queries file upload method
             if not uploaded:
-                warnMsg = "unable to upload the file stager "
-                warnMsg += "on '%s'" % directory
+                warnMsg = "无法上传文件上传器 "
+                warnMsg += "于 '%s'" % directory
                 singleTimeWarnMessage(warnMsg)
 
                 if isTechniqueAvailable(PAYLOAD.TECHNIQUE.UNION):
-                    infoMsg = "trying to upload the file stager on '%s' " % directory
-                    infoMsg += "via UNION method"
+                    infoMsg = "正在尝试将文件上传器上传到 '%s' " % directory
+                    infoMsg += "通过 UNION 方法"
                     logger.info(infoMsg)
 
                     stagerName = "tmpu%s.%s" % (randomStr(lowercase=True), self.webPlatform)
@@ -346,7 +346,7 @@ class Web(object):
                         self.webBaseUrl = "%s://%s:%d%s/" % (conf.scheme, conf.hostname, conf.port, directory[match.start():].rstrip('/'))
                         self.webStagerUrl = _urllib.parse.urljoin(self.webBaseUrl, stagerName)
 
-                        debugMsg = "trying to see if the file is accessible from '%s'" % self.webStagerUrl
+                        debugMsg = "正在尝试查看文件是否可从 '%s' 访问" % self.webStagerUrl
                         logger.debug(debugMsg)
 
                         uplPage, _, _ = Request.getPage(url=self.webStagerUrl, direct=True, raise404=False)
@@ -360,8 +360,8 @@ class Web(object):
                 continue
 
             if "<%" in uplPage or "<?" in uplPage:
-                warnMsg = "file stager uploaded on '%s', " % directory
-                warnMsg += "but not dynamically interpreted"
+                warnMsg = "文件上传器已上传到 '%s'，" % directory
+                warnMsg += "但未被动态解析"
                 logger.warning(warnMsg)
                 continue
 
@@ -369,8 +369,8 @@ class Web(object):
                 kb.data.__EVENTVALIDATION = extractRegexResult(EVENTVALIDATION_REGEX, uplPage)
                 kb.data.__VIEWSTATE = extractRegexResult(VIEWSTATE_REGEX, uplPage)
 
-            infoMsg = "the file stager has been successfully uploaded "
-            infoMsg += "on '%s' - %s" % (directory, self.webStagerUrl)
+            infoMsg = "文件上传器已成功上传 "
+            infoMsg += "于 '%s' - %s" % (directory, self.webStagerUrl)
             logger.info(infoMsg)
 
             if self.webPlatform == WEB_PLATFORM.ASP:
@@ -391,18 +391,18 @@ class Web(object):
 
             else:
                 if not self.webUpload(backdoorName, posixToNtSlashes(directory) if Backend.isOs(OS.WINDOWS) else directory, content=backdoorContent):
-                    warnMsg = "backdoor has not been successfully uploaded "
-                    warnMsg += "through the file stager possibly because "
-                    warnMsg += "the user running the web server process "
-                    warnMsg += "has not write privileges over the folder "
-                    warnMsg += "where the user running the DBMS process "
-                    warnMsg += "was able to upload the file stager or "
-                    warnMsg += "because the DBMS and web server sit on "
-                    warnMsg += "different servers"
+                    warnMsg = "后门未成功上传 "
+                    warnMsg += "通过文件上传器，可能是因为 "
+                    warnMsg += "运行 Web 服务器进程的用户 "
+                    warnMsg += "对该文件夹没有写入权限 "
+                    warnMsg += "其中运行 DBMS 进程的用户 "
+                    warnMsg += "能够上传文件上传器或 "
+                    warnMsg += "因为 DBMS 和 Web 服务器位于 "
+                    warnMsg += "不同的服务器"
                     logger.warning(warnMsg)
 
-                    message = "do you want to try the same method used "
-                    message += "for the file stager? [Y/n] "
+                    message = "你想尝试用于 "
+                    message += "文件上传器的相同方法吗？[Y/n] "
 
                     if readInput(message, default='Y', boolean=True):
                         self._webFileInject(backdoorContent, backdoorName, directory)
@@ -418,15 +418,15 @@ class Web(object):
             output = self.webBackdoorRunCmd("echo %s" % testStr)
 
             if output == "0":
-                warnMsg = "the backdoor has been uploaded but required privileges "
-                warnMsg += "for running the system commands are missing"
+                warnMsg = "后门已上传，但所需权限 "
+                warnMsg += "运行系统命令所需的 "
                 raise SqlmapNoneDataException(warnMsg)
             elif output and testStr in output:
-                infoMsg = "the backdoor has been successfully "
+                infoMsg = "后门已成功 "
             else:
-                infoMsg = "the backdoor has probably been successfully "
+                infoMsg = "后门可能已成功 "
 
-            infoMsg += "uploaded on '%s' - " % self.webDirectory
+            infoMsg += "已上传到 '%s' - " % self.webDirectory
             infoMsg += self.webBackdoorUrl
             logger.info(infoMsg)
 

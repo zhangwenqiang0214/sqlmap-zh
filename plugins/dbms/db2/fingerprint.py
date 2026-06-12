@@ -88,19 +88,19 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        logMsg = "testing %s" % DBMS.DB2
+        logMsg = "正在测试 %s" % DBMS.DB2
         logger.info(logMsg)
 
         result = inject.checkBooleanExpression("[RANDNUM]=(SELECT [RANDNUM] FROM SYSIBM.SYSDUMMY1)")
 
         if result:
-            logMsg = "confirming %s" % DBMS.DB2
+            logMsg = "正在确认 %s" % DBMS.DB2
             logger.info(logMsg)
 
             result = inject.checkBooleanExpression("JULIAN_DAY(CURRENT DATE) IS NOT NULL")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.DB2
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.DB2
                 logger.warning(warnMsg)
 
                 return False
@@ -114,7 +114,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.DB2
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.DB2
             logger.warning(warnMsg)
 
             return False
@@ -123,8 +123,8 @@ class Fingerprint(GenericFingerprint):
         if Backend.getOs():
             return
 
-        infoMsg = "fingerprinting the back-end DBMS operating system "
-        infoMsg += "version and service pack"
+        infoMsg = "正在对后端 DBMS 操作系统进行指纹识别 "
+        infoMsg += "版本和 service pack"
         logger.info(infoMsg)
 
         query = "(SELECT LENGTH(OS_NAME) FROM SYSIBMADM.ENV_SYS_INFO WHERE OS_NAME LIKE '%WIN%')>0"
@@ -135,7 +135,7 @@ class Fingerprint(GenericFingerprint):
         else:
             Backend.setOs(OS.WINDOWS)
 
-        infoMsg = "the back-end DBMS operating system is %s" % Backend.getOs()
+        infoMsg = "后端 DBMS 操作系统是 %s" % Backend.getOs()
 
         if result:
             versions = {
@@ -171,7 +171,7 @@ class Fingerprint(GenericFingerprint):
 
             if not Backend.getOsServicePack():
                 Backend.setOsServicePack(0)
-                debugMsg = "assuming the operating system has no service pack"
+                debugMsg = "假定操作系统没有 service pack"
                 logger.debug(debugMsg)
 
             if Backend.getOsVersion():

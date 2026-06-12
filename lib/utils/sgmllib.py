@@ -207,7 +207,7 @@ class SGMLParser(markupbase.ParserBase):
                         i = i - 1
                     continue
             else:
-                self.error('neither < nor & ??')
+                self.error("既不是 < 也不是 & ??")
             # We get here only if incomplete matches but
             # nothing else
             match = incomplete.match(rawdata, i)
@@ -234,7 +234,7 @@ class SGMLParser(markupbase.ParserBase):
     def parse_pi(self, i):
         rawdata = self.rawdata
         if rawdata[i:i + 2] != '<?':
-            self.error('unexpected call to parse_pi()')
+            self.error("对 parse_pi() 的意外调用")
         match = piclose.search(rawdata, i + 2)
         if not match:
             return -1
@@ -283,7 +283,7 @@ class SGMLParser(markupbase.ParserBase):
         else:
             match = tagfind.match(rawdata, i + 1)
             if not match:
-                self.error('unexpected call to parse_starttag')
+                self.error("对 parse_starttag 的意外调用")
             k = match.end(0)
             tag = rawdata[i + 1:k].lower()
             self.lasttag = tag

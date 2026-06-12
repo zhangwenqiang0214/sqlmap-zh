@@ -115,10 +115,10 @@ def forgeHeaders(items=None, base=None):
                     if conf.loadCookies:
                         conf.httpHeaders = filterNone((item if item[0] != HTTP_HEADER.COOKIE else None) for item in conf.httpHeaders)
                     elif kb.mergeCookies is None:
-                        message = "you provided a HTTP %s header value, while " % HTTP_HEADER.COOKIE
-                        message += "target URL provides its own cookies within "
-                        message += "HTTP %s header which intersect with yours. " % HTTP_HEADER.SET_COOKIE
-                        message += "Do you want to merge them in further requests? [Y/n] "
+                        message = "你提供了 HTTP %s 头部值，而 " % HTTP_HEADER.COOKIE
+                        message += "目标 URL 在 "
+                        message += "HTTP %s 头部中提供了与你的有交集的它自己的 cookie。 " % HTTP_HEADER.SET_COOKIE
+                        message += "你想在后续请求中合并它们吗？[Y/n] "
 
                         kb.mergeCookies = readInput(message, default='Y', boolean=True)
 
@@ -243,7 +243,7 @@ def checkCharEncoding(encoding, warn=True):
             six.text_type(getBytes(randomStr()), encoding)
         except:
             if warn:
-                warnMsg = "invalid web page charset '%s'" % encoding
+                warnMsg = "无效的网页字符集 '%s'" % encoding
                 singleTimeLogMessage(warnMsg, logging.WARN, encoding)
             encoding = None
 
@@ -264,7 +264,7 @@ def getHeuristicCharEncoding(page):
     kb.cache.encoding[key] = retVal
 
     if retVal and retVal.lower().replace('-', "") == UNICODE_ENCODING.lower().replace('-', ""):
-        infoMsg = "heuristics detected web page charset '%s'" % retVal
+        infoMsg = "启发式检测到网页字符集 '%s'" % retVal
         singleTimeLogMessage(infoMsg, logging.INFO, retVal)
 
     return retVal
@@ -301,11 +301,11 @@ def decodePage(page, contentEncoding, contentType, percentDecode=True):
             page = data.read()
         except Exception as ex:
             if b"<html" not in page:  # in some cases, invalid "Content-Encoding" appears for plain HTML (should be ignored)
-                errMsg = "detected invalid data for declared content "
-                errMsg += "encoding '%s' ('%s')" % (contentEncoding, getSafeExString(ex))
+                errMsg = "检测到与声明内容不符的无效数据 "
+                errMsg += "编码 '%s' ('%s')" % (contentEncoding, getSafeExString(ex))
                 singleTimeLogMessage(errMsg, logging.ERROR)
 
-                warnMsg = "turning off page compression"
+                warnMsg = "正在关闭页面压缩"
                 singleTimeWarnMessage(warnMsg)
 
                 kb.pageCompress = False
@@ -322,7 +322,7 @@ def decodePage(page, contentEncoding, contentType, percentDecode=True):
 
         if (any((httpCharset, metaCharset)) and (not all((httpCharset, metaCharset)) or isinstance(page, six.binary_type) and all(_ in PRINTABLE_BYTES for _ in page))) or (httpCharset == metaCharset and all((httpCharset, metaCharset))):
             kb.pageEncoding = httpCharset or metaCharset  # Reference: http://bytes.com/topic/html-css/answers/154758-http-equiv-vs-true-header-has-precedence
-            debugMsg = "declared web page charset '%s'" % kb.pageEncoding
+            debugMsg = "声明的网页字符集 '%s'" % kb.pageEncoding
             singleTimeLogMessage(debugMsg, logging.DEBUG, debugMsg)
         else:
             kb.pageEncoding = None
@@ -388,7 +388,7 @@ def processResponse(page, responseHeaders, code=None, status=None):
         msg = extractErrorMessage(page)
 
         if msg:
-            logger.warning("parsed DBMS error message: '%s'" % msg.rstrip('.'))
+            logger.warning("已解析的 DBMS 错误信息: '%s'" % msg.rstrip('.'))
 
     if not conf.skipWaf and kb.processResponseCounter < IDENTYWAF_PARSE_LIMIT:
         rawResponse = "%s %s %s\n%s\n%s" % (_http_client.HTTPConnection._http_vsn_str, code or "", status or "", "".join(getUnicode(responseHeaders.headers if responseHeaders else [])), page[:HEURISTIC_PAGE_SIZE_THRESHOLD])
@@ -400,10 +400,10 @@ def processResponse(page, responseHeaders, code=None, status=None):
                     for waf in set(identYwaf.non_blind):
                         if waf not in kb.identifiedWafs:
                             kb.identifiedWafs.add(waf)
-                            errMsg = "WAF/IPS identified as '%s'" % identYwaf.format_name(waf)
+                            errMsg = "WAF/IPS 被识别为 '%s'" % identYwaf.format_name(waf)
                             singleTimeLogMessage(errMsg, logging.CRITICAL)
             except SystemError as ex:
-                singleTimeWarnMessage("internal error occurred in WAF/IPS detection ('%s')" % getSafeExString(ex))
+                singleTimeWarnMessage("WAF/IPS 检测中发生内部错误 ('%s')" % getSafeExString(ex))
 
     if kb.originalPage is None:
         for regex in (EVENTVALIDATION_REGEX, VIEWSTATE_REGEX):
@@ -414,7 +414,7 @@ def processResponse(page, responseHeaders, code=None, status=None):
                     if conf.paramDict[PLACE.POST][name] in page:
                         continue
                     else:
-                        msg = "do you want to automatically adjust the value of '%s'? [y/N]" % name
+                        msg = "你想自动调整 '%s' 的值吗？[y/N]" % name
 
                         if not readInput(msg, default='N', boolean=True):
                             continue
@@ -424,7 +424,7 @@ def processResponse(page, responseHeaders, code=None, status=None):
 
     if not kb.browserVerification and re.search(r"(?i)browser.?verification", page or ""):
         kb.browserVerification = True
-        warnMsg = "potential browser verification protection mechanism detected"
+        warnMsg = "检测到可能的浏览器验证保护机制"
         if re.search(r"(?i)CloudFlare", page):
             warnMsg += " (CloudFlare)"
         singleTimeWarnMessage(warnMsg)
@@ -439,11 +439,11 @@ def processResponse(page, responseHeaders, code=None, status=None):
             kb.captchaDetected = True
 
         if kb.captchaDetected:
-            warnMsg = "potential CAPTCHA protection mechanism detected"
+            warnMsg = "检测到可能的验证码保护机制"
             if re.search(r"(?i)<title>[^<]*CloudFlare", page):
                 warnMsg += " (CloudFlare)"
             singleTimeWarnMessage(warnMsg)
 
     if re.search(BLOCKED_IP_REGEX, page):
-        warnMsg = "it appears that you have been blocked by the target server"
+        warnMsg = "你似乎已被目标服务器封锁"
         singleTimeWarnMessage(warnMsg)

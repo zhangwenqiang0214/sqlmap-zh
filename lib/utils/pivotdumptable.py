@@ -54,7 +54,7 @@ def pivotDumpTable(table, colList, count=None, blind=True, alias=None):
         count = int(count)
 
     if count == 0:
-        infoMsg = "table '%s' appears to be empty" % unsafeSQLIdentificatorNaming(table)
+        infoMsg = "表 '%s' 似乎为空" % unsafeSQLIdentificatorNaming(table)
         logger.info(infoMsg)
 
         for column in colList:
@@ -75,8 +75,8 @@ def pivotDumpTable(table, colList, count=None, blind=True, alias=None):
     if conf.pivotColumn:
         for _ in colList:
             if re.search(r"(.+\.)?%s" % re.escape(conf.pivotColumn), _, re.I):
-                infoMsg = "using column '%s' as a pivot " % conf.pivotColumn
-                infoMsg += "for retrieving row data"
+                infoMsg = "正在使用列 '%s' 作为主元 " % conf.pivotColumn
+                infoMsg += "用于获取行数据"
                 logger.info(infoMsg)
 
                 colList.remove(_)
@@ -86,14 +86,14 @@ def pivotDumpTable(table, colList, count=None, blind=True, alias=None):
                 break
 
         if not validPivotValue:
-            warnMsg = "column '%s' not " % conf.pivotColumn
-            warnMsg += "found in table '%s'" % table
+            warnMsg = "列 '%s' 未 " % conf.pivotColumn
+            warnMsg += "在表 '%s' 中找到" % table
             logger.warning(warnMsg)
 
     if not validPivotValue:
         for column in colList:
-            infoMsg = "fetching number of distinct "
-            infoMsg += "values for column '%s'" % column.replace(("%s." % alias) if alias else "", "")
+            infoMsg = "正在获取去重 "
+            infoMsg += "列 '%s' 的值" % column.replace(("%s." % alias) if alias else "", "")
             logger.info(infoMsg)
 
             query = dumpNode.count2 % (column, table)
@@ -104,8 +104,8 @@ def pivotDumpTable(table, colList, count=None, blind=True, alias=None):
                 validColumnList = True
 
                 if value == count:
-                    infoMsg = "using column '%s' as a pivot " % column.replace(("%s." % alias) if alias else "", "")
-                    infoMsg += "for retrieving row data"
+                    infoMsg = "正在使用列 '%s' 作为主元 " % column.replace(("%s." % alias) if alias else "", "")
+                    infoMsg += "用于获取行数据"
                     logger.info(infoMsg)
 
                     validPivotValue = True
@@ -114,12 +114,12 @@ def pivotDumpTable(table, colList, count=None, blind=True, alias=None):
                     break
 
         if not validColumnList:
-            errMsg = "all provided column name(s) are non-existent"
+            errMsg = "所提供的列名均不存在"
             raise SqlmapNoneDataException(errMsg)
 
         if not validPivotValue:
-            warnMsg = "no proper pivot column provided (with unique values)."
-            warnMsg += " It won't be possible to retrieve all rows"
+            warnMsg = "未提供合适的主元列（具有唯一值）。"
+            warnMsg += " 将无法获取所有行"
             logger.warning(warnMsg)
 
     pivotValue = " "
@@ -159,8 +159,8 @@ def pivotDumpTable(table, colList, count=None, blind=True, alias=None):
 
                 if conf.limitStart or conf.limitStop:
                     if conf.limitStart and (i + 1) < conf.limitStart:
-                        warnMsg = "skipping first %d pivot " % conf.limitStart
-                        warnMsg += "point values"
+                        warnMsg = "正在跳过前 %d 个主元 " % conf.limitStart
+                        warnMsg += "点值"
                         singleTimeWarnMessage(warnMsg)
                         break
                     elif conf.limitStop and (i + 1) > conf.limitStop:
@@ -175,13 +175,13 @@ def pivotDumpTable(table, colList, count=None, blind=True, alias=None):
     except KeyboardInterrupt:
         kb.dumpKeyboardInterrupt = True
 
-        warnMsg = "user aborted during enumeration. sqlmap "
-        warnMsg += "will display partial output"
+        warnMsg = "用户在枚举期间中止。sqlmap "
+        warnMsg += "将显示部分输出"
         logger.warning(warnMsg)
 
     except SqlmapConnectionException as ex:
-        errMsg = "connection exception detected ('%s'). sqlmap " % getSafeExString(ex)
-        errMsg += "will display partial output"
+        errMsg = "检测到连接异常 ('%s')。sqlmap " % getSafeExString(ex)
+        errMsg += "将显示部分输出"
 
         logger.critical(errMsg)
 

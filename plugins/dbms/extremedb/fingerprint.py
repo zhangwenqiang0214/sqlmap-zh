@@ -63,19 +63,19 @@ class Fingerprint(GenericFingerprint):
             setDbms(DBMS.EXTREMEDB)
             return True
 
-        infoMsg = "testing %s" % DBMS.EXTREMEDB
+        infoMsg = "正在测试 %s" % DBMS.EXTREMEDB
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("signature(NULL)=usignature(NULL)")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.EXTREMEDB
+            infoMsg = "正在确认 %s" % DBMS.EXTREMEDB
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("hashcode(NULL)>=0")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.EXTREMEDB
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.EXTREMEDB
                 logger.warning(warnMsg)
 
                 return False
@@ -84,7 +84,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.EXTREMEDB
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.EXTREMEDB
             logger.warning(warnMsg)
 
             return False

@@ -89,9 +89,9 @@ def loadBoundaries():
     try:
         doc = et.parse(paths.BOUNDARIES_XML)
     except Exception as ex:
-        errMsg = "something appears to be wrong with "
-        errMsg += "the file '%s' ('%s'). Please make " % (paths.BOUNDARIES_XML, getSafeExString(ex))
-        errMsg += "sure that you haven't made any changes to it"
+        errMsg = "似乎出现了问题，关于 "
+        errMsg += "文件 '%s' ('%s')。请确保 " % (paths.BOUNDARIES_XML, getSafeExString(ex))
+        errMsg += "确保你没有对其做任何更改"
         raise SqlmapInstallationException(errMsg)
 
     root = doc.getroot()
@@ -113,9 +113,9 @@ def loadPayloads():
         try:
             doc = et.parse(payloadFilePath)
         except Exception as ex:
-            errMsg = "something appears to be wrong with "
-            errMsg += "the file '%s' ('%s'). Please make " % (payloadFilePath, getSafeExString(ex))
-            errMsg += "sure that you haven't made any changes to it"
+            errMsg = "似乎出现了问题，关于 "
+            errMsg += "文件 '%s' ('%s')。请确保 " % (payloadFilePath, getSafeExString(ex))
+            errMsg += "确保你没有对其做任何更改"
             raise SqlmapInstallationException(errMsg)
 
         root = doc.getroot()

@@ -47,15 +47,15 @@ class Connector(GenericConnector):
             cursor.close()
 
         except (self.__sqlite.DatabaseError, self.__sqlite.OperationalError):
-            warnMsg = "unable to connect using SQLite 3 library, trying with SQLite 2"
+            warnMsg = "无法使用 SQLite 3 库连接，正在尝试 SQLite 2"
             logger.warning(warnMsg)
 
             try:
                 try:
                     import sqlite
                 except ImportError:
-                    errMsg = "sqlmap requires 'python-sqlite' third-party library "
-                    errMsg += "in order to directly connect to the database '%s'" % self.db
+                    errMsg = "sqlmap 需要第三方库 'python-sqlite' "
+                    errMsg += "以便直接连接到数据库 '%s'" % self.db
                     raise SqlmapMissingDependence(errMsg)
 
                 self.__sqlite = sqlite

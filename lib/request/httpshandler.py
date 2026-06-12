@@ -94,7 +94,7 @@ class HTTPSConnection(_http_client.HTTPSConnection):
                         sock.close()
                 except (ssl.SSLError, socket.error, _http_client.BadStatusLine) as ex:
                     self._tunnel_host = None
-                    logger.debug("SSL connection error occurred for '%s' ('%s')" % (_lut[protocol], getSafeExString(ex)))
+                    logger.debug("'%s' 发生 SSL 连接错误 ('%s')" % (_lut[protocol], getSafeExString(ex)))
 
         elif hasattr(ssl, "wrap_socket"):
             for protocol in _protocols:
@@ -111,13 +111,13 @@ class HTTPSConnection(_http_client.HTTPSConnection):
                         sock.close()
                 except (ssl.SSLError, socket.error, _http_client.BadStatusLine) as ex:
                     self._tunnel_host = None
-                    logger.debug("SSL connection error occurred for '%s' ('%s')" % (_lut[protocol], getSafeExString(ex)))
+                    logger.debug("'%s' 发生 SSL 连接错误 ('%s')" % (_lut[protocol], getSafeExString(ex)))
 
         if not success:
-            errMsg = "can't establish SSL connection"
+            errMsg = "无法建立 SSL 连接"
             # Reference: https://docs.python.org/2/library/ssl.html
             if LooseVersion(PYVERSION) < LooseVersion("2.7.9"):
-                errMsg += " (please retry with Python >= 2.7.9)"
+                errMsg += " (请使用 Python >= 2.7.9 重试)"
 
             if kb.sslSuccess and not self.retrying:
                 self.retrying = True

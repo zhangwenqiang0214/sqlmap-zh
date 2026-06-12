@@ -112,139 +112,139 @@ def cmdLineParser(argv=None):
 
     try:
         parser.add_argument("--hh", dest="advancedHelp", action="store_true",
-            help="Show advanced help message and exit")
+            help="显示高级帮助信息并退出")
 
         parser.add_argument("--version", dest="showVersion", action="store_true",
-            help="Show program's version number and exit")
+            help="显示程序的版本号并退出")
 
         parser.add_argument("-v", dest="verbose", type=int,
-            help="Verbosity level: 0-6 (default %d)" % defaults.verbose)
+            help="详细级别: 0-6 (默认 %d)" % defaults.verbose)
 
         # Target options
-        target = parser.add_argument_group("Target", "At least one of these options has to be provided to define the target(s)")
+        target = parser.add_argument_group("目标", "必须至少提供以下选项之一来指定目标")
 
         target.add_argument("-u", "--url", dest="url",
-            help="Target URL (e.g. \"http://www.site.com/vuln.php?id=1\")")
+            help="目标 URL (例如 \"http://www.site.com/vuln.php?id=1\")")
 
         target.add_argument("-d", dest="direct",
-            help="Connection string for direct database connection")
+            help="用于直接数据库连接的连接字符串")
 
         target.add_argument("-l", dest="logFile",
-            help="Parse target(s) from Burp or WebScarab proxy log file")
+            help="从 Burp 或 WebScarab 代理日志文件解析目标")
 
         target.add_argument("-m", dest="bulkFile",
-            help="Scan multiple targets given in a textual file ")
+            help="扫描文本文件中给出的多个目标 ")
 
         target.add_argument("-r", dest="requestFile",
-            help="Load HTTP request from a file")
+            help="从文件加载 HTTP 请求")
 
         target.add_argument("-g", dest="googleDork",
-            help="Process Google dork results as target URLs")
+            help="将 Google dork 结果作为目标 URL 处理")
 
         target.add_argument("-c", dest="configFile",
-            help="Load options from a configuration INI file")
+            help="从配置 INI 文件加载选项")
 
         # Request options
-        request = parser.add_argument_group("Request", "These options can be used to specify how to connect to the target URL")
+        request = parser.add_argument_group("请求", "这些选项可用于指定如何连接到目标 URL")
 
         request.add_argument("-A", "--user-agent", dest="agent",
-            help="HTTP User-Agent header value")
+            help="HTTP User-Agent 头部值")
 
         request.add_argument("-H", "--header", dest="header",
-            help="Extra header (e.g. \"X-Forwarded-For: 127.0.0.1\")")
+            help="额外的头部 (例如 \"X-Forwarded-For: 127.0.0.1\")")
 
         request.add_argument("--method", dest="method",
-            help="Force usage of given HTTP method (e.g. PUT)")
+            help="强制使用给定的 HTTP 方法 (例如 PUT)")
 
         request.add_argument("--data", dest="data",
-            help="Data string to be sent through POST (e.g. \"id=1\")")
+            help="通过 POST 发送的数据字符串 (例如 \"id=1\")")
 
         request.add_argument("--param-del", dest="paramDel",
-            help="Character used for splitting parameter values (e.g. &)")
+            help="用于分隔参数值的字符 (例如 &)")
 
         request.add_argument("--cookie", dest="cookie",
-            help="HTTP Cookie header value (e.g. \"PHPSESSID=a8d127e..\")")
+            help="HTTP Cookie 头部值 (例如 \"PHPSESSID=a8d127e..\")")
 
         request.add_argument("--cookie-del", dest="cookieDel",
-            help="Character used for splitting cookie values (e.g. ;)")
+            help="用于分隔 cookie 值的字符 (例如 ;)")
 
         request.add_argument("--live-cookies", dest="liveCookies",
-            help="Live cookies file used for loading up-to-date values")
+            help="用于加载最新值的实时 cookies 文件")
 
         request.add_argument("--load-cookies", dest="loadCookies",
-            help="File containing cookies in Netscape/wget format")
+            help="包含 Netscape/wget 格式 cookies 的文件")
 
         request.add_argument("--drop-set-cookie", dest="dropSetCookie", action="store_true",
-            help="Ignore Set-Cookie header from response")
+            help="忽略响应中的 Set-Cookie 头部")
 
         request.add_argument("--http2", dest="http2", action="store_true",
-            help="Use HTTP version 2 (experimental)")
+            help="使用 HTTP 版本 2（实验性）")
 
         request.add_argument("--mobile", dest="mobile", action="store_true",
-            help="Imitate smartphone through HTTP User-Agent header")
+            help="通过 HTTP User-Agent 头部模拟智能手机")
 
         request.add_argument("--random-agent", dest="randomAgent", action="store_true",
-            help="Use randomly selected HTTP User-Agent header value")
+            help="使用随机选择的 HTTP User-Agent 头部值")
 
         request.add_argument("--host", dest="host",
-            help="HTTP Host header value")
+            help="HTTP Host 头部值")
 
         request.add_argument("--referer", dest="referer",
-            help="HTTP Referer header value")
+            help="HTTP Referer 头部值")
 
         request.add_argument("--headers", dest="headers",
-            help="Extra headers (e.g. \"Accept-Language: fr\\nETag: 123\")")
+            help="额外的头部 (例如 \"Accept-Language: fr\nETag: 123\")")
 
         request.add_argument("--auth-type", dest="authType",
-            help="HTTP authentication type (Basic, Digest, Bearer, ...)")
+            help="HTTP 认证类型 (Basic, Digest, Bearer, ...)")
 
         request.add_argument("--auth-cred", dest="authCred",
-            help="HTTP authentication credentials (name:password)")
+            help="HTTP 认证凭据 (name:password)")
 
         request.add_argument("--auth-file", dest="authFile",
-            help="HTTP authentication PEM cert/private key file")
+            help="HTTP 认证 PEM 证书/私钥文件")
 
         request.add_argument("--abort-code", dest="abortCode",
-            help="Abort on (problematic) HTTP error code(s) (e.g. 401)")
+            help="遇到（有问题的）HTTP 错误代码时中止 (例如 401)")
 
         request.add_argument("--ignore-code", dest="ignoreCode",
-            help="Ignore (problematic) HTTP error code(s) (e.g. 401)")
+            help="忽略（有问题的）HTTP 错误代码 (例如 401)")
 
         request.add_argument("--ignore-proxy", dest="ignoreProxy", action="store_true",
-            help="Ignore system default proxy settings")
+            help="忽略系统默认代理设置")
 
         request.add_argument("--ignore-redirects", dest="ignoreRedirects", action="store_true",
-            help="Ignore redirection attempts")
+            help="忽略重定向尝试")
 
         request.add_argument("--ignore-timeouts", dest="ignoreTimeouts", action="store_true",
-            help="Ignore connection timeouts")
+            help="忽略连接超时")
 
         request.add_argument("--proxy", dest="proxy",
-            help="Use a proxy to connect to the target URL")
+            help="使用代理连接目标 URL")
 
         request.add_argument("--proxy-cred", dest="proxyCred",
-            help="Proxy authentication credentials (name:password)")
+            help="代理认证凭据 (name:password)")
 
         request.add_argument("--proxy-file", dest="proxyFile",
-            help="Load proxy list from a file")
+            help="从文件加载代理列表")
 
         request.add_argument("--proxy-freq", dest="proxyFreq", type=int,
-            help="Requests between change of proxy from a given list")
+            help="从给定列表更换代理之间的请求数")
 
         request.add_argument("--tor", dest="tor", action="store_true",
-            help="Use Tor anonymity network")
+            help="使用 Tor 匿名网络")
 
         request.add_argument("--tor-port", dest="torPort",
-            help="Set Tor proxy port other than default")
+            help="设置非默认的 Tor 代理端口")
 
         request.add_argument("--tor-type", dest="torType",
-            help="Set Tor proxy type (HTTP, SOCKS4 or SOCKS5 (default))")
+            help="设置 Tor 代理类型 (HTTP, SOCKS4 或 SOCKS5（默认）)")
 
         request.add_argument("--check-tor", dest="checkTor", action="store_true",
-            help="Check to see if Tor is used properly")
+            help="检查 Tor 是否被正确使用")
 
         request.add_argument("--delay", dest="delay", type=float,
-            help="Delay in seconds between each HTTP request")
+            help="每个 HTTP 请求之间的延迟秒数")
 
         request.add_argument("--timeout", dest="timeout", type=float,
             help="Seconds to wait before timeout connection (default %d)" % defaults.timeout)
@@ -253,124 +253,124 @@ def cmdLineParser(argv=None):
             help="Retries when the connection timeouts (default %d)" % defaults.retries)
 
         request.add_argument("--retry-on", dest="retryOn",
-            help="Retry request on regexp matching content (e.g. \"drop\")")
+            help="当内容匹配正则时重试请求 (例如 \"drop\")")
 
         request.add_argument("--randomize", dest="rParam",
-            help="Randomly change value for given parameter(s)")
+            help="随机更改给定参数的值")
 
         request.add_argument("--safe-url", dest="safeUrl",
-            help="URL address to visit frequently during testing")
+            help="测试期间需要频繁访问的 URL 地址")
 
         request.add_argument("--safe-post", dest="safePost",
-            help="POST data to send to a safe URL")
+            help="发送到安全 URL 的 POST 数据")
 
         request.add_argument("--safe-req", dest="safeReqFile",
-            help="Load safe HTTP request from a file")
+            help="从文件加载安全 HTTP 请求")
 
         request.add_argument("--safe-freq", dest="safeFreq", type=int,
-            help="Regular requests between visits to a safe URL")
+            help="访问安全 URL 之间的常规请求数")
 
         request.add_argument("--skip-urlencode", dest="skipUrlEncode", action="store_true",
-            help="Skip URL encoding of payload data")
+            help="跳过 payload 数据的 URL 编码")
 
         request.add_argument("--csrf-token", dest="csrfToken",
-            help="Parameter used to hold anti-CSRF token")
+            help="用于保存 anti-CSRF 令牌的参数")
 
         request.add_argument("--csrf-url", dest="csrfUrl",
-            help="URL address to visit for extraction of anti-CSRF token")
+            help="用于提取 anti-CSRF 令牌的访问 URL 地址")
 
         request.add_argument("--csrf-method", dest="csrfMethod",
-            help="HTTP method to use during anti-CSRF token page visit")
+            help="访问 anti-CSRF 令牌页面时使用的 HTTP 方法")
 
         request.add_argument("--csrf-data", dest="csrfData",
-            help="POST data to send during anti-CSRF token page visit")
+            help="访问 anti-CSRF 令牌页面时发送的 POST 数据")
 
         request.add_argument("--csrf-retries", dest="csrfRetries", type=int,
             help="Retries for anti-CSRF token retrieval (default %d)" % defaults.csrfRetries)
 
         request.add_argument("--force-ssl", dest="forceSSL", action="store_true",
-            help="Force usage of SSL/HTTPS")
+            help="强制使用 SSL/HTTPS")
 
         request.add_argument("--chunked", dest="chunked", action="store_true",
-            help="Use HTTP chunked transfer encoded (POST) requests")
+            help="使用 HTTP 分块传输编码的 (POST) 请求")
 
         request.add_argument("--hpp", dest="hpp", action="store_true",
-            help="Use HTTP parameter pollution method")
+            help="使用 HTTP 参数污染方法")
 
         request.add_argument("--eval", dest="evalCode",
-            help="Evaluate provided Python code before the request (e.g. \"import hashlib;id2=hashlib.md5(id).hexdigest()\")")
+            help="在请求前求值所提供的 Python 代码 (例如 \"import hashlib;id2=hashlib.md5(id).hexdigest()\")")
 
         # Optimization options
-        optimization = parser.add_argument_group("Optimization", "These options can be used to optimize the performance of sqlmap")
+        optimization = parser.add_argument_group("优化", "这些选项可用于优化 sqlmap 的性能")
 
         optimization.add_argument("-o", dest="optimize", action="store_true",
-            help="Turn on all optimization switches")
+            help="开启所有优化开关")
 
         optimization.add_argument("--predict-output", dest="predictOutput", action="store_true",
-            help="Predict common queries output")
+            help="预测常见查询的输出")
 
         optimization.add_argument("--keep-alive", dest="keepAlive", action="store_true",
-            help="Use persistent HTTP(s) connections")
+            help="使用持久 HTTP(s) 连接")
 
         optimization.add_argument("--null-connection", dest="nullConnection", action="store_true",
-            help="Retrieve page length without actual HTTP response body")
+            help="在没有实际 HTTP 响应主体的情况下获取页面长度")
 
         optimization.add_argument("--threads", dest="threads", type=int,
             help="Max number of concurrent HTTP(s) requests (default %d)" % defaults.threads)
 
         # Injection options
-        injection = parser.add_argument_group("Injection", "These options can be used to specify which parameters to test for, provide custom injection payloads and optional tampering scripts")
+        injection = parser.add_argument_group("注入", "这些选项可用于指定要测试的参数、提供自定义注入 payload 以及可选的篡改脚本")
 
         injection.add_argument("-p", dest="testParameter",
-            help="Testable parameter(s)")
+            help="可测试的参数")
 
         injection.add_argument("--skip", dest="skip",
-            help="Skip testing for given parameter(s)")
+            help="跳过对给定参数的测试")
 
         injection.add_argument("--skip-static", dest="skipStatic", action="store_true",
-            help="Skip testing parameters that not appear to be dynamic")
+            help="跳过对似乎不是动态的参数的测试")
 
         injection.add_argument("--param-exclude", dest="paramExclude",
-            help="Regexp to exclude parameters from testing (e.g. \"ses\")")
+            help="用于从测试中排除参数的正则 (例如 \"ses\")")
 
         injection.add_argument("--param-filter", dest="paramFilter",
-            help="Select testable parameter(s) by place (e.g. \"POST\")")
+            help="按位置选择可测试的参数 (例如 \"POST\")")
 
         injection.add_argument("--dbms", dest="dbms",
-            help="Force back-end DBMS to provided value")
+            help="将后端 DBMS 强制设为所提供的值")
 
         injection.add_argument("--dbms-cred", dest="dbmsCred",
-            help="DBMS authentication credentials (user:password)")
+            help="DBMS 认证凭据 (user:password)")
 
         injection.add_argument("--os", dest="os",
-            help="Force back-end DBMS operating system to provided value")
+            help="将后端 DBMS 操作系统强制设为所提供的值")
 
         injection.add_argument("--invalid-bignum", dest="invalidBignum", action="store_true",
-            help="Use big numbers for invalidating values")
+            help="使用大数字使值无效")
 
         injection.add_argument("--invalid-logical", dest="invalidLogical", action="store_true",
-            help="Use logical operations for invalidating values")
+            help="使用逻辑运算使值无效")
 
         injection.add_argument("--invalid-string", dest="invalidString", action="store_true",
-            help="Use random strings for invalidating values")
+            help="使用随机字符串使值无效")
 
         injection.add_argument("--no-cast", dest="noCast", action="store_true",
-            help="Turn off payload casting mechanism")
+            help="关闭 payload 类型转换机制")
 
         injection.add_argument("--no-escape", dest="noEscape", action="store_true",
-            help="Turn off string escaping mechanism")
+            help="关闭字符串转义机制")
 
         injection.add_argument("--prefix", dest="prefix",
-            help="Injection payload prefix string")
+            help="注入 payload 前缀字符串")
 
         injection.add_argument("--suffix", dest="suffix",
-            help="Injection payload suffix string")
+            help="注入 payload 后缀字符串")
 
         injection.add_argument("--tamper", dest="tamper",
-            help="Use given script(s) for tampering injection data")
+            help="使用给定脚本篡改注入数据")
 
         # Detection options
-        detection = parser.add_argument_group("Detection", "These options can be used to customize the detection phase")
+        detection = parser.add_argument_group("检测", "这些选项可用于自定义检测阶段")
 
         detection.add_argument("--level", dest="level", type=int,
             help="Level of tests to perform (1-5, default %d)" % defaults.level)
@@ -379,28 +379,28 @@ def cmdLineParser(argv=None):
             help="Risk of tests to perform (1-3, default %d)" % defaults.risk)
 
         detection.add_argument("--string", dest="string",
-            help="String to match when query is evaluated to True")
+            help="查询结果为 True 时匹配的字符串")
 
         detection.add_argument("--not-string", dest="notString",
-            help="String to match when query is evaluated to False")
+            help="查询结果为 False 时匹配的字符串")
 
         detection.add_argument("--regexp", dest="regexp",
-            help="Regexp to match when query is evaluated to True")
+            help="查询结果为 True 时匹配的正则")
 
         detection.add_argument("--code", dest="code", type=int,
-            help="HTTP code to match when query is evaluated to True")
+            help="查询结果为 True 时匹配的 HTTP 代码")
 
         detection.add_argument("--smart", dest="smart", action="store_true",
-            help="Perform thorough tests only if positive heuristic(s)")
+            help="仅在启发式结果为正时执行彻底测试")
 
         detection.add_argument("--text-only", dest="textOnly", action="store_true",
-            help="Compare pages based only on the textual content")
+            help="仅基于文本内容比较页面")
 
         detection.add_argument("--titles", dest="titles", action="store_true",
-            help="Compare pages based only on their titles")
+            help="仅基于标题比较页面")
 
         # Techniques options
-        techniques = parser.add_argument_group("Techniques", "These options can be used to tweak testing of specific SQL injection techniques")
+        techniques = parser.add_argument_group("技术", "这些选项可用于调整对特定 SQL 注入技术的测试")
 
         techniques.add_argument("--technique", dest="technique",
             help="SQL injection techniques to use (default \"%s\")" % defaults.technique)
@@ -409,398 +409,397 @@ def cmdLineParser(argv=None):
             help="Seconds to delay the DBMS response (default %d)" % defaults.timeSec)
 
         techniques.add_argument("--union-cols", dest="uCols",
-            help="Range of columns to test for UNION query SQL injection")
+            help="用于测试 UNION 查询 SQL 注入的列范围")
 
         techniques.add_argument("--union-char", dest="uChar",
-            help="Character to use for bruteforcing number of columns")
+            help="用于暴力破解列数的字符")
 
         techniques.add_argument("--union-from", dest="uFrom",
-            help="Table to use in FROM part of UNION query SQL injection")
+            help="用于 UNION 查询 SQL 注入 FROM 部分的表")
 
         techniques.add_argument("--union-values", dest="uValues",
-            help="Column values to use for UNION query SQL injection")
+            help="用于 UNION 查询 SQL 注入的列值")
 
         techniques.add_argument("--dns-domain", dest="dnsDomain",
-            help="Domain name used for DNS exfiltration attack")
+            help="用于 DNS 外带攻击的域名")
 
         techniques.add_argument("--second-url", dest="secondUrl",
-            help="Resulting page URL searched for second-order response")
+            help="用于搜索二阶响应的结果页面 URL")
 
         techniques.add_argument("--second-req", dest="secondReq",
-            help="Load second-order HTTP request from file")
+            help="从文件加载二阶 HTTP 请求")
 
         # Fingerprint options
         fingerprint = parser.add_argument_group("Fingerprint")
 
         fingerprint.add_argument("-f", "--fingerprint", dest="extensiveFp", action="store_true",
-            help="Perform an extensive DBMS version fingerprint")
+            help="执行广泛的 DBMS 版本指纹识别")
 
         # Enumeration options
-        enumeration = parser.add_argument_group("Enumeration", "These options can be used to enumerate the back-end database management system information, structure and data contained in the tables")
+        enumeration = parser.add_argument_group("枚举", "这些选项可用于枚举后端数据库管理系统的信息、结构以及表中包含的数据")
 
         enumeration.add_argument("-a", "--all", dest="getAll", action="store_true",
-            help="Retrieve everything")
+            help="获取所有内容")
 
         enumeration.add_argument("-b", "--banner", dest="getBanner", action="store_true",
-            help="Retrieve DBMS banner")
+            help="获取 DBMS banner")
 
         enumeration.add_argument("--current-user", dest="getCurrentUser", action="store_true",
-            help="Retrieve DBMS current user")
+            help="获取 DBMS 当前用户")
 
         enumeration.add_argument("--current-db", dest="getCurrentDb", action="store_true",
-            help="Retrieve DBMS current database")
+            help="获取 DBMS 当前数据库")
 
         enumeration.add_argument("--hostname", dest="getHostname", action="store_true",
-            help="Retrieve DBMS server hostname")
+            help="获取 DBMS 服务器主机名")
 
         enumeration.add_argument("--is-dba", dest="isDba", action="store_true",
-            help="Detect if the DBMS current user is DBA")
+            help="检测 DBMS 当前用户是否为 DBA")
 
         enumeration.add_argument("--users", dest="getUsers", action="store_true",
-            help="Enumerate DBMS users")
+            help="枚举 DBMS 用户")
 
         enumeration.add_argument("--passwords", dest="getPasswordHashes", action="store_true",
-            help="Enumerate DBMS users password hashes")
+            help="枚举 DBMS 用户的口令哈希")
 
         enumeration.add_argument("--privileges", dest="getPrivileges", action="store_true",
-            help="Enumerate DBMS users privileges")
+            help="枚举 DBMS 用户的权限")
 
         enumeration.add_argument("--roles", dest="getRoles", action="store_true",
-            help="Enumerate DBMS users roles")
+            help="枚举 DBMS 用户的角色")
 
         enumeration.add_argument("--dbs", dest="getDbs", action="store_true",
-            help="Enumerate DBMS databases")
+            help="枚举 DBMS 数据库")
 
         enumeration.add_argument("--tables", dest="getTables", action="store_true",
-            help="Enumerate DBMS database tables")
+            help="枚举 DBMS 数据库的表")
 
         enumeration.add_argument("--columns", dest="getColumns", action="store_true",
-            help="Enumerate DBMS database table columns")
+            help="枚举 DBMS 数据库表的列")
 
         enumeration.add_argument("--schema", dest="getSchema", action="store_true",
-            help="Enumerate DBMS schema")
+            help="枚举 DBMS 架构")
 
         enumeration.add_argument("--count", dest="getCount", action="store_true",
-            help="Retrieve number of entries for table(s)")
+            help="获取表的条目数")
 
         enumeration.add_argument("--dump", dest="dumpTable", action="store_true",
-            help="Dump DBMS database table entries")
+            help="导出 DBMS 数据库表的条目")
 
         enumeration.add_argument("--dump-all", dest="dumpAll", action="store_true",
-            help="Dump all DBMS databases tables entries")
+            help="导出所有 DBMS 数据库表的条目")
 
         enumeration.add_argument("--search", dest="search", action="store_true",
-            help="Search column(s), table(s) and/or database name(s)")
+            help="搜索列、表和/或数据库名")
 
         enumeration.add_argument("--comments", dest="getComments", action="store_true",
-            help="Check for DBMS comments during enumeration")
+            help="枚举期间检查 DBMS 注释")
 
         enumeration.add_argument("--statements", dest="getStatements", action="store_true",
-            help="Retrieve SQL statements being run on DBMS")
+            help="获取在 DBMS 上运行的 SQL 语句")
 
         enumeration.add_argument("-D", dest="db",
-            help="DBMS database to enumerate")
+            help="要枚举的 DBMS 数据库")
 
         enumeration.add_argument("-T", dest="tbl",
-            help="DBMS database table(s) to enumerate")
+            help="要枚举的 DBMS 数据库表")
 
         enumeration.add_argument("-C", dest="col",
-            help="DBMS database table column(s) to enumerate")
+            help="要枚举的 DBMS 数据库表列")
 
         enumeration.add_argument("-X", dest="exclude",
-            help="DBMS database identifier(s) to not enumerate")
+            help="不枚举的 DBMS 数据库标识符")
 
         enumeration.add_argument("-U", dest="user",
-            help="DBMS user to enumerate")
+            help="要枚举的 DBMS 用户")
 
         enumeration.add_argument("--exclude-sysdbs", dest="excludeSysDbs", action="store_true",
-            help="Exclude DBMS system databases when enumerating tables")
+            help="枚举表时排除 DBMS 系统数据库")
 
         enumeration.add_argument("--pivot-column", dest="pivotColumn",
-            help="Pivot column name")
+            help="主元列名")
 
         enumeration.add_argument("--where", dest="dumpWhere",
-            help="Use WHERE condition while table dumping")
+            help="导出表时使用 WHERE 条件")
 
         enumeration.add_argument("--start", dest="limitStart", type=int,
-            help="First dump table entry to retrieve")
+            help="要获取的第一条导出表条目")
 
         enumeration.add_argument("--stop", dest="limitStop", type=int,
-            help="Last dump table entry to retrieve")
+            help="要获取的最后一条导出表条目")
 
         enumeration.add_argument("--first", dest="firstChar", type=int,
-            help="First query output word character to retrieve")
+            help="要获取的查询输出的第一个字符")
 
         enumeration.add_argument("--last", dest="lastChar", type=int,
-            help="Last query output word character to retrieve")
+            help="要获取的查询输出的最后一个字符")
 
         enumeration.add_argument("--sql-query", dest="sqlQuery",
-            help="SQL statement to be executed")
+            help="要执行的 SQL 语句")
 
         enumeration.add_argument("--sql-shell", dest="sqlShell", action="store_true",
-            help="Prompt for an interactive SQL shell")
+            help="提供交互式 SQL shell")
 
         enumeration.add_argument("--sql-file", dest="sqlFile",
-            help="Execute SQL statements from given file(s)")
+            help="执行给定文件中的 SQL 语句")
 
         # Brute force options
-        brute = parser.add_argument_group("Brute force", "These options can be used to run brute force checks")
+        brute = parser.add_argument_group("暴力破解", "这些选项可用于运行暴力破解检查")
 
         brute.add_argument("--common-tables", dest="commonTables", action="store_true",
-            help="Check existence of common tables")
+            help="检查常见表是否存在")
 
         brute.add_argument("--common-columns", dest="commonColumns", action="store_true",
-            help="Check existence of common columns")
+            help="检查常见列是否存在")
 
         brute.add_argument("--common-files", dest="commonFiles", action="store_true",
-            help="Check existence of common files")
+            help="检查常见文件是否存在")
 
         # User-defined function options
-        udf = parser.add_argument_group("User-defined function injection", "These options can be used to create custom user-defined functions")
+        udf = parser.add_argument_group("用户自定义函数注入", "这些选项可用于创建自定义用户函数")
 
         udf.add_argument("--udf-inject", dest="udfInject", action="store_true",
-            help="Inject custom user-defined functions")
+            help="注入自定义用户函数")
 
         udf.add_argument("--shared-lib", dest="shLib",
-            help="Local path of the shared library")
+            help="共享库的本地路径")
 
         # File system options
-        filesystem = parser.add_argument_group("File system access", "These options can be used to access the back-end database management system underlying file system")
+        filesystem = parser.add_argument_group("文件系统访问", "这些选项可用于访问后端数据库管理系统的底层文件系统")
 
         filesystem.add_argument("--file-read", dest="fileRead",
-            help="Read a file from the back-end DBMS file system")
+            help="从后端 DBMS 文件系统读取文件")
 
         filesystem.add_argument("--file-write", dest="fileWrite",
-            help="Write a local file on the back-end DBMS file system")
+            help="将本地文件写入后端 DBMS 文件系统")
 
         filesystem.add_argument("--file-dest", dest="fileDest",
-            help="Back-end DBMS absolute filepath to write to")
+            help="要写入的后端 DBMS 绝对文件路径")
 
         # Takeover options
-        takeover = parser.add_argument_group("Operating system access", "These options can be used to access the back-end database management system underlying operating system")
+        takeover = parser.add_argument_group("操作系统访问", "这些选项可用于访问后端数据库管理系统的底层操作系统")
 
         takeover.add_argument("--os-cmd", dest="osCmd",
-            help="Execute an operating system command")
+            help="执行操作系统命令")
 
         takeover.add_argument("--os-shell", dest="osShell", action="store_true",
-            help="Prompt for an interactive operating system shell")
+            help="提供交互式操作系统 shell")
 
         takeover.add_argument("--os-pwn", dest="osPwn", action="store_true",
-            help="Prompt for an OOB shell, Meterpreter or VNC")
+            help="提供 OOB shell、Meterpreter 或 VNC")
 
         takeover.add_argument("--os-smbrelay", dest="osSmb", action="store_true",
-            help="One click prompt for an OOB shell, Meterpreter or VNC")
+            help="一键提供 OOB shell、Meterpreter 或 VNC")
 
         takeover.add_argument("--os-bof", dest="osBof", action="store_true",
-            help="Stored procedure buffer overflow "
-                                 "exploitation")
+            help="存储过程缓冲区溢出利用")
 
         takeover.add_argument("--priv-esc", dest="privEsc", action="store_true",
-            help="Database process user privilege escalation")
+            help="数据库进程用户权限提升")
 
         takeover.add_argument("--msf-path", dest="msfPath",
-            help="Local path where Metasploit Framework is installed")
+            help="Metasploit Framework 安装所在的本地路径")
 
         takeover.add_argument("--tmp-path", dest="tmpPath",
-            help="Remote absolute path of temporary files directory")
+            help="临时文件目录的远程绝对路径")
 
         # Windows registry options
-        windows = parser.add_argument_group("Windows registry access", "These options can be used to access the back-end database management system Windows registry")
+        windows = parser.add_argument_group("Windows 注册表访问", "这些选项可用于访问后端数据库管理系统的 Windows 注册表")
 
         windows.add_argument("--reg-read", dest="regRead", action="store_true",
-            help="Read a Windows registry key value")
+            help="读取 Windows 注册表键值")
 
         windows.add_argument("--reg-add", dest="regAdd", action="store_true",
-            help="Write a Windows registry key value data")
+            help="写入 Windows 注册表键值数据")
 
         windows.add_argument("--reg-del", dest="regDel", action="store_true",
-            help="Delete a Windows registry key value")
+            help="删除 Windows 注册表键值")
 
         windows.add_argument("--reg-key", dest="regKey",
-            help="Windows registry key")
+            help="Windows 注册表键")
 
         windows.add_argument("--reg-value", dest="regVal",
-            help="Windows registry key value")
+            help="Windows 注册表键值")
 
         windows.add_argument("--reg-data", dest="regData",
-            help="Windows registry key value data")
+            help="Windows 注册表键值数据")
 
         windows.add_argument("--reg-type", dest="regType",
-            help="Windows registry key value type")
+            help="Windows 注册表键值类型")
 
         # General options
-        general = parser.add_argument_group("General", "These options can be used to set some general working parameters")
+        general = parser.add_argument_group("常规", "这些选项可用于设置一些常规的工作参数")
 
         general.add_argument("-s", dest="sessionFile",
-            help="Load session from a stored (.sqlite) file")
+            help="从存储的 (.sqlite) 文件加载会话")
 
         general.add_argument("-t", dest="trafficFile",
-            help="Log all HTTP traffic into a textual file")
+            help="将所有 HTTP 流量记录到文本文件")
 
         general.add_argument("--abort-on-empty", dest="abortOnEmpty", action="store_true",
-            help="Abort data retrieval on empty results")
+            help="结果为空时中止数据获取")
 
         general.add_argument("--answers", dest="answers",
-            help="Set predefined answers (e.g. \"quit=N,follow=N\")")
+            help="设置预定义答案 (例如 \"quit=N,follow=N\")")
 
         general.add_argument("--base64", dest="base64Parameter",
-            help="Parameter(s) containing Base64 encoded data")
+            help="包含 Base64 编码数据的参数")
 
         general.add_argument("--base64-safe", dest="base64Safe", action="store_true",
-            help="Use URL and filename safe Base64 alphabet (RFC 4648)")
+            help="使用 URL 和文件名安全的 Base64 字母表 (RFC 4648)")
 
         general.add_argument("--batch", dest="batch", action="store_true",
-            help="Never ask for user input, use the default behavior")
+            help="从不询问用户输入，使用默认行为")
 
         general.add_argument("--binary-fields", dest="binaryFields",
-            help="Result fields having binary values (e.g. \"digest\")")
+            help="具有二进制值的结果字段 (例如 \"digest\")")
 
         general.add_argument("--check-internet", dest="checkInternet", action="store_true",
-            help="Check Internet connection before assessing the target")
+            help="评估目标前检查互联网连接")
 
         general.add_argument("--cleanup", dest="cleanup", action="store_true",
-            help="Clean up the DBMS from sqlmap specific UDF and tables")
+            help="从 DBMS 清理 sqlmap 特有的 UDF 和表")
 
         general.add_argument("--crawl", dest="crawlDepth", type=int,
-            help="Crawl the website starting from the target URL")
+            help="从目标 URL 开始爬取网站")
 
         general.add_argument("--crawl-exclude", dest="crawlExclude",
-            help="Regexp to exclude pages from crawling (e.g. \"logout\")")
+            help="用于从爬取中排除页面的正则 (例如 \"logout\")")
 
         general.add_argument("--csv-del", dest="csvDel",
             help="Delimiting character used in CSV output (default \"%s\")" % defaults.csvDel)
 
         general.add_argument("--charset", dest="charset",
-            help="Blind SQL injection charset (e.g. \"0123456789abcdef\")")
+            help="盲注 SQL 注入字符集 (例如 \"0123456789abcdef\")")
 
         general.add_argument("--dump-file", dest="dumpFile",
-            help="Store dumped data to a custom file")
+            help="将导出的数据存储到自定义文件")
 
         general.add_argument("--dump-format", dest="dumpFormat",
-            help="Format of dumped data (CSV (default), HTML or SQLITE)")
+            help="导出数据的格式 (CSV（默认）、HTML 或 SQLITE)")
 
         general.add_argument("--encoding", dest="encoding",
-            help="Character encoding used for data retrieval (e.g. GBK)")
+            help="用于数据获取的字符编码 (例如 GBK)")
 
         general.add_argument("--eta", dest="eta", action="store_true",
-            help="Display for each output the estimated time of arrival")
+            help="为每个输出显示预计完成时间")
 
         general.add_argument("--flush-session", dest="flushSession", action="store_true",
-            help="Flush session files for current target")
+            help="刷新当前目标的会话文件")
 
         general.add_argument("--forms", dest="forms", action="store_true",
-            help="Parse and test forms on target URL")
+            help="解析并测试目标 URL 上的表单")
 
         general.add_argument("--fresh-queries", dest="freshQueries", action="store_true",
-            help="Ignore query results stored in session file")
+            help="忽略会话文件中存储的查询结果")
 
         general.add_argument("--gpage", dest="googlePage", type=int,
-            help="Use Google dork results from specified page number")
+            help="使用指定页码的 Google dork 结果")
 
         general.add_argument("--har", dest="harFile",
-            help="Log all HTTP traffic into a HAR file")
+            help="将所有 HTTP 流量记录到 HAR 文件")
 
         general.add_argument("--hex", dest="hexConvert", action="store_true",
-            help="Use hex conversion during data retrieval")
+            help="数据获取期间使用十六进制转换")
 
         general.add_argument("--output-dir", dest="outputDir", action="store",
-            help="Custom output directory path")
+            help="自定义输出目录路径")
 
         general.add_argument("--parse-errors", dest="parseErrors", action="store_true",
-            help="Parse and display DBMS error messages from responses")
+            help="解析并显示响应中的 DBMS 错误信息")
 
         general.add_argument("--preprocess", dest="preprocess",
-            help="Use given script(s) for preprocessing (request)")
+            help="使用给定脚本进行预处理（请求）")
 
         general.add_argument("--postprocess", dest="postprocess",
-            help="Use given script(s) for postprocessing (response)")
+            help="使用给定脚本进行后处理（响应）")
 
         general.add_argument("--repair", dest="repair", action="store_true",
             help="Redump entries having unknown character marker (%s)" % INFERENCE_UNKNOWN_CHAR)
 
         general.add_argument("--save", dest="saveConfig",
-            help="Save options to a configuration INI file")
+            help="将选项保存到配置 INI 文件")
 
         general.add_argument("--scope", dest="scope",
-            help="Regexp for filtering targets")
+            help="用于过滤目标的正则")
 
         general.add_argument("--skip-heuristics", dest="skipHeuristics", action="store_true",
-            help="Skip heuristic detection of vulnerabilities")
+            help="跳过漏洞的启发式检测")
 
         general.add_argument("--skip-waf", dest="skipWaf", action="store_true",
-            help="Skip heuristic detection of WAF/IPS protection")
+            help="跳过 WAF/IPS 防护的启发式检测")
 
         general.add_argument("--table-prefix", dest="tablePrefix",
             help="Prefix used for temporary tables (default: \"%s\")" % defaults.tablePrefix)
 
         general.add_argument("--test-filter", dest="testFilter",
-            help="Select tests by payloads and/or titles (e.g. ROW)")
+            help="按 payload 和/或标题选择测试 (例如 ROW)")
 
         general.add_argument("--test-skip", dest="testSkip",
-            help="Skip tests by payloads and/or titles (e.g. BENCHMARK)")
+            help="按 payload 和/或标题跳过测试 (例如 BENCHMARK)")
 
         general.add_argument("--time-limit", dest="timeLimit", type=float,
-            help="Run with a time limit in seconds (e.g. 3600)")
+            help="在限定的秒数内运行 (例如 3600)")
 
         general.add_argument("--unsafe-naming", dest="unsafeNaming", action="store_true",
-            help="Disable escaping of DBMS identifiers (e.g. \"user\")")
+            help="禁用 DBMS 标识符的转义 (例如 \"user\")")
 
         general.add_argument("--web-root", dest="webRoot",
-            help="Web server document root directory (e.g. \"/var/www\")")
+            help="Web 服务器文档根目录 (例如 \"/var/www\")")
 
         # Miscellaneous options
-        miscellaneous = parser.add_argument_group("Miscellaneous", "These options do not fit into any other category")
+        miscellaneous = parser.add_argument_group("杂项", "这些选项不属于任何其他类别")
 
         miscellaneous.add_argument("-z", dest="mnemonics",
-            help="Use short mnemonics (e.g. \"flu,bat,ban,tec=EU\")")
+            help="使用短助记符 (例如 \"flu,bat,ban,tec=EU\")")
 
         miscellaneous.add_argument("--alert", dest="alert",
-            help="Run host OS command(s) when SQL injection is found")
+            help="发现 SQL 注入时运行主机 OS 命令")
 
         miscellaneous.add_argument("--beep", dest="beep", action="store_true",
-            help="Beep on question and/or when vulnerability is found")
+            help="在提问和/或发现漏洞时发出蜂鸣")
 
         miscellaneous.add_argument("--dependencies", dest="dependencies", action="store_true",
-            help="Check for missing (optional) sqlmap dependencies")
+            help="检查缺失的（可选）sqlmap 依赖")
 
         miscellaneous.add_argument("--disable-coloring", dest="disableColoring", action="store_true",
-            help="Disable console output coloring")
+            help="禁用控制台输出着色")
 
         miscellaneous.add_argument("--disable-hashing", dest="disableHashing", action="store_true",
-            help="Disable hash analysis on table dumps")
+            help="禁用对表导出内容的哈希分析")
 
         miscellaneous.add_argument("--list-tampers", dest="listTampers", action="store_true",
-            help="Display list of available tamper scripts")
+            help="显示可用的 tamper 脚本列表")
 
         miscellaneous.add_argument("--no-logging", dest="noLogging", action="store_true",
-            help="Disable logging to a file")
+            help="禁用记录到文件")
 
         miscellaneous.add_argument("--no-truncate", dest="noTruncate", action="store_true",
-            help="Disable console output truncation (e.g. long entr...)")
+            help="禁用控制台输出截断 (例如长条目...)")
 
         miscellaneous.add_argument("--offline", dest="offline", action="store_true",
-            help="Work in offline mode (only use session data)")
+            help="在离线模式下工作（仅使用会话数据）")
 
         miscellaneous.add_argument("--purge", dest="purge", action="store_true",
-            help="Safely remove all content from sqlmap data directory")
+            help="安全地移除 sqlmap 数据目录中的所有内容")
 
         miscellaneous.add_argument("--results-file", dest="resultsFile",
-            help="Location of CSV results file in multiple targets mode")
+            help="多目标模式下 CSV 结果文件的位置")
 
         miscellaneous.add_argument("--shell", dest="shell", action="store_true",
-            help="Prompt for an interactive sqlmap shell")
+            help="提供交互式 sqlmap shell")
 
         miscellaneous.add_argument("--tmp-dir", dest="tmpDir",
-            help="Local directory for storing temporary files")
+            help="用于存储临时文件的本地目录")
 
         miscellaneous.add_argument("--unstable", dest="unstable", action="store_true",
-            help="Adjust options for unstable connections")
+            help="为不稳定连接调整选项")
 
         miscellaneous.add_argument("--update", dest="updateAll", action="store_true",
-            help="Update sqlmap")
+            help="更新 sqlmap")
 
         miscellaneous.add_argument("--wizard", dest="wizard", action="store_true",
-            help="Simple wizard interface for beginner users")
+            help="面向初学者的简易向导界面")
 
         # Hidden and/or experimental options
         parser.add_argument("--crack", dest="hashFile",
@@ -910,11 +909,11 @@ def cmdLineParser(argv=None):
         # Dirty hack for inherent help message of switch '-h'
         if hasattr(parser, "get_option"):
             option = parser.get_option("-h")
-            option.help = option.help.capitalize().replace("this help", "basic help")
+            option.help = "显示基本帮助信息并退出"
         else:
             for action in get_actions(parser):
                 if action.option_strings == ["-h", "--help"]:
-                    action.help = action.help.capitalize().replace("this help", "basic help")
+                    action.help = "显示基本帮助信息并退出"
                     break
 
         _ = []
@@ -964,14 +963,14 @@ def cmdLineParser(argv=None):
                     continue
                 elif command.lower() == "clear":
                     clearHistory()
-                    dataToStdout("[i] history cleared\n")
+                    dataToStdout("[i] 历史已清除\n")
                     saveHistory(AUTOCOMPLETE_TYPE.SQLMAP)
                 elif command.lower() in ("x", "q", "exit", "quit"):
                     raise SqlmapShellQuitException
                 elif command[0] != '-':
                     if not re.search(r"(?i)\A(\?|help)\Z", command):
-                        dataToStdout("[!] invalid option(s) provided\n")
-                    dataToStdout("[i] valid example: '-u http://www.site.com/vuln.php?id=1 --banner'\n")
+                        dataToStdout("[!] 提供了无效的选项\n")
+                    dataToStdout("[i] 有效示例: '-u http://www.site.com/vuln.php?id=1 --banner'\n")
                 else:
                     saveHistory(AUTOCOMPLETE_TYPE.SQLMAP)
                     loadHistory(AUTOCOMPLETE_TYPE.SQLMAP)
@@ -998,13 +997,13 @@ def cmdLineParser(argv=None):
             elif i == 1 and re.search(r"\A(http|www\.|\w[\w.-]+\.\w{2,})", argv[i]) is not None:
                 argv[i] = "--url=%s" % argv[i]
             elif len(argv[i]) > 1 and all(ord(_) in xrange(0x2018, 0x2020) for _ in ((argv[i].split('=', 1)[-1].strip() or ' ')[0], argv[i][-1])):
-                dataToStdout("[!] copy-pasting illegal (non-console) quote characters from Internet is illegal (%s)\n" % argv[i])
+                dataToStdout("[!] 从网上复制粘贴非法（非控制台）引号字符是不允许的 (%s)\n" % argv[i])
                 raise SystemExit
             elif len(argv[i]) > 1 and u"\uff0c" in argv[i].split('=', 1)[-1]:
-                dataToStdout("[!] copy-pasting illegal (non-console) comma characters from Internet is illegal (%s)\n" % argv[i])
+                dataToStdout("[!] 从网上复制粘贴非法（非控制台）逗号字符是不允许的 (%s)\n" % argv[i])
                 raise SystemExit
             elif re.search(r"\A-\w=.+", argv[i]):
-                dataToStdout("[!] potentially miswritten (illegal '=') short option detected ('%s')\n" % argv[i])
+                dataToStdout("[!] 检测到可能写错的（非法 '='）短选项 ('%s')\n" % argv[i])
                 raise SystemExit
             elif re.search(r"\A-\w{3,}", argv[i]):
                 if argv[i].strip('-').split('=')[0] in (longOptions | longSwitches):
@@ -1070,7 +1069,7 @@ def cmdLineParser(argv=None):
                     if not found:
                         get_groups(parser).remove(group)
             elif '=' in argv[i] and not argv[i].startswith('-') and argv[i].split('=')[0] in longOptions and re.search(r"\A-{1,2}\w", argv[i - 1]) is None:
-                dataToStdout("[!] detected usage of long-option without a starting hyphen ('%s')\n" % argv[i])
+                dataToStdout("[!] 检测到使用了不带起始连字符的长选项 ('%s')\n" % argv[i])
                 raise SystemExit
 
         for verbosity in (_ for _ in argv if re.search(r"\A\-v+\Z", _)):
@@ -1088,7 +1087,7 @@ def cmdLineParser(argv=None):
             raise SystemExit
         except SystemExit:
             if "-h" in argv and not advancedHelp:
-                dataToStdout("\n[!] to see full list of options run with '-hh'\n")
+                dataToStdout("\n[!] 使用 '-hh' 查看完整选项列表\n")
             raise
 
         if extraHeaders:
@@ -1111,8 +1110,8 @@ def cmdLineParser(argv=None):
             args.stdinPipe = None
 
         if not any((args.direct, args.url, args.logFile, args.bulkFile, args.googleDork, args.configFile, args.requestFile, args.updateAll, args.smokeTest, args.vulnTest, args.wizard, args.dependencies, args.purge, args.listTampers, args.hashFile, args.stdinPipe)):
-            errMsg = "missing a mandatory option (-d, -u, -l, -m, -r, -g, -c, --wizard, --shell, --update, --purge, --list-tampers or --dependencies). "
-            errMsg += "Use -h for basic and -hh for advanced help\n"
+            errMsg = "缺少必需的选项 (-d, -u, -l, -m, -r, -g, -c, --wizard, --shell, --update, --purge, --list-tampers 或 --dependencies)。 "
+            errMsg += "使用 -h 查看基本帮助，-hh 查看高级帮助\n"
             parser.error(errMsg)
 
         return args
@@ -1123,9 +1122,9 @@ def cmdLineParser(argv=None):
     except SystemExit:
         # Protection against Windows dummy double clicking
         if IS_WIN and "--non-interactive" not in sys.argv:
-            dataToStdout("\nPress Enter to continue...")
+            dataToStdout("\n按回车键继续...")
             _input()
         raise
 
-    debugMsg = "parsing command line"
+    debugMsg = "正在解析命令行"
     logger.debug(debugMsg)

@@ -113,26 +113,26 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.FIREBIRD
+        infoMsg = "正在测试 %s" % DBMS.FIREBIRD
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("(SELECT COUNT(*) FROM RDB$DATABASE WHERE [RANDNUM]=[RANDNUM])>0")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.FIREBIRD
+            infoMsg = "正在确认 %s" % DBMS.FIREBIRD
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("EXISTS(SELECT CURRENT_USER FROM RDB$DATABASE)")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.FIREBIRD
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.FIREBIRD
                 logger.warning(warnMsg)
 
                 return False
 
             setDbms(DBMS.FIREBIRD)
 
-            infoMsg = "actively fingerprinting %s" % DBMS.FIREBIRD
+            infoMsg = "正在主动对 %s 进行指纹识别" % DBMS.FIREBIRD
             logger.info(infoMsg)
 
             version = self._sysTablesCheck()
@@ -145,7 +145,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.FIREBIRD
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.FIREBIRD
             logger.warning(warnMsg)
 
             return False

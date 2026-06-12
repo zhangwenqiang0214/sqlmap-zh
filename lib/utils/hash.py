@@ -634,8 +634,8 @@ def storeHashesToFile(attack_dict):
                     items.add(item)
 
     if kb.choices.storeHashes is None:
-        message = "do you want to store hashes to a temporary file "
-        message += "for eventual further processing with other tools [y/N] "
+        message = "你想将哈希存储到临时文件 "
+        message += "以便后续用其他工具进一步处理吗 [y/N] "
 
         kb.choices.storeHashes = readInput(message, default='N', boolean=True)
 
@@ -643,7 +643,7 @@ def storeHashesToFile(attack_dict):
         handle, filename = tempfile.mkstemp(prefix=MKSTEMP_PREFIX.HASHES, suffix=".txt")
         os.close(handle)
 
-        infoMsg = "writing hashes to a temporary file '%s' " % filename
+        infoMsg = "正在将哈希写入临时文件 '%s' " % filename
         logger.info(infoMsg)
 
         with openFile(filename, "w+") as f:
@@ -677,7 +677,7 @@ def attackDumpedTable():
         if not count:
             return
 
-        debugMsg = "analyzing table dump for possible password hashes"
+        debugMsg = "正在分析表导出内容中可能的口令哈希"
         logger.debug(debugMsg)
 
         found = False
@@ -699,8 +699,8 @@ def attackDumpedTable():
 
         if binary_fields:
             _ = ','.join(binary_fields)
-            warnMsg = "potential binary fields detected ('%s'). In case of any problems you are " % _
-            warnMsg += "advised to rerun table dump with '--fresh-queries --binary-fields=\"%s\"'" % _
+            warnMsg = "检测到可能的二进制字段 ('%s')。如果遇到任何问题，你 " % _
+            warnMsg += "建议使用 '--fresh-queries --binary-fields=\"%s\"' 重新运行表导出" % _
             logger.warning(warnMsg)
 
         for i in xrange(count):
@@ -738,13 +738,13 @@ def attackDumpedTable():
                     col_passwords.add(column)
 
         if attack_dict:
-            infoMsg = "recognized possible password hashes in column%s " % ("s" if len(col_passwords) > 1 else "")
+            infoMsg = "在列%s 中识别出可能的口令哈希 " % ("s" if len(col_passwords) > 1 else "")
             infoMsg += "'%s'" % ", ".join(col for col in col_passwords)
             logger.info(infoMsg)
 
             storeHashesToFile(attack_dict)
 
-            message = "do you want to crack them via a dictionary-based attack? %s" % ("[y/N/q]" if conf.multipleTargets else "[Y/n/q]")
+            message = "你想通过基于字典的攻击破解它们吗？%s" % ("[y/N/q]" if conf.multipleTargets else "[Y/n/q]")
             choice = readInput(message, default='N' if conf.multipleTargets else 'Y').upper()
 
             if choice == 'N':
@@ -761,7 +761,7 @@ def attackDumpedTable():
                     lut[key.lower()] = password
                     lut["0x%s" % key.lower()] = password
 
-            debugMsg = "post-processing table dump"
+            debugMsg = "正在后处理表导出内容"
             logger.debug(debugMsg)
 
             for i in xrange(count):
@@ -848,12 +848,12 @@ def _bruteProcessVariantA(attack_info, hash_regex, suffix, retVal, proc_id, proc
 
                             clearConsoleLine()
 
-                            infoMsg = "\r[%s] [INFO] cracked password '%s'" % (time.strftime("%X"), word)
+                            infoMsg = "[%s] [INFO] 已破解口令 '%s'" % (time.strftime("%X"), word)
 
                             if user and not user.startswith(DUMMY_USER_PREFIX):
-                                infoMsg += " for user '%s'\n" % user
+                                infoMsg += " 针对用户 '%s'\n" % user
                             else:
-                                infoMsg += " for hash '%s'\n" % hash_
+                                infoMsg += " 针对哈希 '%s'\n" % hash_
 
                             dataToStdout(infoMsg, True)
 
@@ -877,8 +877,8 @@ def _bruteProcessVariantA(attack_info, hash_regex, suffix, retVal, proc_id, proc
                 pass  # ignore possible encoding problems caused by some words in custom dictionaries
 
             except Exception as ex:
-                warnMsg = "there was a problem while hashing entry: %s ('%s'). " % (repr(word), getSafeExString(ex))
-                warnMsg += "Please report by e-mail to '%s'" % DEV_EMAIL_ADDRESS
+                warnMsg = "对条目进行哈希时出现问题: %s ('%s')。 " % (repr(word), getSafeExString(ex))
+                warnMsg += "请通过电子邮件报告至 '%s'" % DEV_EMAIL_ADDRESS
                 logger.critical(warnMsg)
 
     except KeyboardInterrupt:
@@ -924,12 +924,12 @@ def _bruteProcessVariantB(user, hash_, kwargs, hash_regex, suffix, retVal, found
 
                     clearConsoleLine()
 
-                    infoMsg = "\r[%s] [INFO] cracked password '%s'" % (time.strftime("%X"), word)
+                    infoMsg = "[%s] [INFO] 已破解口令 '%s'" % (time.strftime("%X"), word)
 
                     if user and not user.startswith(DUMMY_USER_PREFIX):
-                        infoMsg += " for user '%s'\n" % user
+                        infoMsg += " 针对用户 '%s'\n" % user
                     else:
-                        infoMsg += " for hash '%s'\n" % hash_
+                        infoMsg += " 针对哈希 '%s'\n" % hash_
 
                     dataToStdout(infoMsg, True)
 
@@ -956,8 +956,8 @@ def _bruteProcessVariantB(user, hash_, kwargs, hash_regex, suffix, retVal, found
                 pass  # ignore possible encoding problems caused by some words in custom dictionaries
 
             except Exception as ex:
-                warnMsg = "there was a problem while hashing entry: %s ('%s'). " % (repr(word), getSafeExString(ex))
-                warnMsg += "Please report by e-mail to '%s'" % DEV_EMAIL_ADDRESS
+                warnMsg = "对条目进行哈希时出现问题: %s ('%s')。 " % (repr(word), getSafeExString(ex))
+                warnMsg += "请通过电子邮件报告至 '%s'" % DEV_EMAIL_ADDRESS
                 logger.critical(warnMsg)
 
     except KeyboardInterrupt:
@@ -1011,7 +1011,7 @@ def dictionaryAttack(attack_dict):
 
             if regex and regex not in hash_regexes:
                 hash_regexes.append(regex)
-                infoMsg = "using hash method '%s'" % __functions__[regex].__name__
+                infoMsg = "正在使用哈希方法 '%s'" % __functions__[regex].__name__
                 logger.info(infoMsg)
 
     for hash_regex in hash_regexes:
@@ -1063,7 +1063,7 @@ def dictionaryAttack(attack_dict):
                             if ITOA64.index(hash_[3]) < 32:
                                 item = [(user, hash_), {"salt": hash_[4:12], "count": 1 << ITOA64.index(hash_[3]), "prefix": hash_[:3]}]
                             else:
-                                warnMsg = "invalid hash '%s'" % hash_
+                                warnMsg = "无效的哈希 '%s'" % hash_
                                 logger.warning(warnMsg)
 
                         if item and hash_ not in keys:
@@ -1072,9 +1072,9 @@ def dictionaryAttack(attack_dict):
                                 attack_info.append(item)
                                 user_hash.append(item[0])
                             else:
-                                infoMsg = "resuming password '%s' for hash '%s'" % (resumed, hash_)
+                                infoMsg = "正在恢复口令 '%s'（哈希 '%s'）" % (resumed, hash_)
                                 if user and not user.startswith(DUMMY_USER_PREFIX):
-                                    infoMsg += " for user '%s'" % user
+                                    infoMsg += " 针对用户 '%s'" % user
                                 logger.info(infoMsg)
                                 resumes.append((user, hash_, resumed))
                             keys.add(hash_)
@@ -1094,27 +1094,27 @@ def dictionaryAttack(attack_dict):
                 else:
                     dictPaths = [paths.WORDLIST]
 
-                message = "what dictionary do you want to use?\n"
-                message += "[1] default dictionary file '%s' (press Enter)\n" % dictPaths[0]
-                message += "[2] custom dictionary file\n"
-                message += "[3] file with list of dictionary files"
+                message = "你想使用哪个字典？\n"
+                message += "[1] 默认字典文件 '%s'（按回车）\n" % dictPaths[0]
+                message += "[2] 自定义字典文件\n"
+                message += "[3] 包含字典文件列表的文件"
                 choice = readInput(message, default='1')
 
                 try:
                     if choice == '2':
-                        message = "what's the custom dictionary's location?\n"
+                        message = "自定义字典位置是哪里？\n"
                         dictPath = readInput(message)
                         if dictPath:
                             dictPaths = [dictPath]
-                            logger.info("using custom dictionary")
+                            logger.info("正在使用自定义字典")
                     elif choice == '3':
-                        message = "what's the list file location?\n"
+                        message = "列表文件位置是哪里？\n"
                         listPath = readInput(message)
                         checkFile(listPath)
                         dictPaths = getFileItems(listPath)
-                        logger.info("using custom list of dictionaries")
+                        logger.info("正在使用自定义字典列表")
                     else:
-                        logger.info("using default dictionary")
+                        logger.info("正在使用默认字典")
 
                     dictPaths = [_ for _ in dictPaths if _]
 
@@ -1124,7 +1124,7 @@ def dictionaryAttack(attack_dict):
                         if isZipFile(dictPath):
                             _ = zipfile.ZipFile(dictPath, 'r')
                             if len(_.namelist()) == 0:
-                                errMsg = "no file(s) inside '%s'" % dictPath
+                                errMsg = "'%s' 内没有文件" % dictPath
                                 raise SqlmapDataException(errMsg)
                             else:
                                 _.open(_.namelist()[0])
@@ -1132,16 +1132,16 @@ def dictionaryAttack(attack_dict):
                     kb.wordlists = dictPaths
 
                 except Exception as ex:
-                    warnMsg = "there was a problem while loading dictionaries"
+                    warnMsg = "加载字典时出现问题"
                     warnMsg += " ('%s')" % getSafeExString(ex)
                     logger.critical(warnMsg)
 
-            message = "do you want to use common password suffixes? (slow!) [y/N] "
+            message = "你想使用常见的口令后缀吗？（慢！）[y/N] "
 
             if readInput(message, default='N', boolean=True):
                 suffix_list += COMMON_PASSWORD_SUFFIXES
 
-        infoMsg = "starting dictionary-based cracking (%s)" % __functions__[hash_regex].__name__
+        infoMsg = "正在开始基于字典的破解 (%s)" % __functions__[hash_regex].__name__
         logger.info(infoMsg)
 
         for item in attack_info:
@@ -1157,7 +1157,7 @@ def dictionaryAttack(attack_dict):
 
                 if suffix:
                     clearConsoleLine()
-                    infoMsg = "using suffix '%s'" % suffix
+                    infoMsg = "正在使用后缀 '%s'" % suffix
                     logger.info(infoMsg)
 
                 retVal = None
@@ -1166,7 +1166,7 @@ def dictionaryAttack(attack_dict):
                 try:
                     if _multiprocessing:
                         if _multiprocessing.cpu_count() > 1:
-                            infoMsg = "starting %d processes " % _multiprocessing.cpu_count()
+                            infoMsg = "正在启动 %d 个进程 " % _multiprocessing.cpu_count()
                             singleTimeLogMessage(infoMsg)
 
                         gc.disable()
@@ -1186,8 +1186,8 @@ def dictionaryAttack(attack_dict):
                             time.sleep(0.5)
 
                     else:
-                        warnMsg = "multiprocessing hash cracking is currently "
-                        warnMsg += "%s on this platform" % ("not supported" if not conf.disableMulti else "disabled")
+                        warnMsg = "多进程哈希破解当前 "
+                        warnMsg += "%s 在此平台上" % ("not supported" if not conf.disableMulti else "disabled")
                         singleTimeWarnMessage(warnMsg)
 
                         retVal = _queue.Queue()
@@ -1196,7 +1196,7 @@ def dictionaryAttack(attack_dict):
                 except KeyboardInterrupt:
                     print()
                     processException = True
-                    warnMsg = "user aborted during dictionary-based attack phase (Ctrl+C was pressed)"
+                    warnMsg = "用户在基于字典的攻击阶段中止（按下了 Ctrl+C）"
                     logger.warning(warnMsg)
 
                 finally:
@@ -1221,7 +1221,7 @@ def dictionaryAttack(attack_dict):
 
                     if suffix:
                         clearConsoleLine()
-                        infoMsg = "using suffix '%s'" % suffix
+                        infoMsg = "正在使用后缀 '%s'" % suffix
                         logger.info(infoMsg)
 
                     retVal = None
@@ -1230,7 +1230,7 @@ def dictionaryAttack(attack_dict):
                     try:
                         if _multiprocessing:
                             if _multiprocessing.cpu_count() > 1:
-                                infoMsg = "starting %d processes " % _multiprocessing.cpu_count()
+                                infoMsg = "正在启动 %d 个进程 " % _multiprocessing.cpu_count()
                                 singleTimeLogMessage(infoMsg)
 
                             gc.disable()
@@ -1253,8 +1253,8 @@ def dictionaryAttack(attack_dict):
                             found = found_.value != 0
 
                         else:
-                            warnMsg = "multiprocessing hash cracking is currently "
-                            warnMsg += "%s on this platform" % ("not supported" if not conf.disableMulti else "disabled")
+                            warnMsg = "多进程哈希破解当前 "
+                            warnMsg += "%s 在此平台上" % ("not supported" if not conf.disableMulti else "disabled")
                             singleTimeWarnMessage(warnMsg)
 
                             class Value(object):
@@ -1271,7 +1271,7 @@ def dictionaryAttack(attack_dict):
                     except KeyboardInterrupt:
                         print()
                         processException = True
-                        warnMsg = "user aborted during dictionary-based attack phase (Ctrl+C was pressed)"
+                        warnMsg = "用户在基于字典的攻击阶段中止（按下了 Ctrl+C）"
                         logger.warning(warnMsg)
 
                         for process in processes:
@@ -1289,11 +1289,11 @@ def dictionaryAttack(attack_dict):
     results.extend(resumes)
 
     if foundHash and len(hash_regexes) == 0:
-        warnMsg = "unknown hash format"
+        warnMsg = "未知的哈希格式"
         logger.warning(warnMsg)
 
     if len(results) == 0:
-        warnMsg = "no clear password(s) found"
+        warnMsg = "未找到明文口令"
         logger.warning(warnMsg)
 
     return results

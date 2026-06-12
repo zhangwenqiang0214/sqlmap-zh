@@ -65,9 +65,9 @@ class Entries(object):
 
         if conf.db is None or conf.db == CURRENT_DB:
             if conf.db is None:
-                warnMsg = "missing database parameter. sqlmap is going "
-                warnMsg += "to use the current database to enumerate "
-                warnMsg += "table(s) entries"
+                warnMsg = "缺少数据库参数。sqlmap 将 "
+                warnMsg += "使用当前数据库来枚举 "
+                warnMsg += "表的条目"
                 logger.warning(warnMsg)
 
             conf.db = self.getCurrentDb()
@@ -77,12 +77,12 @@ class Entries(object):
                 conf.db = conf.db.upper()
 
             if ',' in conf.db:
-                errMsg = "only one database name is allowed when enumerating "
-                errMsg += "the tables' columns"
+                errMsg = "枚举时只允许一个数据库名 "
+                errMsg += "表的列"
                 raise SqlmapMissingMandatoryOptionException(errMsg)
 
             if conf.exclude and re.search(conf.exclude, conf.db, re.I) is not None:
-                infoMsg = "skipping database '%s'" % unsafeSQLIdentificatorNaming(conf.db)
+                infoMsg = "正在跳过数据库 '%s'" % unsafeSQLIdentificatorNaming(conf.db)
                 singleTimeLogMessage(infoMsg)
                 return
 
@@ -102,8 +102,8 @@ class Entries(object):
                 if tblList and isListLike(tblList[0]):
                     tblList = tblList[0]
             elif conf.db and not conf.search:
-                errMsg = "unable to retrieve the tables "
-                errMsg += "in database '%s'" % unsafeSQLIdentificatorNaming(conf.db)
+                errMsg = "无法获取表 "
+                errMsg += "位于数据库 '%s'" % unsafeSQLIdentificatorNaming(conf.db)
                 raise SqlmapNoneDataException(errMsg)
             else:
                 return
@@ -116,7 +116,7 @@ class Entries(object):
                 break
 
             if conf.exclude and re.search(conf.exclude, unsafeSQLIdentificatorNaming(tbl), re.I) is not None:
-                infoMsg = "skipping table '%s'" % unsafeSQLIdentificatorNaming(tbl)
+                infoMsg = "正在跳过表 '%s'" % unsafeSQLIdentificatorNaming(tbl)
                 singleTimeLogMessage(infoMsg)
                 continue
 
@@ -140,9 +140,9 @@ class Entries(object):
                     kb.dumpTable = "%s.%s" % (conf.db, tbl)
 
                 if safeSQLIdentificatorNaming(conf.db) not in kb.data.cachedColumns or safeSQLIdentificatorNaming(tbl, True) not in kb.data.cachedColumns[safeSQLIdentificatorNaming(conf.db)] or not kb.data.cachedColumns[safeSQLIdentificatorNaming(conf.db)][safeSQLIdentificatorNaming(tbl, True)]:
-                    warnMsg = "unable to enumerate the columns for table '%s'" % unsafeSQLIdentificatorNaming(tbl)
+                    warnMsg = "无法枚举表 '%s' 的列" % unsafeSQLIdentificatorNaming(tbl)
                     if METADB_SUFFIX.upper() not in conf.db.upper():
-                        warnMsg += " in database '%s'" % unsafeSQLIdentificatorNaming(conf.db)
+                        warnMsg += " 位于数据库 '%s'" % unsafeSQLIdentificatorNaming(conf.db)
                     warnMsg += ", skipping" if len(tblList) > 1 else ""
                     logger.warning(warnMsg)
 
@@ -155,10 +155,10 @@ class Entries(object):
                     colList = [_ for _ in colList if re.search(conf.exclude, _, re.I) is None]
 
                 if not colList:
-                    warnMsg = "skipping table '%s'" % unsafeSQLIdentificatorNaming(tbl)
+                    warnMsg = "正在跳过表 '%s'" % unsafeSQLIdentificatorNaming(tbl)
                     if METADB_SUFFIX.upper() not in conf.db.upper():
-                        warnMsg += " in database '%s'" % unsafeSQLIdentificatorNaming(conf.db)
-                    warnMsg += " (no usable column names)"
+                        warnMsg += " 位于数据库 '%s'" % unsafeSQLIdentificatorNaming(conf.db)
+                    warnMsg += " (无可用列名)"
                     logger.warning(warnMsg)
                     continue
 
@@ -166,12 +166,12 @@ class Entries(object):
                 colNames = colString = ','.join(column for column in colList)
                 rootQuery = queries[Backend.getIdentifiedDbms()].dump_table
 
-                infoMsg = "fetching entries"
+                infoMsg = "正在获取条目"
                 if conf.col:
-                    infoMsg += " of column(s) '%s'" % colNames
-                infoMsg += " for table '%s'" % unsafeSQLIdentificatorNaming(tbl)
+                    infoMsg += " 列 '%s'" % colNames
+                infoMsg += " 针对表 '%s'" % unsafeSQLIdentificatorNaming(tbl)
                 if METADB_SUFFIX.upper() not in conf.db.upper():
-                    infoMsg += " in database '%s'" % unsafeSQLIdentificatorNaming(conf.db)
+                    infoMsg += " 位于数据库 '%s'" % unsafeSQLIdentificatorNaming(conf.db)
                 logger.info(infoMsg)
 
                 for column in colList:
@@ -195,8 +195,8 @@ class Entries(object):
                             table = "%s.%s" % (conf.db, tbl) if conf.db else tbl
 
                             if Backend.isDbms(DBMS.MSSQL) and not conf.forcePivoting:
-                                warnMsg = "in case of table dumping problems (e.g. column entry order) "
-                                warnMsg += "you are advised to rerun with '--force-pivoting'"
+                                warnMsg = "如果出现表导出问题（例如列条目顺序） "
+                                warnMsg += "建议你使用 '--force-pivoting' 重新运行"
                                 singleTimeWarnMessage(warnMsg)
 
                                 query = rootQuery.blind.count % table
@@ -223,7 +223,7 @@ class Entries(object):
                                     except KeyboardInterrupt:
                                         kb.dumpKeyboardInterrupt = True
                                         clearConsoleLine()
-                                        warnMsg = "Ctrl+C detected in dumping phase"
+                                        warnMsg = "在导出阶段检测到 Ctrl+C"
                                         logger.warning(warnMsg)
 
                             if isNoneValue(entries) and not kb.dumpKeyboardInterrupt:
@@ -233,7 +233,7 @@ class Entries(object):
                                     retVal = None
                                     kb.dumpKeyboardInterrupt = True
                                     clearConsoleLine()
-                                    warnMsg = "Ctrl+C detected in dumping phase"
+                                    warnMsg = "在导出阶段检测到 Ctrl+C"
                                     logger.warning(warnMsg)
 
                                 if retVal:
@@ -255,7 +255,7 @@ class Entries(object):
                             entries = None
                             kb.dumpKeyboardInterrupt = True
                             clearConsoleLine()
-                            warnMsg = "Ctrl+C detected in dumping phase"
+                            warnMsg = "在导出阶段检测到 Ctrl+C"
                             logger.warning(warnMsg)
 
                     if not isNoneValue(entries):
@@ -287,11 +287,11 @@ class Entries(object):
                                 kb.data.dumpedTable[column]["values"].append(colEntry)
 
                 if not kb.data.dumpedTable and isInferenceAvailable() and not conf.direct:
-                    infoMsg = "fetching number of "
+                    infoMsg = "正在获取数量: "
                     if conf.col:
                         infoMsg += "column(s) '%s' " % colNames
-                    infoMsg += "entries for table '%s' " % unsafeSQLIdentificatorNaming(tbl)
-                    infoMsg += "in database '%s'" % unsafeSQLIdentificatorNaming(conf.db)
+                    infoMsg += "表 '%s' 的条目 " % unsafeSQLIdentificatorNaming(tbl)
+                    infoMsg += "位于数据库 '%s'" % unsafeSQLIdentificatorNaming(conf.db)
                     logger.info(infoMsg)
 
                     if Backend.getIdentifiedDbms() in (DBMS.ORACLE, DBMS.DB2, DBMS.DERBY, DBMS.ALTIBASE, DBMS.MIMERSQL):
@@ -313,9 +313,9 @@ class Entries(object):
                     entries = {}
 
                     if count == 0:
-                        warnMsg = "table '%s' " % unsafeSQLIdentificatorNaming(tbl)
-                        warnMsg += "in database '%s' " % unsafeSQLIdentificatorNaming(conf.db)
-                        warnMsg += "appears to be empty"
+                        warnMsg = "表 '%s' " % unsafeSQLIdentificatorNaming(tbl)
+                        warnMsg += "位于数据库 '%s' " % unsafeSQLIdentificatorNaming(conf.db)
+                        warnMsg += "似乎为空"
                         logger.warning(warnMsg)
 
                         for column in colList:
@@ -323,11 +323,11 @@ class Entries(object):
                             entries[column] = []
 
                     elif not isNumPosStrValue(count):
-                        warnMsg = "unable to retrieve the number of "
+                        warnMsg = "无法获取数量，针对 "
                         if conf.col:
                             warnMsg += "column(s) '%s' " % colNames
-                        warnMsg += "entries for table '%s' " % unsafeSQLIdentificatorNaming(tbl)
-                        warnMsg += "in database '%s'" % unsafeSQLIdentificatorNaming(conf.db)
+                        warnMsg += "表 '%s' 的条目 " % unsafeSQLIdentificatorNaming(tbl)
+                        warnMsg += "位于数据库 '%s'" % unsafeSQLIdentificatorNaming(conf.db)
                         logger.warning(warnMsg)
 
                         continue
@@ -341,8 +341,8 @@ class Entries(object):
                             table = "%s:%s" % (conf.db, tbl) if conf.db else tbl
 
                         if Backend.isDbms(DBMS.MSSQL) and not conf.forcePivoting:
-                            warnMsg = "in case of table dumping problems (e.g. column entry order) "
-                            warnMsg += "you are advised to rerun with '--force-pivoting'"
+                            warnMsg = "如果出现表导出问题（例如列条目顺序） "
+                            warnMsg += "建议你使用 '--force-pivoting' 重新运行"
                             singleTimeWarnMessage(warnMsg)
 
                             try:
@@ -367,7 +367,7 @@ class Entries(object):
                             except KeyboardInterrupt:
                                 kb.dumpKeyboardInterrupt = True
                                 clearConsoleLine()
-                                warnMsg = "Ctrl+C detected in dumping phase"
+                                warnMsg = "在导出阶段检测到 Ctrl+C"
                                 logger.warning(warnMsg)
 
                         if not entries and not kb.dumpKeyboardInterrupt:
@@ -377,7 +377,7 @@ class Entries(object):
                                 retVal = None
                                 kb.dumpKeyboardInterrupt = True
                                 clearConsoleLine()
-                                warnMsg = "Ctrl+C detected in dumping phase"
+                                warnMsg = "在导出阶段检测到 Ctrl+C"
                                 logger.warning(warnMsg)
 
                             if retVal:
@@ -389,14 +389,14 @@ class Entries(object):
                         indexRange = getLimitRange(count, plusOne=plusOne)
 
                         if len(colList) < len(indexRange) > CHECK_ZERO_COLUMNS_THRESHOLD:
-                            debugMsg = "checking for empty columns"
+                            debugMsg = "正在检查空列"
                             logger.debug(infoMsg)
 
                             for column in colList:
                                 if not inject.checkBooleanExpression("(SELECT COUNT(%s) FROM %s)>0" % (column, kb.dumpTable)):
                                     emptyColumns.append(column)
-                                    debugMsg = "column '%s' of table '%s' will not be " % (column, kb.dumpTable)
-                                    debugMsg += "dumped as it appears to be empty"
+                                    debugMsg = "列 '%s'（位于表 '%s'）将不会 " % (column, kb.dumpTable)
+                                    debugMsg += "因其似乎为空而未导出"
                                     logger.debug(debugMsg)
 
                         try:
@@ -438,7 +438,7 @@ class Entries(object):
                         except KeyboardInterrupt:
                             kb.dumpKeyboardInterrupt = True
                             clearConsoleLine()
-                            warnMsg = "Ctrl+C detected in dumping phase"
+                            warnMsg = "在导出阶段检测到 Ctrl+C"
                             logger.warning(warnMsg)
 
                     for column, columnEntries in entries.items():
@@ -449,11 +449,11 @@ class Entries(object):
                         entriesCount = len(columnEntries)
 
                 if len(kb.data.dumpedTable) == 0 or (entriesCount == 0 and kb.permissionFlag):
-                    warnMsg = "unable to retrieve the entries "
+                    warnMsg = "无法获取条目 "
                     if conf.col:
-                        warnMsg += "of columns '%s' " % colNames
-                    warnMsg += "for table '%s' " % unsafeSQLIdentificatorNaming(tbl)
-                    warnMsg += "in database '%s'%s" % (unsafeSQLIdentificatorNaming(conf.db), " (permission denied)" if kb.permissionFlag else "")
+                        warnMsg += "列 '%s' 的 " % colNames
+                    warnMsg += "针对表 '%s' " % unsafeSQLIdentificatorNaming(tbl)
+                    warnMsg += "位于数据库 '%s'%s" % (unsafeSQLIdentificatorNaming(conf.db), " (permission denied)" if kb.permissionFlag else "")
                     logger.warning(warnMsg)
                 else:
                     kb.data.dumpedTable["__infos__"] = {"count": entriesCount,
@@ -464,14 +464,14 @@ class Entries(object):
                         try:
                             attackDumpedTable()
                         except (IOError, OSError) as ex:
-                            errMsg = "an error occurred while attacking "
-                            errMsg += "table dump ('%s')" % getSafeExString(ex)
+                            errMsg = "攻击时发生错误 "
+                            errMsg += "表导出 ('%s')" % getSafeExString(ex)
                             logger.critical(errMsg)
 
                     conf.dumper.dbTableValues(kb.data.dumpedTable)
 
             except SqlmapConnectionException as ex:
-                errMsg = "connection exception detected in dumping phase "
+                errMsg = "在导出阶段检测到连接异常 "
                 errMsg += "('%s')" % getSafeExString(ex)
                 logger.critical(errMsg)
 
@@ -485,11 +485,11 @@ class Entries(object):
             return
 
         if Backend.isDbms(DBMS.MYSQL) and not kb.data.has_information_schema:
-            errMsg = "information_schema not available, "
-            errMsg += "back-end DBMS is MySQL < 5.0"
+            errMsg = "information_schema 不可用，"
+            errMsg += "后端 DBMS 是 MySQL < 5.0"
             raise SqlmapUnsupportedFeatureException(errMsg)
 
-        infoMsg = "sqlmap will dump entries of all tables from all databases now"
+        infoMsg = "sqlmap 现在将导出所有数据库中所有表的条目"
         logger.info(infoMsg)
 
         conf.tbl = None
@@ -506,7 +506,7 @@ class Entries(object):
 
                 for table in tables:
                     if conf.exclude and re.search(conf.exclude, table, re.I) is not None:
-                        infoMsg = "skipping table '%s'" % unsafeSQLIdentificatorNaming(table)
+                        infoMsg = "正在跳过表 '%s'" % unsafeSQLIdentificatorNaming(table)
                         logger.info(infoMsg)
                         continue
 
@@ -517,23 +517,23 @@ class Entries(object):
 
                         self.dumpTable()
                     except SqlmapNoneDataException:
-                        infoMsg = "skipping table '%s'" % unsafeSQLIdentificatorNaming(table)
+                        infoMsg = "正在跳过表 '%s'" % unsafeSQLIdentificatorNaming(table)
                         logger.info(infoMsg)
 
     def dumpFoundColumn(self, dbs, foundCols, colConsider):
-        message = "do you want to dump found column(s) entries? [Y/n] "
+        message = "你想导出找到的列的条目吗？[Y/n] "
 
         if not readInput(message, default='Y', boolean=True):
             return
 
         dumpFromDbs = []
-        message = "which database(s)?\n[a]ll (default)\n"
+        message = "哪些数据库？\n[a]ll 全部（默认）\n"
 
         for db, tblData in dbs.items():
             if tblData:
                 message += "[%s]\n" % unsafeSQLIdentificatorNaming(db)
 
-        message += "[q]uit"
+        message += "[q]uit 退出"
         choice = readInput(message, default='a')
 
         if not choice or choice in ('a', 'A'):
@@ -549,14 +549,14 @@ class Entries(object):
 
             conf.db = db
             dumpFromTbls = []
-            message = "which table(s) of database '%s'?\n" % unsafeSQLIdentificatorNaming(db)
-            message += "[a]ll (default)\n"
+            message = "数据库 '%s' 的哪些表？\n" % unsafeSQLIdentificatorNaming(db)
+            message += "[a]ll 全部（默认）\n"
 
             for tbl in tblData:
                 message += "[%s]\n" % tbl
 
-            message += "[s]kip\n"
-            message += "[q]uit"
+            message += "[s]kip 跳过\n"
+            message += "[q]uit 退出"
             choice = readInput(message, default='a')
 
             if not choice or choice in ('a', 'A'):
@@ -588,19 +588,19 @@ class Entries(object):
                     conf.dumper.dbTableValues(data)
 
     def dumpFoundTables(self, tables):
-        message = "do you want to dump found table(s) entries? [Y/n] "
+        message = "你想导出找到的表的条目吗？[Y/n] "
 
         if not readInput(message, default='Y', boolean=True):
             return
 
         dumpFromDbs = []
-        message = "which database(s)?\n[a]ll (default)\n"
+        message = "哪些数据库？\n[a]ll 全部（默认）\n"
 
         for db, tablesList in tables.items():
             if tablesList:
                 message += "[%s]\n" % unsafeSQLIdentificatorNaming(db)
 
-        message += "[q]uit"
+        message += "[q]uit 退出"
         choice = readInput(message, default='a')
 
         if not choice or choice.lower() == 'a':
@@ -616,14 +616,14 @@ class Entries(object):
 
             conf.db = db
             dumpFromTbls = []
-            message = "which table(s) of database '%s'?\n" % unsafeSQLIdentificatorNaming(db)
-            message += "[a]ll (default)\n"
+            message = "数据库 '%s' 的哪些表？\n" % unsafeSQLIdentificatorNaming(db)
+            message += "[a]ll 全部（默认）\n"
 
             for tbl in tablesList:
                 message += "[%s]\n" % unsafeSQLIdentificatorNaming(tbl)
 
-            message += "[s]kip\n"
-            message += "[q]uit"
+            message += "[s]kip 跳过\n"
+            message += "[q]uit 退出"
             choice = readInput(message, default='a')
 
             if not choice or choice.lower() == 'a':

@@ -45,6 +45,6 @@ class Syntax(object):
 
     @staticmethod
     def escape(expression, quote=True):
-        errMsg = "'escape' method must be defined "
-        errMsg += "inside the specific DBMS plugin"
+        errMsg = "必须定义 'escape' 方法 "
+        errMsg += "在特定 DBMS 插件内"
         raise SqlmapUndefinedMethod(errMsg)

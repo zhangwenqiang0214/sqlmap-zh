@@ -70,7 +70,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.SYBASE
+        infoMsg = "正在测试 %s" % DBMS.SYBASE
         logger.info(infoMsg)
 
         if conf.direct:
@@ -79,13 +79,13 @@ class Fingerprint(GenericFingerprint):
             result = inject.checkBooleanExpression("@@transtate=@@transtate")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.SYBASE
+            infoMsg = "正在确认 %s" % DBMS.SYBASE
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("suser_id()=suser_id()")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.SYBASE
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.SYBASE
                 logger.warning(warnMsg)
 
                 return False
@@ -97,7 +97,7 @@ class Fingerprint(GenericFingerprint):
             if not conf.extensiveFp:
                 return True
 
-            infoMsg = "actively fingerprinting %s" % DBMS.SYBASE
+            infoMsg = "正在主动对 %s 进行指纹识别" % DBMS.SYBASE
             logger.info(infoMsg)
 
             result = unArrayizeValue(inject.getValue("SUBSTRING(@@VERSION,1,1)"))
@@ -114,7 +114,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.SYBASE
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.SYBASE
             logger.warning(warnMsg)
 
             return False

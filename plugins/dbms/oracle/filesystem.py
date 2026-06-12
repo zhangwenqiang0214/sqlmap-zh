@@ -33,7 +33,7 @@ class Filesystem(GenericFilesystem):
 
         for remoteFile in remoteFile.split(','):
             if not kb.bruteMode:
-                infoMsg = "fetching file: '%s'" % remoteFile
+                infoMsg = "正在获取文件: '%s'" % remoteFile
                 logger.info(infoMsg)
 
             kb.fileReadMode = True
@@ -48,12 +48,12 @@ class Filesystem(GenericFilesystem):
                     localFilePaths.append(localFilePath)
 
             elif not kb.bruteMode:
-                errMsg = "no data retrieved"
+                errMsg = "未获取到数据"
                 logger.error(errMsg)
 
         return localFilePaths
 
     def writeFile(self, localFile, remoteFile, fileType=None, forceCheck=False):
-        errMsg = "File system write access not yet implemented for "
+        errMsg = "文件系统写入访问尚未针对 "
         errMsg += "Oracle"
         raise SqlmapUnsupportedFeatureException(errMsg)

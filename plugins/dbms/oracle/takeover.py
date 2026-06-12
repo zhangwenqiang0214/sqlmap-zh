@@ -10,21 +10,21 @@ from plugins.generic.takeover import Takeover as GenericTakeover
 
 class Takeover(GenericTakeover):
     def osCmd(self):
-        errMsg = "Operating system command execution functionality not "
-        errMsg += "yet implemented for Oracle"
+        errMsg = "操作系统命令执行功能尚未 "
+        errMsg += "尚未针对 Oracle 实现"
         raise SqlmapUnsupportedFeatureException(errMsg)
 
     def osShell(self):
-        errMsg = "Operating system shell functionality not yet "
-        errMsg += "implemented for Oracle"
+        errMsg = "操作系统 shell 功能尚未 "
+        errMsg += "已针对 Oracle 实现"
         raise SqlmapUnsupportedFeatureException(errMsg)
 
     def osPwn(self):
-        errMsg = "Operating system out-of-band control functionality "
-        errMsg += "not yet implemented for Oracle"
+        errMsg = "操作系统带外控制功能 "
+        errMsg += "尚未针对 Oracle 实现"
         raise SqlmapUnsupportedFeatureException(errMsg)
 
     def osSmb(self):
-        errMsg = "One click operating system out-of-band control "
-        errMsg += "functionality not yet implemented for Oracle"
+        errMsg = "一键式操作系统带外控制 "
+        errMsg += "该功能尚未针对 Oracle 实现"
         raise SqlmapUnsupportedFeatureException(errMsg)

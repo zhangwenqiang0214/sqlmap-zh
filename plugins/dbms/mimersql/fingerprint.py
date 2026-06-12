@@ -65,19 +65,19 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.MIMERSQL
+        infoMsg = "正在测试 %s" % DBMS.MIMERSQL
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("IRAND()>=0")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.MIMERSQL
+            infoMsg = "正在确认 %s" % DBMS.MIMERSQL
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("PASTE('[RANDSTR1]',0,0,'[RANDSTR2]')='[RANDSTR2][RANDSTR1]'")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.MIMERSQL
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.MIMERSQL
                 logger.warning(warnMsg)
 
                 return False
@@ -88,7 +88,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.MIMERSQL
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.MIMERSQL
             logger.warning(warnMsg)
 
             return False

@@ -65,20 +65,20 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.ALTIBASE
+        infoMsg = "正在测试 %s" % DBMS.ALTIBASE
         logger.info(infoMsg)
 
         # Reference: http://support.altibase.com/fileDownload.do?gubun=admin&no=228
         result = inject.checkBooleanExpression("CHOSUNG(NULL) IS NULL")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.ALTIBASE
+            infoMsg = "正在确认 %s" % DBMS.ALTIBASE
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("TDESENCRYPT(NULL,NULL) IS NULL")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.ALTIBASE
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.ALTIBASE
                 logger.warning(warnMsg)
 
                 return False
@@ -89,7 +89,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.ALTIBASE
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.ALTIBASE
             logger.warning(warnMsg)
 
             return False

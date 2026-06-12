@@ -62,19 +62,19 @@ class Fingerprint(GenericFingerprint):
             setDbms(DBMS.VIRTUOSO)
             return True
 
-        infoMsg = "testing %s" % DBMS.VIRTUOSO
+        infoMsg = "正在测试 %s" % DBMS.VIRTUOSO
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("GET_KEYWORD(NULL,NULL) IS NULL")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.VIRTUOSO
+            infoMsg = "正在确认 %s" % DBMS.VIRTUOSO
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("RDF_NOW_IMPL() IS NOT NULL")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.VIRTUOSO
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.VIRTUOSO
                 logger.warning(warnMsg)
 
                 return False
@@ -83,7 +83,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.VIRTUOSO
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.VIRTUOSO
             logger.warning(warnMsg)
 
             return False

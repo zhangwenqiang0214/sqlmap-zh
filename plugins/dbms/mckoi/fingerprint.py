@@ -63,19 +63,19 @@ class Fingerprint(GenericFingerprint):
             setDbms(DBMS.MCKOI)
             return True
 
-        infoMsg = "testing %s" % DBMS.MCKOI
+        infoMsg = "正在测试 %s" % DBMS.MCKOI
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("DATEOB()>=DATEOB(NULL)")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.MCKOI
+            infoMsg = "正在确认 %s" % DBMS.MCKOI
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("ABS(1/0)>ABS(0/1)")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.MCKOI
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.MCKOI
                 logger.warning(warnMsg)
 
                 return False
@@ -84,7 +84,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.MCKOI
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.MCKOI
             logger.warning(warnMsg)
 
             return False

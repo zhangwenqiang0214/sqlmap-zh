@@ -65,19 +65,19 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.MONETDB
+        infoMsg = "正在测试 %s" % DBMS.MONETDB
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("isaurl(NULL)=false")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.MONETDB
+            infoMsg = "正在确认 %s" % DBMS.MONETDB
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("CODE(0) IS NOT NULL")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.MONETDB
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.MONETDB
                 logger.warning(warnMsg)
 
                 return False
@@ -88,7 +88,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.MONETDB
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.MONETDB
             logger.warning(warnMsg)
 
             return False

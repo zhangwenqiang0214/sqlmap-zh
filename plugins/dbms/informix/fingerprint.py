@@ -65,19 +65,19 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.INFORMIX
+        infoMsg = "正在测试 %s" % DBMS.INFORMIX
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("[RANDNUM]=(SELECT [RANDNUM] FROM SYSMASTER:SYSDUAL)")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.INFORMIX
+            infoMsg = "正在确认 %s" % DBMS.INFORMIX
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("(SELECT DBINFO('DBNAME') FROM SYSMASTER:SYSDUAL) IS NOT NULL")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.INFORMIX
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.INFORMIX
                 logger.warning(warnMsg)
 
                 return False
@@ -93,7 +93,7 @@ class Fingerprint(GenericFingerprint):
             if not conf.extensiveFp:
                 return True
 
-            infoMsg = "actively fingerprinting %s" % DBMS.INFORMIX
+            infoMsg = "正在主动对 %s 进行指纹识别" % DBMS.INFORMIX
             logger.info(infoMsg)
 
             for version in ("14.1", "12.1", "11.7", "11.5", "10.0"):
@@ -105,7 +105,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.INFORMIX
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.INFORMIX
             logger.warning(warnMsg)
 
             return False

@@ -592,7 +592,41 @@ IGNORE_SPACE_AFFECTED_KEYWORDS = ("CAST", "COUNT", "EXTRACT", "GROUP_CONCAT", "M
 # Keywords expected to be in UPPERCASE in getValue()
 GET_VALUE_UPPERCASE_KEYWORDS = ("SELECT", "FROM", "WHERE", "DISTINCT", "COUNT")
 
-LEGAL_DISCLAIMER = "Usage of sqlmap for attacking targets without prior mutual consent is illegal. It is the end user's responsibility to obey all applicable local, state and federal laws. Developers assume no liability and are not responsible for any misuse or damage caused by this program"
+LEGAL_DISCLAIMER = "未经事先双方同意，使用 sqlmap 攻击目标是非法的。遵守所有适用的地方、州和联邦法律是最终用户的责任。开发者不承担任何责任，对因使用本程序而造成的任何滥用或损害概不负责"
+
+# 汉化兼容映射：交互提问已汉化，--answers 仍按英文关键词使用。
+# 此表把常用英文关键词映射到对应中文子串，使 --answers="quit=N,follow=N,..." 等用法保持不变
+ANSWERS_KEYWORD_TRANSLATIONS = {
+    "quit": "退出",
+    "continue": "继续",
+    "follow": "跟进",
+    "redirect": "重定向",
+    "crack": "破解",
+    "dump": "导出",
+    "process": "处理",
+    "exploit": "利用",
+    "skip": "跳过",
+    "normalize": "规范化",
+    "merge": "合并",
+    "enable": "启用",
+    "overwrite": "覆盖",
+    "store": "存储",
+    "optimize": "优化",
+    "reduce": "减少",
+    "resolve": "解决",
+    "replace": "替换",
+    "follow": "跟进",
+    "retrieve": "获取",
+    "inject": "注入",
+    "keep": "继续测试",
+    "remove": "移除",
+    "adjust": "调整",
+    "test": "测试",
+    "use": "使用",
+    "sitemap": "sitemap",
+    "next": "下一个目标",
+    "scan": "扫描",
+}
 
 # After this number of misses reflective removal mechanism is turned off (for speed up reasons)
 REFLECTIVE_MISS_THRESHOLD = 20

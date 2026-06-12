@@ -97,7 +97,7 @@ def _oneShotUnionUse(expression, unpack=True, limited=False):
         page, headers, _ = Request.queryPage(payload, content=True, raise404=False)
 
         if page and kb.chars.start.upper() in page and kb.chars.start not in page:
-            singleTimeWarnMessage("results seems to be upper-cased by force. sqlmap will automatically lower-case them")
+            singleTimeWarnMessage("结果似乎被强制大写。sqlmap 将自动将其转为小写")
 
             page = page.lower()
 
@@ -149,7 +149,7 @@ def _oneShotUnionUse(expression, unpack=True, limited=False):
 
             # Automatically patching last char trimming cases
             if kb.chars.stop not in (page or "") and kb.chars.stop[:-1] in (page or ""):
-                warnMsg = "automatically patching output having last char trimmed"
+                warnMsg = "正在自动修补最后一个字符被截断的输出"
                 singleTimeWarnMessage(warnMsg)
                 page = page.replace(kb.chars.stop[:-1], kb.chars.stop)
 
@@ -168,20 +168,20 @@ def _oneShotUnionUse(expression, unpack=True, limited=False):
             trimmed = _("%s(?P<result>.*?)<" % (kb.chars.start))
 
             if trimmed:
-                warnMsg = "possible server trimmed output detected "
-                warnMsg += "(probably due to its length and/or content): "
+                warnMsg = "检测到服务器可能截断了输出 "
+                warnMsg += "(可能由于其长度和/或内容): "
                 warnMsg += safecharencode(trimmed)
                 logger.warning(warnMsg)
 
             elif re.search(r"ORDER BY [^ ]+\Z", expression):
-                debugMsg = "retrying failed SQL query without the ORDER BY clause"
+                debugMsg = "正在去掉 ORDER BY 子句重试失败的 SQL 查询"
                 singleTimeDebugMessage(debugMsg)
 
                 expression = re.sub(r"\s*ORDER BY [^ ]+\Z", "", expression)
                 retVal = _oneShotUnionUse(expression, unpack, limited)
 
             elif kb.nchar and re.search(r" AS N(CHAR|VARCHAR)", agent.nullAndCastField(expression)):
-                debugMsg = "turning off NATIONAL CHARACTER casting"  # NOTE: in some cases there are "known" incompatibilities between original columns and NCHAR (e.g. http://testphp.vulnweb.com/artists.php?artist=1)
+                debugMsg = "正在关闭 NATIONAL CHARACTER 转换"  # NOTE: in some cases there are "known" incompatibilities between original columns and NCHAR (e.g. http://testphp.vulnweb.com/artists.php?artist=1)
                 singleTimeDebugMessage(debugMsg)
 
                 kb.nchar = False
@@ -218,8 +218,8 @@ def configUnion(char=None, columns=None):
         conf.uColsStart, conf.uColsStop = int(colsStart), int(colsStop)
 
         if conf.uColsStart > conf.uColsStop:
-            errMsg = "--union-cols range has to represent lower to "
-            errMsg += "higher number of columns"
+            errMsg = "--union-cols 范围必须为从小到 "
+            errMsg += "更多的列数"
             raise SqlmapSyntaxException(errMsg)
 
     _configUnionChar(char)
@@ -252,8 +252,8 @@ def unionUse(expression, unpack=True, dump=False):
     if expressionFieldsList and len(expressionFieldsList) > 1 and "ORDER BY" in expression.upper():
         # Removed ORDER BY clause because UNION does not play well with it
         expression = re.sub(r"(?i)\s*ORDER BY\s+[\w,]+", "", expression)
-        debugMsg = "stripping ORDER BY clause from statement because "
-        debugMsg += "it does not play well with UNION query SQL injection"
+        debugMsg = "从语句中剥离 ORDER BY 子句，因为 "
+        debugMsg += "它与 UNION 查询 SQL 注入配合不佳"
         singleTimeDebugMessage(debugMsg)
 
     if Backend.getIdentifiedDbms() in (DBMS.MYSQL, DBMS.ORACLE, DBMS.PGSQL, DBMS.MSSQL, DBMS.SQLITE) and expressionFields and not any((conf.binaryFields, conf.limitStart, conf.limitStop, conf.forcePartial, conf.disableJson)):
@@ -299,23 +299,23 @@ def unionUse(expression, unpack=True, dump=False):
                 else:
                     stopLimit = int(count)
 
-                    debugMsg = "used SQL query returns "
+                    debugMsg = "所用的 SQL 查询返回 "
                     debugMsg += "%d %s" % (stopLimit, "entries" if stopLimit > 1 else "entry")
                     logger.debug(debugMsg)
 
             elif count and (not isinstance(count, six.string_types) or not count.isdigit()):
-                warnMsg = "it was not possible to count the number "
-                warnMsg += "of entries for the SQL query provided. "
-                warnMsg += "sqlmap will assume that it returns only "
-                warnMsg += "one entry"
+                warnMsg = "无法计算数量 "
+                warnMsg += "所提供 SQL 查询的条目。 "
+                warnMsg += "sqlmap 将假定它只返回 "
+                warnMsg += "一个条目"
                 logger.warning(warnMsg)
 
                 stopLimit = 1
 
             elif not isNumPosStrValue(count):
                 if not count:
-                    warnMsg = "the SQL query provided does not "
-                    warnMsg += "return any output"
+                    warnMsg = "所提供的 SQL 查询不 "
+                    warnMsg += "返回任何输出"
                     logger.warning(warnMsg)
                 else:
                     value = []  # for empty tables
@@ -327,8 +327,8 @@ def unionUse(expression, unpack=True, dump=False):
                 try:
                     threadData.shared.limits = iter(xrange(startLimit, stopLimit))
                 except OverflowError:
-                    errMsg = "boundary limits (%d,%d) are too large. Please rerun " % (startLimit, stopLimit)
-                    errMsg += "with switch '--fresh-queries'"
+                    errMsg = "边界限制 (%d,%d) 过大。请重新运行 " % (startLimit, stopLimit)
+                    errMsg += "使用开关 '--fresh-queries'"
                     raise SqlmapDataException(errMsg)
 
                 numThreads = min(conf.threads, (stopLimit - startLimit))
@@ -343,8 +343,8 @@ def unionUse(expression, unpack=True, dump=False):
 
                 if stopLimit > TURN_OFF_RESUME_INFO_LIMIT:
                     kb.suppressResumeInfo = True
-                    debugMsg = "suppressing possible resume console info for "
-                    debugMsg += "large number of rows as it might take too long"
+                    debugMsg = "正在抑制可能的恢复控制台信息，针对 "
+                    debugMsg += "大量的行，因为可能耗时过长"
                     logger.debug(debugMsg)
 
                 try:
@@ -431,8 +431,8 @@ def unionUse(expression, unpack=True, dump=False):
                 except KeyboardInterrupt:
                     abortedFlag = True
 
-                    warnMsg = "user aborted during enumeration. sqlmap "
-                    warnMsg += "will display partial output"
+                    warnMsg = "用户在枚举期间中止。sqlmap "
+                    warnMsg += "将显示部分输出"
                     logger.warning(warnMsg)
 
                 finally:
@@ -449,7 +449,7 @@ def unionUse(expression, unpack=True, dump=False):
     duration = calculateDeltaSeconds(start)
 
     if not kb.bruteMode:
-        debugMsg = "performed %d quer%s in %.2f seconds" % (kb.counters[PAYLOAD.TECHNIQUE.UNION], 'y' if kb.counters[PAYLOAD.TECHNIQUE.UNION] == 1 else "ies", duration)
+        debugMsg = "执行了 %d 个查询%s，耗时 %.2f 秒" % (kb.counters[PAYLOAD.TECHNIQUE.UNION], 'y' if kb.counters[PAYLOAD.TECHNIQUE.UNION] == 1 else "ies", duration)
         logger.debug(debugMsg)
 
     return value

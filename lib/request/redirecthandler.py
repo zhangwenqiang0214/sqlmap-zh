@@ -50,16 +50,16 @@ class SmartRedirectHandler(_urllib.request.HTTPRedirectHandler):
     def _ask_redirect_choice(self, redcode, redurl, method):
         with kb.locks.redirect:
             if kb.choices.redirect is None:
-                msg = "got a %d redirect to " % redcode
-                msg += "'%s'. Do you want to follow? [Y/n] " % redurl
+                msg = "收到 %d 重定向到 " % redcode
+                msg += "'%s'。你想跟进吗？[Y/n] " % redurl
 
                 kb.choices.redirect = REDIRECTION.YES if readInput(msg, default='Y', boolean=True) else REDIRECTION.NO
 
             if kb.choices.redirect == REDIRECTION.YES and method == HTTPMETHOD.POST and kb.resendPostOnRedirect is None:
-                msg = "redirect is a result of a "
-                msg += "POST request. Do you want to "
-                msg += "resend original POST data to a new "
-                msg += "location? [%s] " % ("Y/n" if not kb.originalPage else "y/N")
+                msg = "重定向是 "
+                msg += "POST 请求的结果。你想 "
+                msg += "将原始 POST 数据重新发送到新 "
+                msg += "位置吗？[%s] " % ("Y/n" if not kb.originalPage else "y/N")
 
                 kb.resendPostOnRedirect = readInput(msg, default=('Y' if not kb.originalPage else 'N'), boolean=True)
 
@@ -198,6 +198,6 @@ class SmartRedirectHandler(_urllib.request.HTTPRedirectHandler):
 
     def _infinite_loop_check(self, req):
         if hasattr(req, 'redirect_dict') and (req.redirect_dict.get(req.get_full_url(), 0) >= MAX_SINGLE_URL_REDIRECTIONS or len(req.redirect_dict) >= MAX_TOTAL_REDIRECTIONS):
-            errMsg = "infinite redirect loop detected (%s). " % ", ".join(item for item in req.redirect_dict.keys())
-            errMsg += "Please check all provided parameters and/or provide missing ones"
+            errMsg = "检测到无限重定向循环 (%s)。 " % ", ".join(item for item in req.redirect_dict.keys())
+            errMsg += "请检查所有提供的参数和/或补全缺失的参数"
             raise SqlmapConnectionException(errMsg)

@@ -29,8 +29,8 @@ class Replication(object):
             self.connection.isolation_level = None
             self.cursor = self.connection.cursor()
         except sqlite3.OperationalError as ex:
-            errMsg = "error occurred while opening a replication "
-            errMsg += "file '%s' ('%s')" % (dbpath, getSafeExString(ex))
+            errMsg = "打开复制 "
+            errMsg += "文件 '%s' ('%s')" % (dbpath, getSafeExString(ex))
             raise SqlmapConnectionException(errMsg)
 
     class DataType(object):
@@ -65,8 +65,8 @@ class Replication(object):
                     else:
                         self.execute('CREATE TABLE "%s" (%s)' % (self.name, ','.join('"%s"' % unsafeSQLIdentificatorNaming(colname) for colname in self.columns)))
                 except Exception as ex:
-                    errMsg = "problem occurred ('%s') while initializing the sqlite database " % getSafeExString(ex, UNICODE_ENCODING)
-                    errMsg += "located at '%s'" % self.parent.dbpath
+                    errMsg = "初始化 sqlite 数据库时发生问题 ('%s') " % getSafeExString(ex, UNICODE_ENCODING)
+                    errMsg += "位于 '%s'" % self.parent.dbpath
                     raise SqlmapGenericException(errMsg)
 
         def insert(self, values):
@@ -77,7 +77,7 @@ class Replication(object):
             if len(values) == len(self.columns):
                 self.execute('INSERT INTO "%s" VALUES (%s)' % (self.name, ','.join(['?'] * len(values))), safechardecode(values))
             else:
-                errMsg = "wrong number of columns used in replicating insert"
+                errMsg = "在复制插入中使用的列数错误"
                 raise SqlmapValueException(errMsg)
 
         def execute(self, sql, parameters=None):
@@ -87,9 +87,9 @@ class Replication(object):
                 except UnicodeError:
                     self.parent.cursor.execute(sql, cleanReplaceUnicode(parameters or []))
             except sqlite3.OperationalError as ex:
-                errMsg = "problem occurred ('%s') while accessing sqlite database " % getSafeExString(ex, UNICODE_ENCODING)
-                errMsg += "located at '%s'. Please make sure that " % self.parent.dbpath
-                errMsg += "it's not used by some other program"
+                errMsg = "访问 sqlite 数据库时发生问题 ('%s') " % getSafeExString(ex, UNICODE_ENCODING)
+                errMsg += "位于 '%s'。请确保 " % self.parent.dbpath
+                errMsg += "它未被其他程序使用"
                 raise SqlmapGenericException(errMsg)
 
         def beginTransaction(self):

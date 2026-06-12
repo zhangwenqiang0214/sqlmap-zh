@@ -122,8 +122,8 @@ class BigArray(list):
                 with open(self.chunks[-1], "rb") as f:
                     self.chunks[-1] = pickle.loads(zlib.decompress(f.read()))
             except IOError as ex:
-                errMsg = "exception occurred while retrieving data "
-                errMsg += "from a temporary file ('%s')" % ex
+                errMsg = "获取数据时发生异常 "
+                errMsg += "从临时文件 ('%s')" % ex
                 raise SqlmapSystemException(errMsg)
 
         return self.chunks[-1].pop()
@@ -155,11 +155,11 @@ class BigArray(list):
                 f.write(zlib.compress(pickle.dumps(chunk, pickle.HIGHEST_PROTOCOL), BIGARRAY_COMPRESS_LEVEL))
             return filename
         except (OSError, IOError) as ex:
-            errMsg = "exception occurred while storing data "
-            errMsg += "to a temporary file ('%s'). Please " % ex
-            errMsg += "make sure that there is enough disk space left. If problem persists, "
-            errMsg += "try to set environment variable 'TEMP' to a location "
-            errMsg += "writeable by the current user"
+            errMsg = "存储数据时发生异常 "
+            errMsg += "到临时文件 ('%s')。请 " % ex
+            errMsg += "确保有足够的剩余磁盘空间。如果问题持续存在，"
+            errMsg += "尝试将环境变量 'TEMP' 设为某个位置 "
+            errMsg += "当前用户可写"
             raise SqlmapSystemException(errMsg)
 
     def _checkcache(self, index):
@@ -172,8 +172,8 @@ class BigArray(list):
                 with open(self.chunks[index], "rb") as f:
                     self.cache = Cache(index, pickle.loads(zlib.decompress(f.read())), False)
             except Exception as ex:
-                errMsg = "exception occurred while retrieving data "
-                errMsg += "from a temporary file ('%s')" % ex
+                errMsg = "获取数据时发生异常 "
+                errMsg += "从临时文件 ('%s')" % ex
                 raise SqlmapSystemException(errMsg)
 
     def __getstate__(self):

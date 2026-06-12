@@ -65,18 +65,18 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.CLICKHOUSE
+        infoMsg = "正在测试 %s" % DBMS.CLICKHOUSE
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("halfMD5('abcd')='16356072519128051347'")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.CLICKHOUSE
+            infoMsg = "正在确认 %s" % DBMS.CLICKHOUSE
             logger.info(infoMsg)
             result = inject.checkBooleanExpression("generateUUIDv4(1)!=generateUUIDv4(2)")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.CLICKHOUSE
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.CLICKHOUSE
                 logger.warning(warnMsg)
 
                 return False
@@ -85,7 +85,7 @@ class Fingerprint(GenericFingerprint):
             self.getBanner()
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.CLICKHOUSE
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.CLICKHOUSE
             logger.warning(warnMsg)
 
             return False

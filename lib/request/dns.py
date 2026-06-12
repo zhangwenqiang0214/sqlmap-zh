@@ -99,7 +99,7 @@ class DNSServer(object):
             pass
         finally:
             if response and b"google" in response:
-                raise socket.error("another DNS service already running on '0.0.0.0:53'")
+                raise socket.error("另一个 DNS 服务已在 '0.0.0.0:53' 上运行")
 
     def pop(self, prefix=None, suffix=None):
         """

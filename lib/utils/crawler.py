@@ -74,14 +74,14 @@ def crawl(target, post=None, cookie=None):
                     if current:
                         content = Request.getPage(url=current, post=post, cookie=None, crawling=True, raise404=False)[0]
                 except SqlmapConnectionException as ex:
-                    errMsg = "connection exception detected ('%s'). skipping " % getSafeExString(ex)
+                    errMsg = "检测到连接异常 ('%s')。正在跳过 " % getSafeExString(ex)
                     errMsg += "URL '%s'" % current
                     logger.critical(errMsg)
                 except SqlmapSyntaxException:
-                    errMsg = "invalid URL detected. skipping '%s'" % current
+                    errMsg = "检测到无效的 URL。正在跳过 '%s'" % current
                     logger.critical(errMsg)
                 except _http_client.InvalidURL as ex:
-                    errMsg = "invalid URL detected ('%s'). skipping " % getSafeExString(ex)
+                    errMsg = "检测到无效的 URL ('%s')。正在跳过 " % getSafeExString(ex)
                     errMsg += "URL '%s'" % current
                     logger.critical(errMsg)
 
@@ -149,8 +149,8 @@ def crawl(target, post=None, cookie=None):
             threadData.shared.value.add(target)
 
         if kb.checkSitemap is None:
-            message = "do you want to check for the existence of "
-            message += "site's sitemap(.xml) [y/N] "
+            message = "你想检查 "
+            message += "站点的 sitemap(.xml) 是否存在吗 [y/N] "
             kb.checkSitemap = readInput(message, default='N', boolean=True)
 
         if kb.checkSitemap:
@@ -162,7 +162,7 @@ def crawl(target, post=None, cookie=None):
             except SqlmapConnectionException as ex:
                 if "page not found" in getSafeExString(ex):
                     found = False
-                    logger.warning("'sitemap.xml' not found")
+                    logger.warning("未找到 'sitemap.xml'")
             except:
                 pass
             finally:
@@ -173,10 +173,10 @@ def crawl(target, post=None, cookie=None):
                                 threadData.shared.value.add(item)
                         if conf.crawlDepth > 1:
                             threadData.shared.unprocessed.update(items)
-                    logger.info("%s links found" % ("no" if not items else len(items)))
+                    logger.info("找到 %s 个链接" % ("no" if not items else len(items)))
 
         if not conf.bulkFile:
-            infoMsg = "starting crawler for target URL '%s'" % target
+            infoMsg = "正在为目标 URL '%s' 启动爬虫" % target
             logger.info(infoMsg)
 
         for i in xrange(conf.crawlDepth):
@@ -185,7 +185,7 @@ def crawl(target, post=None, cookie=None):
             numThreads = min(conf.threads, len(threadData.shared.unprocessed))
 
             if not conf.bulkFile:
-                logger.info("searching for links with depth %d" % (i + 1))
+                logger.info("正在以深度 %d 搜索链接" % (i + 1))
 
             runThreads(numThreads, crawlThread, threadChoice=(i > 0))
             clearConsoleLine(True)
@@ -196,8 +196,8 @@ def crawl(target, post=None, cookie=None):
                 break
 
     except KeyboardInterrupt:
-        warnMsg = "user aborted during crawling. sqlmap "
-        warnMsg += "will use partial list"
+        warnMsg = "用户在爬取期间中止。sqlmap "
+        warnMsg += "将使用部分列表"
         logger.warning(warnMsg)
 
     finally:
@@ -205,9 +205,9 @@ def crawl(target, post=None, cookie=None):
 
         if not threadData.shared.value:
             if not (conf.forms and threadData.shared.formsFound):
-                warnMsg = "no usable links found (with GET parameters)"
+                warnMsg = "未找到可用的链接（带 GET 参数）"
                 if conf.forms:
-                    warnMsg += " or forms"
+                    warnMsg += " 或表单"
                 logger.warning(warnMsg)
         else:
             for url in threadData.shared.value:
@@ -215,8 +215,8 @@ def crawl(target, post=None, cookie=None):
 
         if kb.targets:
             if kb.normalizeCrawlingChoice is None:
-                message = "do you want to normalize "
-                message += "crawling results [Y/n] "
+                message = "你想规范化 "
+                message += "爬取结果吗 [Y/n] "
 
                 kb.normalizeCrawlingChoice = readInput(message, default='Y', boolean=True)
 
@@ -242,8 +242,8 @@ def storeResultsToFile(results):
         return
 
     if kb.storeCrawlingChoice is None:
-        message = "do you want to store crawling results to a temporary file "
-        message += "for eventual further processing with other tools [y/N] "
+        message = "你想将爬取结果存储到临时文件吗 "
+        message += "以便后续用其他工具进一步处理吗 [y/N] "
 
         kb.storeCrawlingChoice = readInput(message, default='N', boolean=True)
 
@@ -251,7 +251,7 @@ def storeResultsToFile(results):
         handle, filename = tempfile.mkstemp(prefix=MKSTEMP_PREFIX.CRAWLER, suffix=".csv" if conf.forms else ".txt")
         os.close(handle)
 
-        infoMsg = "writing crawling results to a temporary file '%s' " % filename
+        infoMsg = "正在将爬取结果写入临时文件 '%s' " % filename
         logger.info(infoMsg)
 
         with openFile(filename, "w+b") as f:

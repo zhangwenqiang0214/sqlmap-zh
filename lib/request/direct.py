@@ -69,7 +69,7 @@ def direct(query, content=True):
             conf.dbmsConnector.close()
             conf.dbmsConnector.connect()
     elif output:
-        infoMsg = "resumed: %s..." % getUnicode(output, UNICODE_ENCODING)[:20]
+        infoMsg = "已恢复: %s..." % getUnicode(output, UNICODE_ENCODING)[:20]
         logger.info(infoMsg)
 
     threadData.lastQueryDuration = calculateDeltaSeconds(start)

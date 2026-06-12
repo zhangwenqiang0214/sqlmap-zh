@@ -103,6 +103,7 @@ from lib.core.exception import SqlmapUserQuitException
 from lib.core.exception import SqlmapValueException
 from lib.core.log import LOGGER_HANDLER
 from lib.core.optiondict import optDict
+from lib.core.settings import ANSWERS_KEYWORD_TRANSLATIONS
 from lib.core.settings import BANNER
 from lib.core.settings import BOLD_PATTERNS
 from lib.core.settings import BOUNDARY_BACKSLASH_MARKER
@@ -355,15 +356,15 @@ class Backend(object):
 
         # Little precaution, in theory this condition should always be false
         elif kb.dbms is not None and kb.dbms != dbms:
-            warnMsg = "there appears to be a high probability that "
-            warnMsg += "this could be a false positive case"
+            warnMsg = "似乎很有可能 "
+            warnMsg += "这可能是误报情况"
             logger.warning(warnMsg)
 
-            msg = "sqlmap previously fingerprinted back-end DBMS as "
-            msg += "%s. However now it has been fingerprinted " % kb.dbms
-            msg += "as %s. " % dbms
-            msg += "Please, specify which DBMS should be "
-            msg += "correct [%s (default)/%s] " % (kb.dbms, dbms)
+            msg = "sqlmap 先前将后端 DBMS 指纹识别为 "
+            msg += "%s。但现在它被指纹识别 " % kb.dbms
+            msg += "为 %s。 " % dbms
+            msg += "请指定哪个 DBMS 应该是 "
+            msg += "正确的 [%s（默认）/%s] " % (kb.dbms, dbms)
 
             while True:
                 choice = readInput(msg, default=kb.dbms)
@@ -376,7 +377,7 @@ class Backend(object):
                     kb.dbms = aliasToDbmsEnum(choice)
                     break
                 else:
-                    warnMsg = "invalid value"
+                    warnMsg = "无效的值"
                     logger.warning(warnMsg)
 
         elif kb.dbms is None:
@@ -398,7 +399,7 @@ class Backend(object):
         elif isinstance(versionsList, six.string_types):
             Backend.setVersion(versionsList)
         else:
-            logger.error("invalid format of versionsList")
+            logger.error("versionsList 格式无效")
 
     @staticmethod
     def forceDbms(dbms, sticky=False):
@@ -419,11 +420,11 @@ class Backend(object):
 
         # Little precaution, in theory this condition should always be false
         elif kb.os is not None and isinstance(os, six.string_types) and kb.os.lower() != os.lower():
-            msg = "sqlmap previously fingerprinted back-end DBMS "
-            msg += "operating system %s. However now it has " % kb.os
-            msg += "been fingerprinted to be %s. " % os
-            msg += "Please, specify which OS is "
-            msg += "correct [%s (default)/%s] " % (kb.os, os)
+            msg = "sqlmap 先前将后端 DBMS "
+            msg += "操作系统指纹识别为 %s。但现在它 " % kb.os
+            msg += "被指纹识别为 %s。 " % os
+            msg += "请指定哪个操作系统是 "
+            msg += "正确的 [%s（默认）/%s] " % (kb.os, os)
 
             while True:
                 choice = readInput(msg, default=kb.os)
@@ -434,7 +435,7 @@ class Backend(object):
                     kb.os = choice.capitalize()
                     break
                 else:
-                    warnMsg = "invalid value"
+                    warnMsg = "无效的值"
                     logger.warning(warnMsg)
 
         elif kb.os is None and isinstance(os, six.string_types):
@@ -460,9 +461,9 @@ class Backend(object):
 
     @staticmethod
     def setArch():
-        msg = "what is the back-end database management system architecture?"
-        msg += "\n[1] 32-bit (default)"
-        msg += "\n[2] 64-bit"
+        msg = "后端数据库管理系统的架构是什么？"
+        msg += "\n[1] 32 位（默认）"
+        msg += "\n[2] 64 位"
 
         while True:
             choice = readInput(msg, default='1')
@@ -471,7 +472,7 @@ class Backend(object):
                 kb.arch = 32 if int(choice) == 1 else 64
                 break
             else:
-                warnMsg = "invalid value. Valid values are 1 and 2"
+                warnMsg = "无效的值。有效值为 1 和 2"
                 logger.warning(warnMsg)
 
         return kb.arch
@@ -566,7 +567,7 @@ class Backend(object):
     @staticmethod
     def isDbms(dbms):
         if not kb.get("testMode") and all((Backend.getDbms(), Backend.getIdentifiedDbms())) and Backend.getDbms() != Backend.getIdentifiedDbms():
-            singleTimeWarnMessage("identified ('%s') and fingerprinted ('%s') DBMSes differ. If you experience problems in enumeration phase please rerun with '--flush-session'" % (Backend.getIdentifiedDbms(), Backend.getDbms()))
+            singleTimeWarnMessage("识别出的 ('%s') 与指纹识别出的 ('%s') DBMS 不同。如果在枚举阶段遇到问题，请使用 '--flush-session' 重新运行" % (Backend.getIdentifiedDbms(), Backend.getDbms()))
         return Backend.getIdentifiedDbms() == aliasToDbmsEnum(dbms)
 
     @staticmethod
@@ -655,8 +656,8 @@ def paramToDict(place, parameters=None):
                         value = decodeBase64(value, binary=False, encoding=conf.encoding or UNICODE_ENCODING)
                         parameters = re.sub(r"\b%s(\b|\Z)" % re.escape(oldValue), value, parameters)
                     except:
-                        errMsg = "parameter '%s' does not contain " % parameter
-                        errMsg += "valid Base64 encoded value ('%s')" % value
+                        errMsg = "参数 '%s' 不包含 " % parameter
+                        errMsg += "有效的 Base64 编码值 ('%s')" % value
                         raise SqlmapValueException(errMsg)
 
                 testableParameters[parameter] = value
@@ -664,21 +665,21 @@ def paramToDict(place, parameters=None):
                 if not conf.multipleTargets and not (conf.csrfToken and re.search(conf.csrfToken, parameter, re.I)):
                     _ = urldecode(testableParameters[parameter], convall=True)
                     if (_.endswith("'") and _.count("'") == 1 or re.search(r'\A9{3,}', _) or re.search(r'\A-\d+\Z', _) or re.search(DUMMY_USER_INJECTION, _)) and not re.search(GOOGLE_ANALYTICS_COOKIE_REGEX, parameter):
-                        warnMsg = "it appears that you have provided tainted parameter values "
-                        warnMsg += "('%s') with most likely leftover " % element
-                        warnMsg += "chars/statements from manual SQL injection test(s). "
-                        warnMsg += "Please, always use only valid parameter values "
-                        warnMsg += "so sqlmap could be able to run properly"
+                        warnMsg = "你似乎提供了被污染的参数值 "
+                        warnMsg += "('%s')，很可能带有残留的 " % element
+                        warnMsg += "来自手动 SQL 注入测试的字符/语句。 "
+                        warnMsg += "请始终只使用有效的参数值 "
+                        warnMsg += "以便 sqlmap 能够正常运行"
                         logger.warning(warnMsg)
 
-                        message = "are you really sure that you want to continue (sqlmap could have problems)? [y/N] "
+                        message = "你真的确定要继续吗（sqlmap 可能会出问题）？[y/N] "
 
                         if not readInput(message, default='N', boolean=True):
                             raise SqlmapSilentQuitException
                     elif not _:
-                        warnMsg = "provided value for parameter '%s' is empty. " % parameter
-                        warnMsg += "Please, always use only valid parameter values "
-                        warnMsg += "so sqlmap could be able to run properly"
+                        warnMsg = "为参数 '%s' 提供的值为空。 " % parameter
+                        warnMsg += "请始终只使用有效的参数值 "
+                        warnMsg += "以便 sqlmap 能够正常运行"
                         logger.warning(warnMsg)
 
                 if place in (PLACE.POST, PLACE.GET):
@@ -725,8 +726,8 @@ def paramToDict(place, parameters=None):
                                     walk(deserialized)
 
                                 if candidates:
-                                    message = "it appears that provided value for %sparameter '%s' " % ("%s " % place if place != parameter else "", parameter)
-                                    message += "is JSON deserializable. Do you want to inject inside? [y/N] "
+                                    message = "为 %s参数 '%s' 提供的值似乎 " % ("%s " % place if place != parameter else "", parameter)
+                                    message += "可进行 JSON 反序列化。你想在其内部注入吗？[y/N] "
 
                                     if readInput(message, default='N', boolean=True):
                                         del testableParameters[parameter]
@@ -738,8 +739,8 @@ def paramToDict(place, parameters=None):
                                 pass
 
                             _ = re.sub(regex, r"\g<1>%s\g<%d>" % (kb.customInjectionMark, len(match.groups())), testableParameters[parameter])
-                            message = "it appears that provided value for %sparameter '%s' " % ("%s " % place if place != parameter else "", parameter)
-                            message += "has boundaries. Do you want to inject inside? ('%s') [y/N] " % getUnicode(_)
+                            message = "为 %s参数 '%s' 提供的值似乎 " % ("%s " % place if place != parameter else "", parameter)
+                            message += "有边界。你想在其内部注入吗？('%s') [y/N] " % getUnicode(_)
 
                             if readInput(message, default='N', boolean=True):
                                 testableParameters[parameter] = re.sub(r"\b(%s\s*=\s*)%s" % (re.escape(parameter), re.escape(testableParameters[parameter])), (r"\g<1>%s" % re.sub(regex, r"\g<1>%s\g<2>" % BOUNDED_INJECTION_MARKER, testableParameters[parameter].replace("\\", r"\\"))), parameters)
@@ -750,22 +751,22 @@ def paramToDict(place, parameters=None):
             paramStr = ", ".join(test for test in conf.testParameter)
 
             if len(conf.testParameter) > 1:
-                warnMsg = "provided parameters '%s' " % paramStr
-                warnMsg += "are not inside the %s" % place
+                warnMsg = "所提供的参数 '%s' " % paramStr
+                warnMsg += "不在 %s 内" % place
                 logger.warning(warnMsg)
             else:
                 parameter = conf.testParameter[0]
 
                 if not intersect(USER_AGENT_ALIASES + REFERER_ALIASES + HOST_ALIASES, parameter, True):
-                    debugMsg = "provided parameter '%s' " % paramStr
-                    debugMsg += "is not inside the %s" % place
+                    debugMsg = "所提供的参数 '%s' " % paramStr
+                    debugMsg += "不在 %s 内" % place
                     logger.debug(debugMsg)
 
         elif len(conf.testParameter) != len(testableParameters):
             for parameter in conf.testParameter:
                 if parameter not in testableParameters:
-                    debugMsg = "provided parameter '%s' " % parameter
-                    debugMsg += "is not inside the %s" % place
+                    debugMsg = "所提供的参数 '%s' " % parameter
+                    debugMsg += "不在 %s 内" % place
                     logger.debug(debugMsg)
 
     if testableParameters:
@@ -775,8 +776,8 @@ def paramToDict(place, parameters=None):
                     try:
                         decoded = codecs.decode(value, encoding)
                         if len(decoded) > MIN_ENCODED_LEN_CHECK and all(_ in getBytes(string.printable) for _ in decoded):
-                            warnMsg = "provided parameter '%s' " % parameter
-                            warnMsg += "appears to be '%s' encoded" % encoding
+                            warnMsg = "所提供的参数 '%s' " % parameter
+                            warnMsg += "似乎是 '%s' 编码的" % encoding
                             logger.warning(warnMsg)
                             break
                     except:
@@ -820,30 +821,30 @@ def getManualDirectories():
 
     if conf.webRoot:
         directories = [conf.webRoot]
-        infoMsg = "using '%s' as web server document root" % conf.webRoot
+        infoMsg = "正在使用 '%s' 作为 Web 服务器文档根目录" % conf.webRoot
         logger.info(infoMsg)
     elif directories:
-        infoMsg = "retrieved the web server document root: '%s'" % directories
+        infoMsg = "已获取 Web 服务器文档根目录: '%s'" % directories
         logger.info(infoMsg)
     else:
-        warnMsg = "unable to automatically retrieve the web server "
-        warnMsg += "document root"
+        warnMsg = "无法自动获取 Web 服务器 "
+        warnMsg += "文档根目录"
         logger.warning(warnMsg)
 
         directories = []
 
-        message = "what do you want to use for writable directory?\n"
-        message += "[1] common location(s) ('%s') (default)\n" % ", ".join(root for root in defaultDocRoot)
-        message += "[2] custom location(s)\n"
-        message += "[3] custom directory list file\n"
-        message += "[4] brute force search"
+        message = "你想使用什么作为可写目录？\n"
+        message += "[1] 常见位置 ('%s')（默认）\n" % ", ".join(root for root in defaultDocRoot)
+        message += "[2] 自定义位置\n"
+        message += "[3] 自定义目录列表文件\n"
+        message += "[4] 暴力搜索"
         choice = readInput(message, default='1')
 
         if choice == '2':
-            message = "please provide a comma separate list of absolute directory paths: "
+            message = "请提供以逗号分隔的绝对目录路径列表: "
             directories = readInput(message, default="").split(',')
         elif choice == '3':
-            message = "what's the list file location?\n"
+            message = "列表文件位置是哪里？\n"
             listPath = readInput(message, default="")
             checkFile(listPath)
             directories = getFileItems(listPath)
@@ -877,10 +878,10 @@ def getManualDirectories():
                         if BRUTE_DOC_ROOT_TARGET_MARK not in prefix:
                             break
 
-            infoMsg = "using generated directory list: %s" % ','.join(directories)
+            infoMsg = "正在使用生成的目录列表: %s" % ','.join(directories)
             logger.info(infoMsg)
 
-            msg = "use any additional custom directories [Enter for None]: "
+            msg = "使用任何额外的自定义目录 [回车表示无]: "
             answer = readInput(msg)
 
             if answer:
@@ -903,7 +904,7 @@ def getAutoDirectories():
     retVal = OrderedSet()
 
     if kb.absFilePaths:
-        infoMsg = "retrieved web server absolute paths: "
+        infoMsg = "已获取 Web 服务器绝对路径: "
         infoMsg += "'%s'" % ", ".join(ntToPosixSlashes(path) for path in kb.absFilePaths)
         logger.info(infoMsg)
 
@@ -913,7 +914,7 @@ def getAutoDirectories():
                 directory = ntToPosixSlashes(directory)
                 retVal.add(directory)
     else:
-        warnMsg = "unable to automatically parse any web server path"
+        warnMsg = "无法自动解析任何 Web 服务器路径"
         logger.warning(warnMsg)
 
     return list(retVal)
@@ -1066,8 +1067,8 @@ def dataToTrafficFile(data):
         conf.trafficFP.write(data)
         conf.trafficFP.flush()
     except IOError as ex:
-        errMsg = "something went wrong while trying "
-        errMsg += "to write to the traffic file '%s' ('%s')" % (conf.trafficFile, getSafeExString(ex))
+        errMsg = "尝试时出错 "
+        errMsg += "以写入流量文件 '%s' ('%s')" % (conf.trafficFile, getSafeExString(ex))
         raise SqlmapSystemException(errMsg)
 
 def dataToDumpFile(dumpFile, data):
@@ -1076,13 +1077,13 @@ def dataToDumpFile(dumpFile, data):
         dumpFile.flush()
     except IOError as ex:
         if "No space left" in getUnicode(ex):
-            errMsg = "no space left on output device"
+            errMsg = "输出设备上没有剩余空间"
             logger.error(errMsg)
         elif "Permission denied" in getUnicode(ex):
-            errMsg = "permission denied when flushing dump data"
+            errMsg = "刷新导出数据时权限被拒绝"
             logger.error(errMsg)
         else:
-            errMsg = "error occurred when writing dump data to file ('%s')" % getUnicode(ex)
+            errMsg = "将导出数据写入文件时发生错误 ('%s')" % getUnicode(ex)
             logger.error(errMsg)
 
 def dataToOutFile(filename, data):
@@ -1110,12 +1111,12 @@ def dataToOutFile(filename, data):
                 if filename != _:
                     filename = _
                 else:
-                    errMsg = "couldn't write to the "
-                    errMsg += "output file ('%s')" % getSafeExString(ex)
+                    errMsg = "无法写入 "
+                    errMsg += "输出文件 ('%s')" % getSafeExString(ex)
                     raise SqlmapGenericException(errMsg)
             except IOError as ex:
-                errMsg = "something went wrong while trying to write "
-                errMsg += "to the output file ('%s')" % getSafeExString(ex)
+                errMsg = "尝试写入时出错 "
+                errMsg += "到输出文件 ('%s')" % getSafeExString(ex)
                 raise SqlmapGenericException(errMsg)
             else:
                 break
@@ -1147,7 +1148,10 @@ def readInput(message, default=None, checkBatch=True, boolean=False):
         for item in conf.answers.split(','):
             question = item.split('=')[0].strip()
             answer = item.split('=')[1] if len(item.split('=')) > 1 else None
-            if answer and question.lower() in message.lower():
+            # 汉化兼容：原始英文提问已翻译为中文，这里把 --answers 的英文关键词
+            # 映射为对应中文子串，保证 --answers="quit=N,follow=N,..." 等用法不变
+            _zh = ANSWERS_KEYWORD_TRANSLATIONS.get(question.lower())
+            if answer and (question.lower() in message.lower() or (_zh and _zh in message)):
                 retVal = getUnicode(answer, UNICODE_ENCODING)
             elif answer is None and retVal:
                 retVal = "%s,%s" % (retVal, getUnicode(item, UNICODE_ENCODING))
@@ -1158,7 +1162,7 @@ def readInput(message, default=None, checkBatch=True, boolean=False):
     if retVal:
         dataToStdout("%s%s\n" % (message, retVal), forceOutput=not kb.wizardMode, bold=True)
 
-        debugMsg = "used the given answer"
+        debugMsg = "已使用所给的答案"
         logger.debug(debugMsg)
 
     if retVal is None:
@@ -1172,7 +1176,7 @@ def readInput(message, default=None, checkBatch=True, boolean=False):
 
             dataToStdout("%s%s\n" % (message, options), forceOutput=not kb.wizardMode, bold=True)
 
-            debugMsg = "used the default behavior, running in batch mode"
+            debugMsg = "已使用默认行为，以批处理模式运行"
             logger.debug(debugMsg)
 
             retVal = default
@@ -1644,9 +1648,9 @@ def parseTargetDirect():
         return
 
     if not details:
-        errMsg = "invalid target details, valid syntax is for instance "
+        errMsg = "目标信息无效，有效语法例如 "
         errMsg += "'mysql://USER:PASSWORD@DBMS_IP:DBMS_PORT/DATABASE_NAME' "
-        errMsg += "or 'access://DATABASE_FILEPATH'"
+        errMsg += "或 'access://DATABASE_FILEPATH'"
         raise SqlmapSyntaxException(errMsg)
 
     for dbmsName, data in DBMS_DICT.items():
@@ -1656,16 +1660,16 @@ def parseTargetDirect():
 
                 if dbmsName in (DBMS.ACCESS, DBMS.SQLITE, DBMS.FIREBIRD):
                     if remote:
-                        warnMsg = "direct connection over the network for "
-                        warnMsg += "%s DBMS is not supported" % dbmsName
+                        warnMsg = "通过网络直接连接以 "
+                        warnMsg += "不支持 %s 数据库" % dbmsName
                         logger.warning(warnMsg)
 
                         conf.hostname = "localhost"
                         conf.port = 0
                 elif not remote:
-                    errMsg = "missing remote connection details (e.g. "
+                    errMsg = "缺少远程连接详情（例如 "
                     errMsg += "'mysql://USER:PASSWORD@DBMS_IP:DBMS_PORT/DATABASE_NAME' "
-                    errMsg += "or 'access://DATABASE_FILEPATH')"
+                    errMsg += "或 'access://DATABASE_FILEPATH')"
                     raise SqlmapSyntaxException(errMsg)
 
                 if dbmsName in (DBMS.MSSQL, DBMS.SYBASE):
@@ -1673,9 +1677,9 @@ def parseTargetDirect():
                     pymssql = __import__("pymssql")
 
                     if not hasattr(pymssql, "__version__") or pymssql.__version__ < "1.0.2":
-                        errMsg = "'%s' third-party library must be " % data[1]
-                        errMsg += "version >= 1.0.2 to work properly. "
-                        errMsg += "Download from '%s'" % data[2]
+                        errMsg = "第三方库 '%s' 必须 " % data[1]
+                        errMsg += "版本 >= 1.0.2 才能正常工作。 "
+                        errMsg += "从 '%s' 下载" % data[2]
                         raise SqlmapMissingDependence(errMsg)
 
                 elif dbmsName == DBMS.MYSQL:
@@ -1700,11 +1704,11 @@ def parseTargetDirect():
                 if _sqlalchemy and data[3] and any(_ in _sqlalchemy.dialects.__all__ for _ in (data[3], data[3].split('+')[0])):
                     pass
                 else:
-                    errMsg = "sqlmap requires '%s' third-party library " % data[1]
-                    errMsg += "in order to directly connect to the DBMS "
-                    errMsg += "'%s'. You can download it from '%s'" % (dbmsName, data[2])
-                    errMsg += ". Alternative is to use a package 'python-sqlalchemy' "
-                    errMsg += "with support for dialect '%s' installed" % data[3]
+                    errMsg = "sqlmap 需要第三方库 '%s' " % data[1]
+                    errMsg += "以便直接连接到 DBMS "
+                    errMsg += "'%s'。你可以从 '%s' 下载" % (dbmsName, data[2])
+                    errMsg += "。另一种方法是使用 'python-sqlalchemy' 包 "
+                    errMsg += "已安装对方言 '%s' 的支持" % data[3]
                     raise SqlmapMissingDependence(errMsg)
 
 def parseTargetUrl():
@@ -1727,8 +1731,8 @@ def parseTargetUrl():
     originalUrl = conf.url
 
     if re.search(r"://\[.+\]", conf.url) and not socket.has_ipv6:
-        errMsg = "IPv6 communication is not supported "
-        errMsg += "on this platform"
+        errMsg = "不支持 IPv6 通信 "
+        errMsg += "在此平台上"
         raise SqlmapGenericException(errMsg)
 
     if not re.search(r"^(http|ws)s?://", conf.url, re.I):
@@ -1743,9 +1747,9 @@ def parseTargetUrl():
     try:
         urlSplit = _urllib.parse.urlsplit(conf.url)
     except ValueError as ex:
-        errMsg = "invalid URL '%s' has been given ('%s'). " % (conf.url, getSafeExString(ex))
-        errMsg += "Please be sure that you don't have any leftover characters (e.g. '[' or ']') "
-        errMsg += "in the hostname part"
+        errMsg = "给出了无效的 URL '%s' ('%s')。 " % (conf.url, getSafeExString(ex))
+        errMsg += "请确保没有任何残留字符 (例如 '[' 或 ']') "
+        errMsg += "在主机名部分"
         raise SqlmapGenericException(errMsg)
 
     hostnamePort = urlSplit.netloc.split(":") if not re.search(r"\[.+\]", urlSplit.netloc) else filterNone((re.search(r"\[.+\]", urlSplit.netloc).group(0), re.search(r"\](:(?P<port>\d+))?", urlSplit.netloc).group("port")))
@@ -1769,14 +1773,14 @@ def parseTargetUrl():
         invalid = False
 
     if any((invalid, re.search(r"\s", conf.hostname), '..' in conf.hostname, conf.hostname.startswith('.'), '\n' in originalUrl)):
-        errMsg = "invalid target URL ('%s')" % originalUrl
+        errMsg = "无效的目标 URL ('%s')" % originalUrl
         raise SqlmapSyntaxException(errMsg)
 
     if len(hostnamePort) == 2:
         try:
             conf.port = int(hostnamePort[1])
         except:
-            errMsg = "invalid target URL"
+            errMsg = "无效的目标 URL"
             raise SqlmapSyntaxException(errMsg)
     elif conf.scheme in ("https", "wss"):
         conf.port = 443
@@ -1784,7 +1788,7 @@ def parseTargetUrl():
         conf.port = 80
 
     if conf.port < 1 or conf.port > 65535:
-        errMsg = "invalid target URL port (%d)" % conf.port
+        errMsg = "无效的目标 URL 端口 (%d)" % conf.port
         raise SqlmapSyntaxException(errMsg)
 
     conf.url = getUnicode("%s://%s%s%s" % (conf.scheme, ("[%s]" % conf.hostname) if conf.ipv6 else conf.hostname, (":%d" % conf.port) if not (conf.port == 80 and conf.scheme == "http" or conf.port == 443 and conf.scheme == "https") else "", conf.path))
@@ -1797,13 +1801,13 @@ def parseTargetUrl():
             conf.parameters[PLACE.GET] = urldecode(urlSplit.query, spaceplus=not conf.base64Parameter) if urlSplit.query and urlencode(DEFAULT_GET_POST_DELIMITER, None) not in urlSplit.query else urlSplit.query
 
     if (intersect(REFERER_ALIASES, conf.testParameter, True) or conf.level >= 3) and not any(_[0].upper() == HTTP_HEADER.REFERER.upper() for _ in conf.httpHeaders):
-        debugMsg = "setting the HTTP Referer header to the target URL"
+        debugMsg = "正在将 HTTP Referer 头设为目标 URL"
         logger.debug(debugMsg)
         conf.httpHeaders = [_ for _ in conf.httpHeaders if _[0] != HTTP_HEADER.REFERER]
         conf.httpHeaders.append((HTTP_HEADER.REFERER, conf.url.replace(kb.customInjectionMark, "")))
 
     if (intersect(HOST_ALIASES, conf.testParameter, True) or conf.level >= 5) and not any(_[0].upper() == HTTP_HEADER.HOST.upper() for _ in conf.httpHeaders):
-        debugMsg = "setting the HTTP Host header to the target URL"
+        debugMsg = "正在将 HTTP Host 头设为目标 URL"
         logger.debug(debugMsg)
         conf.httpHeaders = [_ for _ in conf.httpHeaders if _[0] != HTTP_HEADER.HOST]
         conf.httpHeaders.append((HTTP_HEADER.HOST, getHostHeader(conf.url)))
@@ -1843,8 +1847,8 @@ def expandAsteriskForColumns(expression):
     match = re.search(r"(?i)\ASELECT(\s+TOP\s+[\d]+)?\s+\*\s+FROM\s+(([`'\"][^`'\"]+[`'\"]|[\w.]+)+)(\s|\Z)", expression)
 
     if match:
-        infoMsg = "you did not provide the fields in your query. "
-        infoMsg += "sqlmap will retrieve the column names itself"
+        infoMsg = "你没有在查询中提供字段。 "
+        infoMsg += "sqlmap 将自行获取列名"
         logger.info(infoMsg)
 
         _ = match.group(2).replace("..", '.').replace(".dbo.", '.')
@@ -1869,7 +1873,7 @@ def expandAsteriskForColumns(expression):
             columnsStr = ", ".join(column for column in columns)
             expression = expression.replace('*', columnsStr, 1)
 
-            infoMsg = "the query with expanded column name(s) is: "
+            infoMsg = "展开列名后的查询为: "
             infoMsg += "%s" % expression
             logger.info(infoMsg)
 
@@ -1920,7 +1924,7 @@ def parseUnionPage(page):
 
     if re.search(r"(?si)\A%s.*%s\Z" % (kb.chars.start, kb.chars.stop), page):
         if len(page) > LARGE_OUTPUT_THRESHOLD:
-            warnMsg = "large output detected. This might take a while"
+            warnMsg = "检测到大量输出。这可能需要一些时间"
             logger.warning(warnMsg)
 
         data = BigArray()
@@ -1989,8 +1993,8 @@ def getLocalIP():
         retVal, _ = s.getsockname()
         s.close()
     except:
-        debugMsg = "there was an error in opening socket "
-        debugMsg += "connection toward '%s'" % conf.hostname
+        debugMsg = "打开套接字时出错 "
+        debugMsg += "朝向 '%s' 的连接" % conf.hostname
         logger.debug(debugMsg)
 
     return retVal
@@ -2011,8 +2015,8 @@ def getRemoteIP():
     try:
         retVal = socket.gethostbyname(conf.hostname)
     except socket.gaierror:
-        errMsg = "address resolution problem "
-        errMsg += "occurred for hostname '%s'" % conf.hostname
+        errMsg = "地址解析问题 "
+        errMsg += "发生于主机名 '%s'" % conf.hostname
         singleTimeLogMessage(errMsg, logging.ERROR)
 
     return retVal
@@ -2209,8 +2213,8 @@ def safeStringFormat(format_, params):
                 match = re.search(r"(\A|[^A-Za-z0-9])(%s)([^A-Za-z0-9]|\Z)", retVal)
                 if match:
                     if count >= len(params):
-                        warnMsg = "wrong number of parameters during string formatting. "
-                        warnMsg += "Please report by e-mail content \"%r | %r | %r\" to '%s'" % (format_, params, retVal, DEV_EMAIL_ADDRESS)
+                        warnMsg = "字符串格式化时参数数量错误。 "
+                        warnMsg += "请通过电子邮件将内容 \"%r | %r | %r\" 报告至 '%s'" % (format_, params, retVal, DEV_EMAIL_ADDRESS)
                         raise SqlmapValueException(warnMsg)
                     else:
                         try:
@@ -2268,13 +2272,13 @@ def showStaticWords(firstPage, secondPage, minLength=3):
     ['this']
     """
 
-    infoMsg = "finding static words in longest matching part of dynamic page content"
+    infoMsg = "正在动态页面内容的最长匹配部分中查找静态词"
     logger.info(infoMsg)
 
     firstPage = getFilteredPageContent(firstPage)
     secondPage = getFilteredPageContent(secondPage)
 
-    infoMsg = "static words: "
+    infoMsg = "静态词: "
 
     if firstPage and secondPage:
         match = SequenceMatcher(None, firstPage, secondPage).find_longest_match(0, len(firstPage), 0, len(secondPage))
@@ -2417,9 +2421,9 @@ def parseXmlFile(xmlFile, handler):
         with contextlib.closing(io.StringIO(readCachedFileContent(xmlFile))) as stream:
             parse(stream, handler)
     except (SAXParseException, UnicodeError) as ex:
-        errMsg = "something appears to be wrong with "
-        errMsg += "the file '%s' ('%s'). Please make " % (xmlFile, getSafeExString(ex))
-        errMsg += "sure that you haven't made any changes to it"
+        errMsg = "似乎出现了问题，关于 "
+        errMsg += "文件 '%s' ('%s')。请确保 " % (xmlFile, getSafeExString(ex))
+        errMsg += "确保你没有对其做任何更改"
         raise SqlmapInstallationException(errMsg)
 
 def getSQLSnippet(dbms, sfile, **variables):
@@ -2454,14 +2458,14 @@ def getSQLSnippet(dbms, sfile, **variables):
     variables = re.findall(r"(?<!\bLIKE ')%(\w+)%", retVal, re.I)
 
     if variables:
-        errMsg = "unresolved variable%s '%s' in SQL file '%s'" % ("s" if len(variables) > 1 else "", ", ".join(variables), sfile)
+        errMsg = "未解析的变量%s '%s'，位于 SQL 文件 '%s' 中" % ("s" if len(variables) > 1 else "", ", ".join(variables), sfile)
         logger.error(errMsg)
 
-        msg = "do you want to provide the substitution values? [y/N] "
+        msg = "你想提供替换值吗？[y/N] "
 
         if readInput(msg, default='N', boolean=True):
             for var in variables:
-                msg = "insert value for variable '%s': " % var
+                msg = "请为变量 '%s' 输入值: " % var
                 val = readInput(msg, default="")
                 retVal = retVal.replace(r"%%%s%%" % var, val)
 
@@ -2483,8 +2487,8 @@ def readCachedFileContent(filename, mode="rb"):
                     with openFile(filename, mode) as f:
                         kb.cache.content[filename] = f.read()
                 except (IOError, OSError, MemoryError) as ex:
-                    errMsg = "something went wrong while trying "
-                    errMsg += "to read the content of file '%s' ('%s')" % (filename, getSafeExString(ex))
+                    errMsg = "尝试时出错 "
+                    errMsg += "以读取文件 '%s' 的内容 ('%s')" % (filename, getSafeExString(ex))
                     raise SqlmapSystemException(errMsg)
 
     return kb.cache.content[filename]
@@ -2591,8 +2595,8 @@ def getFileItems(filename, commentPrefix='#', unicoded=True, lowercase=False, un
                     else:
                         retVal.append(line)
     except (IOError, OSError, MemoryError) as ex:
-        errMsg = "something went wrong while trying "
-        errMsg += "to read the content of file '%s' ('%s')" % (filename, getSafeExString(ex))
+        errMsg = "尝试时出错 "
+        errMsg += "以读取文件 '%s' 的内容 ('%s')" % (filename, getSafeExString(ex))
         raise SqlmapSystemException(errMsg)
 
     return retVal if not unique else list(retVal.keys())
@@ -2809,8 +2813,8 @@ def wasLastResponseDelayed():
 
     if deviation and not conf.direct and not conf.disableStats:
         if len(kb.responseTimes[kb.responseTimeMode]) < MIN_TIME_RESPONSES:
-            warnMsg = "time-based standard deviation method used on a model "
-            warnMsg += "with less than %d response times" % MIN_TIME_RESPONSES
+            warnMsg = "基于时间标准差的方法用于模型 "
+            warnMsg += "响应次数少于 %d " % MIN_TIME_RESPONSES
             logger.warning(warnMsg)
 
         lowerStdLimit = average(kb.responseTimes[kb.responseTimeMode]) + TIME_STDEV_COEFF * deviation
@@ -2818,8 +2822,8 @@ def wasLastResponseDelayed():
 
         if not kb.testMode and retVal:
             if kb.adjustTimeDelay is None:
-                msg = "do you want sqlmap to try to optimize value(s) "
-                msg += "for DBMS delay responses (option '--time-sec')? [Y/n] "
+                msg = "你想让 sqlmap 尝试优化 "
+                msg += "DBMS 延迟响应的值吗（选项 '--time-sec'）？[Y/n] "
 
                 kb.adjustTimeDelay = ADJUST_TIME_DELAY.DISABLE if not readInput(msg, default='Y', boolean=True) else ADJUST_TIME_DELAY.YES
             if kb.adjustTimeDelay is ADJUST_TIME_DELAY.YES:
@@ -2845,8 +2849,8 @@ def adjustTimeDelay(lastQueryDuration, lowerStdLimit):
         if lastQueryDuration / (1.0 * conf.timeSec / candidate) > MIN_VALID_DELAYED_RESPONSE:  # Note: to prevent problems with fast responses for heavy-queries like RANDOMBLOB
             conf.timeSec = candidate
 
-            infoMsg = "adjusting time delay to "
-            infoMsg += "%d second%s due to good response times" % (conf.timeSec, 's' if conf.timeSec > 1 else '')
+            infoMsg = "正在将时间延迟调整为 "
+            infoMsg += "%d 秒%s（因响应时间良好）" % (conf.timeSec, 's' if conf.timeSec > 1 else '')
             logger.info(infoMsg)
 
 def getLastRequestHTTPError():
@@ -3004,9 +3008,9 @@ def urlencode(value, safe="%&=-_", convall=False, limit=False, spaceplus=False):
         value = re.sub(r"\b[$\w]+=", lambda match: match.group(0).replace('$', DOLLAR_MARKER), value)
 
         if Backend.isDbms(DBMS.MSSQL) and not kb.tamperFunctions and any(ord(_) > 255 for _ in value):
-            warnMsg = "if you experience problems with "
-            warnMsg += "non-ASCII identifier names "
-            warnMsg += "you are advised to rerun with '--tamper=charunicodeencode'"
+            warnMsg = "如果你遇到问题，关于 "
+            warnMsg += "非 ASCII 标识符名称 "
+            warnMsg += "建议你使用 '--tamper=charunicodeencode' 重新运行"
             singleTimeWarnMessage(warnMsg)
 
         if convall or safe is None:
@@ -3059,11 +3063,11 @@ def runningAsAdmin():
 
         isAdmin = isinstance(_, (float, six.integer_types)) and _ == 1
     else:
-        errMsg = "sqlmap is not able to check if you are running it "
-        errMsg += "as an administrator account on this platform. "
-        errMsg += "sqlmap will assume that you are an administrator "
-        errMsg += "which is mandatory for the requested takeover attack "
-        errMsg += "to work properly"
+        errMsg = "sqlmap 无法检查你是否正在运行它 "
+        errMsg += "作为此平台上的管理员账户。 "
+        errMsg += "sqlmap 将假定你是管理员 "
+        errMsg += "这对于所请求的接管攻击是必需的 "
+        errMsg += "以正常工作"
         logger.error(errMsg)
 
         isAdmin = True
@@ -3242,7 +3246,7 @@ def findDynamicContent(firstPage, secondPage):
     if not firstPage or not secondPage:
         return
 
-    infoMsg = "searching for dynamic content"
+    infoMsg = "正在搜索动态内容"
     singleTimeLogMessage(infoMsg)
 
     blocks = list(SequenceMatcher(None, firstPage, secondPage).get_matching_blocks())
@@ -3287,7 +3291,7 @@ def findDynamicContent(firstPage, secondPage):
             kb.dynamicMarkings.append((prefix if prefix else None, suffix if suffix else None))
 
     if len(kb.dynamicMarkings) > 0:
-        infoMsg = "dynamic content marked for removal (%d region%s)" % (len(kb.dynamicMarkings), 's' if len(kb.dynamicMarkings) > 1 else '')
+        infoMsg = "已标记需移除的动态内容 (%d 个区域%s)" % (len(kb.dynamicMarkings), 's' if len(kb.dynamicMarkings) > 1 else '')
         singleTimeLogMessage(infoMsg)
 
 def removeDynamicContent(page):
@@ -3561,7 +3565,7 @@ def setOptimize():
     conf.nullConnection = not any((conf.data, conf.textOnly, conf.titles, conf.string, conf.notString, conf.regexp, conf.tor))
 
     if not conf.nullConnection:
-        debugMsg = "turning off switch '--null-connection' used indirectly by switch '-o'"
+        debugMsg = "正在关闭由开关 '-o' 间接使用的开关 '--null-connection'"
         logger.debug(debugMsg)
 
 def saveConfig(conf, filename):
@@ -3612,8 +3616,8 @@ def saveConfig(conf, filename):
         try:
             config.write(f)
         except IOError as ex:
-            errMsg = "something went wrong while trying "
-            errMsg += "to write to the configuration file '%s' ('%s')" % (filename, getSafeExString(ex))
+            errMsg = "尝试时出错 "
+            errMsg += "以写入配置文件 '%s' ('%s')" % (filename, getSafeExString(ex))
             raise SqlmapSystemException(errMsg)
 
 def initTechnique(technique=None):
@@ -3634,20 +3638,20 @@ def initTechnique(technique=None):
             for key, value in kb.injection.conf.items():
                 if value and (not hasattr(conf, key) or (hasattr(conf, key) and not getattr(conf, key))):
                     setattr(conf, key, value)
-                    debugMsg = "resuming configuration option '%s' (%s)" % (key, ("'%s'" % value) if isinstance(value, six.string_types) else value)
+                    debugMsg = "正在恢复配置选项 '%s' (%s)" % (key, ("'%s'" % value) if isinstance(value, six.string_types) else value)
                     logger.debug(debugMsg)
 
                     if value and key == "optimize":
                         setOptimize()
         else:
-            warnMsg = "there is no injection data available for technique "
+            warnMsg = "该技术没有可用的注入数据 "
             warnMsg += "'%s'" % enumValueToNameLookup(PAYLOAD.TECHNIQUE, technique)
             logger.warning(warnMsg)
 
     except SqlmapDataException:
-        errMsg = "missing data in old session file(s). "
-        errMsg += "Please use '--flush-session' to deal "
-        errMsg += "with this error"
+        errMsg = "旧会话文件中缺少数据。 "
+        errMsg += "请使用 '--flush-session' 来处理 "
+        errMsg += "处理此错误"
         raise SqlmapNoneDataException(errMsg)
 
 def arrayizeValue(value):
@@ -3793,12 +3797,12 @@ def showHttpErrorCodes():
     """
 
     if kb.httpErrorCodes:
-        warnMsg = "HTTP error codes detected during run:\n"
+        warnMsg = "运行期间检测到的 HTTP 错误码:\n"
         warnMsg += ", ".join("%d (%s) - %d times" % (code, _http_client.responses[code] if code in _http_client.responses else '?', count) for code, count in kb.httpErrorCodes.items())
         logger.warning(warnMsg)
         if any((str(_).startswith('4') or str(_).startswith('5')) and _ != _http_client.INTERNAL_SERVER_ERROR and _ != kb.originalCode for _ in kb.httpErrorCodes):
-            msg = "too many 4xx and/or 5xx HTTP error codes "
-            msg += "could mean that some kind of protection is involved (e.g. WAF)"
+            msg = "4xx 和/或 5xx HTTP 错误代码过多 "
+            msg += "可能意味着涉及某种防护（例如 WAF）"
             logger.debug(msg)
 
 def openFile(filename, mode='r', encoding=UNICODE_ENCODING, errors="reversible", buffering=1):  # "buffering=1" means line buffered (Reference: http://stackoverflow.com/a/3168436)
@@ -3824,9 +3828,9 @@ def openFile(filename, mode='r', encoding=UNICODE_ENCODING, errors="reversible",
         try:
             return codecs.open(filename, mode, encoding, errors, buffering)
         except IOError:
-            errMsg = "there has been a file opening error for filename '%s'. " % filename
-            errMsg += "Please check %s permissions on a file " % ("write" if mode and ('w' in mode or 'a' in mode or '+' in mode) else "read")
-            errMsg += "and that it's not locked by another process"
+            errMsg = "打开文件名 '%s' 时发生错误。" % filename
+            errMsg += "请检查文件的 %s 权限 " % ("write" if mode and ('w' in mode or 'a' in mode or '+' in mode) else "read")
+            errMsg += "并且未被其他进程锁定"
             raise SqlmapSystemException(errMsg)
 
 def decodeIntToUnicode(value):
@@ -3889,25 +3893,25 @@ def unhandledExceptionMessage():
     True
     """
 
-    errMsg = "unhandled exception occurred in %s. It is recommended to retry your " % VERSION_STRING
-    errMsg += "run with the latest development version from official GitHub "
-    errMsg += "repository at '%s'. If the exception persists, please open a new issue " % GIT_PAGE
+    errMsg = "%s 中发生未处理的异常。建议你重试 " % VERSION_STRING
+    errMsg += "使用来自官方 GitHub 的最新开发版本运行 "
+    errMsg += "位于 '%s' 的仓库。如果异常持续存在，请开启一个新 issue " % GIT_PAGE
     errMsg += "at '%s' " % ISSUES_PAGE
-    errMsg += "with the following text and any other information required to "
-    errMsg += "reproduce the bug. Developers will try to reproduce the bug, fix it accordingly "
-    errMsg += "and get back to you\n"
-    errMsg += "Running version: %s\n" % VERSION_STRING[VERSION_STRING.find('/') + 1:]
-    errMsg += "Python version: %s\n" % PYVERSION
-    errMsg += "Operating system: %s\n" % platform.platform()
-    errMsg += "Command line: %s\n" % re.sub(r".+?\bsqlmap\.py\b", "sqlmap.py", getUnicode(" ".join(sys.argv), encoding=getattr(sys.stdin, "encoding", None)))
-    errMsg += "Technique: %s\n" % (enumValueToNameLookup(PAYLOAD.TECHNIQUE, getTechnique()) if getTechnique() is not None else ("DIRECT" if conf.get("direct") else None))
-    errMsg += "Back-end DBMS:"
+    errMsg += "连同以下文本以及所需的任何其他信息以 "
+    errMsg += "重现该 bug。开发者将尝试重现该 bug，并相应修复 "
+    errMsg += "并给你答复\n"
+    errMsg += "运行版本: %s\n" % VERSION_STRING[VERSION_STRING.find('/') + 1:]
+    errMsg += "Python 版本: %s\n" % PYVERSION
+    errMsg += "操作系统: %s\n" % platform.platform()
+    errMsg += "命令行: %s\n" % re.sub(r".+?\bsqlmap\.py\b", "sqlmap.py", getUnicode(" ".join(sys.argv), encoding=getattr(sys.stdin, "encoding", None)))
+    errMsg += "技术: %s\n" % (enumValueToNameLookup(PAYLOAD.TECHNIQUE, getTechnique()) if getTechnique() is not None else ("DIRECT" if conf.get("direct") else None))
+    errMsg += "后端 DBMS: "
 
     if Backend.getDbms() is not None:
-        errMsg += " %s (fingerprinted)" % Backend.getDbms()
+        errMsg += " %s (已指纹识别)" % Backend.getDbms()
 
     if Backend.getIdentifiedDbms() is not None and (Backend.getDbms() is None or Backend.getIdentifiedDbms() != Backend.getDbms()):
-        errMsg += " %s (identified)" % Backend.getIdentifiedDbms()
+        errMsg += " %s (已识别)" % Backend.getIdentifiedDbms()
 
     if not errMsg.endswith(')'):
         errMsg += " None"
@@ -3939,15 +3943,15 @@ def fetchRandomAgent():
     """
 
     if not kb.userAgents:
-        debugMsg = "loading random HTTP User-Agent header(s) from "
-        debugMsg += "file '%s'" % paths.USER_AGENTS
+        debugMsg = "正在加载随机 HTTP User-Agent 头，来源 "
+        debugMsg += "文件 '%s'" % paths.USER_AGENTS
         logger.debug(debugMsg)
 
         try:
             kb.userAgents = getFileItems(paths.USER_AGENTS)
         except IOError:
-            errMsg = "unable to read HTTP User-Agent header "
-            errMsg += "file '%s'" % paths.USER_AGENTS
+            errMsg = "无法读取 HTTP User-Agent 头 "
+            errMsg += "文件 '%s'" % paths.USER_AGENTS
             raise SqlmapSystemException(errMsg)
 
     return random.sample(kb.userAgents, 1)[0]
@@ -3976,9 +3980,9 @@ def createGithubIssue(errMsg, excMsg):
     if key in issues:
         return
 
-    msg = "\ndo you want to automatically create a new (anonymized) issue "
-    msg += "with the unhandled exception information at "
-    msg += "the official Github repository? [y/N] "
+    msg = "\n你想自动创建一个新的（匿名）issue 吗 "
+    msg += "包含未处理的异常信息，提交到 "
+    msg += "官方 Github 仓库？[y/N] "
     try:
         choice = readInput(msg, default='N', checkBatch=False, boolean=True)
     except:
@@ -3996,10 +4000,10 @@ def createGithubIssue(errMsg, excMsg):
             duplicate = _["total_count"] > 0
             closed = duplicate and _["items"][0]["state"] == "closed"
             if duplicate:
-                warnMsg = "issue seems to be already reported"
+                warnMsg = "该问题似乎已被报告"
                 if closed:
-                    warnMsg += " and resolved. Please update to the latest "
-                    warnMsg += "development version from official GitHub repository at '%s'" % GIT_PAGE
+                    warnMsg += " 并已修复。请更新到最新的 "
+                    warnMsg += "来自官方 GitHub 仓库 '%s' 的开发版本" % GIT_PAGE
                 logger.warning(warnMsg)
                 return
         except:
@@ -4017,7 +4021,7 @@ def createGithubIssue(errMsg, excMsg):
 
         issueUrl = re.search(r"https://github.com/sqlmapproject/sqlmap/issues/\d+", content or "")
         if issueUrl:
-            infoMsg = "created Github issue can been found at the address '%s'" % issueUrl.group(0)
+            infoMsg = "已创建的 Github issue 可在地址 '%s' 找到" % issueUrl.group(0)
             logger.info(infoMsg)
 
             try:
@@ -4026,11 +4030,11 @@ def createGithubIssue(errMsg, excMsg):
             except:
                 pass
         else:
-            warnMsg = "something went wrong while creating a Github issue"
+            warnMsg = "创建 Github issue 时出错"
             if _excMsg:
                 warnMsg += " ('%s')" % _excMsg
             if "Unauthorized" in warnMsg:
-                warnMsg += ". Please update to the latest revision"
+                warnMsg += "。请更新到最新修订版"
             logger.warning(warnMsg)
 
 def maskSensitiveData(msg):
@@ -4199,7 +4203,7 @@ def removeReflectiveValues(content, payload, suppressWarning=False):
                         kb.reflectiveMechanism = False
                         retVal = content
                         if not suppressWarning:
-                            debugMsg = "turning off reflection removal mechanism (because of timeouts)"
+                            debugMsg = "正在关闭反射移除机制（因为超时）"
                             logger.debug(debugMsg)
                     else:
                         retVal = _retVal[0]
@@ -4207,12 +4211,12 @@ def removeReflectiveValues(content, payload, suppressWarning=False):
                 if retVal != content:
                     kb.reflectiveCounters[REFLECTIVE_COUNTER.HIT] += 1
                     if not suppressWarning:
-                        warnMsg = "reflective value(s) found and filtering out"
+                        warnMsg = "发现反射值并正在过滤掉"
                         singleTimeWarnMessage(warnMsg)
 
                     if re.search(r"(?i)FRAME[^>]+src=[^>]*%s" % REFLECTED_VALUE_MARKER, retVal):
-                        warnMsg = "frames detected containing attacked parameter values. Please be sure to "
-                        warnMsg += "test those separately in case that attack on this page fails"
+                        warnMsg = "检测到包含被攻击参数值的框架。请务必 "
+                        warnMsg += "单独测试它们，以防对此页面的攻击失败"
                         singleTimeWarnMessage(warnMsg)
 
                 elif not kb.testMode and not kb.reflectiveCounters[REFLECTIVE_COUNTER.HIT]:
@@ -4220,13 +4224,13 @@ def removeReflectiveValues(content, payload, suppressWarning=False):
                     if kb.reflectiveCounters[REFLECTIVE_COUNTER.MISS] > REFLECTIVE_MISS_THRESHOLD:
                         kb.reflectiveMechanism = False
                         if not suppressWarning:
-                            debugMsg = "turning off reflection removal mechanism (for optimization purposes)"
+                            debugMsg = "正在关闭反射移除机制（出于优化目的）"
                             logger.debug(debugMsg)
 
     except (MemoryError, SystemError):
         kb.reflectiveMechanism = False
         if not suppressWarning:
-            debugMsg = "turning off reflection removal mechanism"
+            debugMsg = "正在关闭反射移除机制"
             logger.debug(debugMsg)
 
     return retVal
@@ -4414,7 +4418,7 @@ def expandMnemonics(mnemonics, parser, args):
                 break
 
         if pointer in (None, head):
-            errMsg = "mnemonic '%s' can't be resolved to any parameter name" % name
+            errMsg = "助记符 '%s' 无法解析为任何参数名" % name
             raise SqlmapSyntaxException(errMsg)
 
         elif len(pointer.current) > 1:
@@ -4427,23 +4431,23 @@ def expandMnemonics(mnemonics, parser, args):
                         options[opt] = option
 
             if not options:
-                warnMsg = "mnemonic '%s' can't be resolved" % name
+                warnMsg = "助记符 '%s' 无法解析" % name
                 logger.warning(warnMsg)
             elif name in options:
                 found = name
-                debugMsg = "mnemonic '%s' resolved to %s). " % (name, found)
+                debugMsg = "助记符 '%s' 已解析为 %s)。 " % (name, found)
                 logger.debug(debugMsg)
             else:
                 found = sorted(options.keys(), key=len)[0]
-                warnMsg = "detected ambiguity (mnemonic '%s' can be resolved to any of: %s). " % (name, ", ".join("'%s'" % key for key in options))
-                warnMsg += "Resolved to shortest of those ('%s')" % found
+                warnMsg = "检测到歧义（助记符 '%s' 可解析为以下任意一个: %s）。 " % (name, ", ".join("'%s'" % key for key in options))
+                warnMsg += "解析为其中最短的 ('%s')" % found
                 logger.warning(warnMsg)
 
             if found:
                 found = options[found]
         else:
             found = pointer.current[0]
-            debugMsg = "mnemonic '%s' resolved to %s). " % (name, found)
+            debugMsg = "助记符 '%s' 已解析为 %s)。 " % (name, found)
             logger.debug(debugMsg)
 
         if found:
@@ -4457,7 +4461,7 @@ def expandMnemonics(mnemonics, parser, args):
             elif not found.type:  # boolean
                 setattr(args, found.dest, True)
             else:
-                errMsg = "mnemonic '%s' requires value of type '%s'" % (name, found.type)
+                errMsg = "助记符 '%s' 需要类型为 '%s' 的值" % (name, found.type)
                 raise SqlmapSyntaxException(errMsg)
 
 def safeCSValue(value):
@@ -4669,7 +4673,7 @@ def findPageForms(content, url, raiseException=False, addToTargets=False):
             return self._url
 
     if not content:
-        errMsg = "can't parse forms as the page content appears to be blank"
+        errMsg = "无法解析表单，因为页面内容似乎为空"
         if raiseException:
             raise SqlmapGenericException(errMsg)
         else:
@@ -4691,7 +4695,7 @@ def findPageForms(content, url, raiseException=False, addToTargets=False):
                 try:
                     forms = ParseResponse(filtered, backwards_compat=False)
                 except:
-                    errMsg = "no success"
+                    errMsg = "未成功"
                     if raiseException:
                         raise SqlmapGenericException(errMsg)
                     else:
@@ -4717,8 +4721,8 @@ def findPageForms(content, url, raiseException=False, addToTargets=False):
 
             request = form.click()
         except (ValueError, TypeError) as ex:
-            errMsg = "there has been a problem while "
-            errMsg += "processing page forms ('%s')" % getSafeExString(ex)
+            errMsg = "出现问题，当 "
+            errMsg += "正在处理页面表单 ('%s')" % getSafeExString(ex)
             if raiseException:
                 raise SqlmapGenericException(errMsg)
             else:
@@ -4730,7 +4734,7 @@ def findPageForms(content, url, raiseException=False, addToTargets=False):
             data = urldecode(data, kb.pageEncoding, spaceplus=False)
 
             if not data and method and method.upper() == HTTPMETHOD.POST:
-                debugMsg = "invalid POST form with blank data detected"
+                debugMsg = "检测到数据为空的无效 POST 表单"
                 logger.debug(debugMsg)
                 continue
 
@@ -4770,7 +4774,7 @@ def findPageForms(content, url, raiseException=False, addToTargets=False):
         retVal.add((url, HTTPMETHOD.POST, data, conf.cookie, None))
 
     if not retVal and not conf.crawlDepth:
-        errMsg = "there were no forms found at the given target URL"
+        errMsg = "在所给目标 URL 处未找到表单"
         if raiseException:
             raise SqlmapGenericException(errMsg)
         else:
@@ -4835,14 +4839,14 @@ def checkOldOptions(args):
     for _ in args:
         _ = _.split('=')[0].strip()
         if _ in OBSOLETE_OPTIONS:
-            errMsg = "switch/option '%s' is obsolete" % _
+            errMsg = "开关/选项 '%s' 已废弃" % _
             if OBSOLETE_OPTIONS[_]:
-                errMsg += " (hint: %s)" % OBSOLETE_OPTIONS[_]
+                errMsg += " (提示: %s)" % OBSOLETE_OPTIONS[_]
             raise SqlmapSyntaxException(errMsg)
         elif _ in DEPRECATED_OPTIONS:
-            warnMsg = "switch/option '%s' is deprecated" % _
+            warnMsg = "开关/选项 '%s' 已弃用" % _
             if DEPRECATED_OPTIONS[_]:
-                warnMsg += " (hint: %s)" % DEPRECATED_OPTIONS[_]
+                warnMsg += " (提示: %s)" % DEPRECATED_OPTIONS[_]
             logger.warning(warnMsg)
 
 def checkSystemEncoding():
@@ -4854,13 +4858,13 @@ def checkSystemEncoding():
         try:
             codecs.lookup("cp720")
         except LookupError:
-            errMsg = "there is a known Python issue (#1616979) related "
-            errMsg += "to support for charset 'cp720'. Please visit "
+            errMsg = "存在一个相关的已知 Python 问题 (#1616979) "
+            errMsg += "以支持字符集 'cp720'。请访问 "
             errMsg += "'http://blog.oneortheother.info/tip/python-fix-cp720-encoding/index.html' "
-            errMsg += "and follow the instructions to be able to fix it"
+            errMsg += "并按照说明进行修复"
             logger.critical(errMsg)
 
-            warnMsg = "temporary switching to charset 'cp1256'"
+            warnMsg = "临时切换到字符集 'cp1256'"
             logger.warning(warnMsg)
 
             _reload_module(sys)
@@ -4879,7 +4883,7 @@ def evaluateCode(code, variables=None):
     except KeyboardInterrupt:
         raise
     except Exception as ex:
-        errMsg = "an error occurred while evaluating provided code ('%s') " % getSafeExString(ex)
+        errMsg = "对所提供的代码求值时发生错误 ('%s') " % getSafeExString(ex)
         raise SqlmapGenericException(errMsg)
 
 def serializeObject(object_):
@@ -4972,7 +4976,7 @@ def decodeDbmsHexValue(value, raw=False):
 
             if len(value) % 2 != 0:
                 retVal = (decodeHex(value[:-1]) + b'?') if len(value) > 1 else value
-                singleTimeWarnMessage("there was a problem decoding value '%s' from expected hexadecimal form" % value)
+                singleTimeWarnMessage("从预期的十六进制形式解码值 '%s' 时出现问题" % value)
             else:
                 retVal = decodeHex(value)
 
@@ -5001,7 +5005,7 @@ def decodeDbmsHexValue(value, raw=False):
     try:
         retVal = applyFunctionRecursively(value, _)
     except:
-        singleTimeWarnMessage("there was a problem decoding value '%s' from expected hexadecimal form" % value)
+        singleTimeWarnMessage("从预期的十六进制形式解码值 '%s' 时出现问题" % value)
 
     return retVal
 
@@ -5080,7 +5084,7 @@ def resetCookieJar(cookieJar):
     else:
         try:
             if not cookieJar.filename:
-                infoMsg = "loading cookies from '%s'" % conf.loadCookies
+                infoMsg = "正在从 '%s' 加载 cookies" % conf.loadCookies
                 logger.info(infoMsg)
 
                 content = readCachedFileContent(conf.loadCookies)
@@ -5104,18 +5108,18 @@ def resetCookieJar(cookieJar):
 
             for cookie in cookieJar:
                 if getattr(cookie, "expires", MAX_INT) < time.time():
-                    warnMsg = "cookie '%s' has expired" % cookie
+                    warnMsg = "cookie '%s' 已过期" % cookie
                     singleTimeWarnMessage(warnMsg)
 
             cookieJar.clear_expired_cookies()
 
             if not cookieJar._cookies:
-                errMsg = "no valid cookies found"
+                errMsg = "未找到有效的 cookies"
                 raise SqlmapGenericException(errMsg)
 
         except Exception as ex:
-            errMsg = "there was a problem loading "
-            errMsg += "cookies file ('%s')" % re.sub(r"(cookies) file '[^']+'", r"\g<1>", getSafeExString(ex))
+            errMsg = "加载时出现问题 "
+            errMsg += "cookies 文件 ('%s')" % re.sub(r"(cookies) file '[^']+'", r"\g<1>", getSafeExString(ex))
             raise SqlmapGenericException(errMsg)
 
 def decloakToTemp(filename):
@@ -5255,11 +5259,11 @@ def pollProcess(process, suppress_errors=False):
         if returncode is not None:
             if not suppress_errors:
                 if returncode == 0:
-                    dataToStdout(" done\n")
+                    dataToStdout(" 完成\n")
                 elif returncode < 0:
-                    dataToStdout(" process terminated by signal %d\n" % returncode)
+                    dataToStdout(" 进程被信号 %d 终止\n" % returncode)
                 elif returncode > 0:
-                    dataToStdout(" quit unexpectedly with return code %d\n" % returncode)
+                    dataToStdout(" 意外退出，返回码为 %d\n" % returncode)
 
             break
 
@@ -5291,13 +5295,13 @@ def parseRequestFile(reqFile, checkParams=True):
             cookie = extractRegexResult(r"COOKIE: (?P<result>.+?)\n", request, re.I)
 
             if not method or not url:
-                logger.debug("not a valid WebScarab log data")
+                logger.debug("不是有效的 WebScarab 日志数据")
                 continue
 
             if method.upper() == HTTPMETHOD.POST:
-                warnMsg = "POST requests from WebScarab logs aren't supported "
-                warnMsg += "as their body content is stored in separate files. "
-                warnMsg += "Nevertheless you can use -r to load them individually."
+                warnMsg = "不支持来自 WebScarab 日志的 POST 请求 "
+                warnMsg += "因为它们的正文内容存储在单独的文件中。 "
+                warnMsg += "不过你可以使用 -r 单独加载它们。"
                 logger.warning(warnMsg)
                 continue
 
@@ -5443,7 +5447,7 @@ def parseRequestFile(reqFile, checkParams=True):
                     port = port or "443"
 
                 if not host:
-                    errMsg = "invalid format of a request file"
+                    errMsg = "请求文件格式无效"
                     raise SqlmapSyntaxException(errMsg)
 
                 if not url.startswith("http"):
@@ -5457,12 +5461,12 @@ def parseRequestFile(reqFile, checkParams=True):
     content = readCachedFileContent(reqFile)
 
     if conf.scope:
-        logger.info("using regular expression '%s' for filtering targets" % conf.scope)
+        logger.info("正在使用正则表达式 '%s' 过滤目标" % conf.scope)
 
         try:
             re.compile(conf.scope)
         except Exception as ex:
-            errMsg = "invalid regular expression '%s' ('%s')" % (conf.scope, getSafeExString(ex))
+            errMsg = "无效的正则表达式 '%s' ('%s')" % (conf.scope, getSafeExString(ex))
             raise SqlmapSyntaxException(errMsg)
 
     for target in _parseBurpLog(content):

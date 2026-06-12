@@ -35,7 +35,7 @@ def setDbms(dbms):
     if kb.resolutionDbms:
         hashDBWrite(HASHDB_KEYS.DBMS, kb.resolutionDbms)
 
-    logger.info("the back-end DBMS is %s" % Backend.getDbms())
+    logger.info("后端 DBMS 是 %s" % Backend.getDbms())
 
 def setOs():
     """
@@ -58,7 +58,7 @@ def setOs():
 
     if "type" in kb.bannerFp:
         Backend.setOs(Format.humanize(kb.bannerFp["type"]))
-        infoMsg = "the back-end DBMS operating system is %s" % Backend.getOs()
+        infoMsg = "后端 DBMS 操作系统是 %s" % Backend.getOs()
 
     if "distrib" in kb.bannerFp:
         kb.osVersion = Format.humanize(kb.bannerFp["distrib"])

@@ -90,26 +90,26 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.HSQLDB
+        infoMsg = "正在测试 %s" % DBMS.HSQLDB
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("CASEWHEN(1=1,1,0)=1")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.HSQLDB
+            infoMsg = "正在确认 %s" % DBMS.HSQLDB
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("LEAST(ROUNDMAGIC(PI()),3)=3")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.HSQLDB
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.HSQLDB
                 logger.warning(warnMsg)
 
                 return False
             else:
                 result = inject.checkBooleanExpression("ZERO() IS 0")   # Note: check for H2 DBMS (sharing majority of same functions)
                 if result:
-                    warnMsg = "the back-end DBMS is not %s" % DBMS.HSQLDB
+                    warnMsg = "后端 DBMS 不是 %s" % DBMS.HSQLDB
                     logger.warning(warnMsg)
 
                     return False
@@ -133,7 +133,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.HSQLDB
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.HSQLDB
             logger.warning(warnMsg)
 
             dbgMsg = "...or version is < 1.7.2"
@@ -142,12 +142,12 @@ class Fingerprint(GenericFingerprint):
             return False
 
     def getHostname(self):
-        warnMsg = "on HSQLDB it is not possible to enumerate the hostname"
+        warnMsg = "在 HSQLDB 上无法枚举主机名"
         logger.warning(warnMsg)
 
     def checkDbmsOs(self, detailed=False):
         if Backend.getOs():
-            infoMsg = "the back-end DBMS operating system is %s" % Backend.getOs()
+            infoMsg = "后端 DBMS 操作系统是 %s" % Backend.getOs()
             logger.info(infoMsg)
         else:
             self.userChooseDbmsOs()

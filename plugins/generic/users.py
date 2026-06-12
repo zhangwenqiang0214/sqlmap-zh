@@ -63,7 +63,7 @@ class Users(object):
         kb.data.cachedUsersRoles = {}
 
     def getCurrentUser(self):
-        infoMsg = "fetching current user"
+        infoMsg = "正在获取当前用户"
         logger.info(infoMsg)
 
         query = queries[Backend.getIdentifiedDbms()].current_user.query
@@ -74,7 +74,7 @@ class Users(object):
         return kb.data.currentUser
 
     def isDba(self, user=None):
-        infoMsg = "testing if current user is DBA"
+        infoMsg = "正在测试当前用户是否为 DBA"
         logger.info(infoMsg)
 
         query = None
@@ -97,7 +97,7 @@ class Users(object):
         return kb.data.isDba
 
     def getUsers(self):
-        infoMsg = "fetching database users"
+        infoMsg = "正在获取数据库用户"
         logger.info(infoMsg)
 
         rootQuery = queries[Backend.getIdentifiedDbms()].users
@@ -123,7 +123,7 @@ class Users(object):
                         kb.data.cachedUsers.append(value)
 
         if not kb.data.cachedUsers and isInferenceAvailable() and not conf.direct:
-            infoMsg = "fetching number of database users"
+            infoMsg = "正在获取数据库用户数量"
             logger.info(infoMsg)
 
             if Backend.isDbms(DBMS.MYSQL) and Backend.isFork(FORK.DRIZZLE):
@@ -138,7 +138,7 @@ class Users(object):
             if count == 0:
                 return kb.data.cachedUsers
             elif not isNumPosStrValue(count):
-                errMsg = "unable to retrieve the number of database users"
+                errMsg = "无法获取数据库用户的数量"
                 raise SqlmapNoneDataException(errMsg)
 
             plusOne = Backend.getIdentifiedDbms() in PLUS_ONE_DBMSES
@@ -160,18 +160,18 @@ class Users(object):
                     kb.data.cachedUsers.append(user)
 
         if not kb.data.cachedUsers:
-            errMsg = "unable to retrieve the database users"
+            errMsg = "无法获取数据库用户"
             logger.error(errMsg)
 
         return kb.data.cachedUsers
 
     def getPasswordHashes(self):
-        infoMsg = "fetching database users password hashes"
+        infoMsg = "正在获取数据库用户的口令哈希"
 
         rootQuery = queries[Backend.getIdentifiedDbms()].passwords
 
         if conf.user == CURRENT_USER:
-            infoMsg += " for current user"
+            infoMsg += " 针对当前用户"
             conf.user = self.getCurrentUser()
 
         logger.info(infoMsg)
@@ -279,8 +279,8 @@ class Users(object):
                     if Backend.getIdentifiedDbms() in (DBMS.INFORMIX, DBMS.VIRTUOSO):
                         count = 1
                     else:
-                        infoMsg = "fetching number of password hashes "
-                        infoMsg += "for user '%s'" % user
+                        infoMsg = "正在获取口令哈希数量 "
+                        infoMsg += "针对用户 '%s'" % user
                         logger.info(infoMsg)
 
                         if Backend.isDbms(DBMS.MSSQL) and Backend.isVersionWithin(("2005", "2008")):
@@ -299,12 +299,12 @@ class Users(object):
                                 count = inject.getValue(query.replace("authentication_string", "password"), union=False, error=False, expected=EXPECTED.INT, charsetType=CHARSET_TYPE.DIGITS)
 
                         if not isNumPosStrValue(count):
-                            warnMsg = "unable to retrieve the number of password "
-                            warnMsg += "hashes for user '%s'" % user
+                            warnMsg = "无法获取口令的数量 "
+                            warnMsg += "用户 '%s' 的哈希" % user
                             logger.warning(warnMsg)
                             continue
 
-                    infoMsg = "fetching password hashes for user '%s'" % user
+                    infoMsg = "正在获取用户 '%s' 的口令哈希" % user
                     logger.info(infoMsg)
 
                     passwords = []
@@ -343,15 +343,15 @@ class Users(object):
                     if passwords:
                         kb.data.cachedUsersPasswords[user] = passwords
                     else:
-                        warnMsg = "unable to retrieve the password "
-                        warnMsg += "hashes for user '%s'" % user
+                        warnMsg = "无法获取口令 "
+                        warnMsg += "用户 '%s' 的哈希" % user
                         logger.warning(warnMsg)
 
                     retrievedUsers.add(user)
 
         if not kb.data.cachedUsersPasswords:
-            errMsg = "unable to retrieve the password hashes for the "
-            errMsg += "database users"
+            errMsg = "无法获取口令哈希，针对 "
+            errMsg += "数据库用户"
             logger.error(errMsg)
         else:
             for user in kb.data.cachedUsersPasswords:
@@ -359,8 +359,8 @@ class Users(object):
 
             storeHashesToFile(kb.data.cachedUsersPasswords)
 
-            message = "do you want to perform a dictionary-based attack "
-            message += "against retrieved password hashes? [Y/n/q]"
+            message = "你想对获取到的口令哈希执行 "
+            message += "基于字典的攻击吗？[Y/n/q]"
             choice = readInput(message, default='Y').upper()
 
             if choice == 'N':
@@ -373,12 +373,12 @@ class Users(object):
         return kb.data.cachedUsersPasswords
 
     def getPrivileges(self, query2=False):
-        infoMsg = "fetching database users privileges"
+        infoMsg = "正在获取数据库用户的权限"
 
         rootQuery = queries[Backend.getIdentifiedDbms()].privileges
 
         if conf.user == CURRENT_USER:
-            infoMsg += " for current user"
+            infoMsg += " 针对当前用户"
             conf.user = self.getCurrentUser()
 
         logger.info(infoMsg)
@@ -425,7 +425,7 @@ class Users(object):
             values = inject.getValue(query, blind=False, time=False)
 
             if not values and Backend.isDbms(DBMS.ORACLE) and not query2:
-                infoMsg = "trying with table 'USER_SYS_PRIVS'"
+                infoMsg = "正在尝试表 'USER_SYS_PRIVS'"
                 logger.info(infoMsg)
 
                 return self.getPrivileges(query2=True)
@@ -523,8 +523,8 @@ class Users(object):
                 if Backend.isDbms(DBMS.INFORMIX):
                     count = 1
                 else:
-                    infoMsg = "fetching number of privileges "
-                    infoMsg += "for user '%s'" % outuser
+                    infoMsg = "正在获取权限数量 "
+                    infoMsg += "针对用户 '%s'" % outuser
                     logger.info(infoMsg)
 
                     if Backend.isDbms(DBMS.MYSQL) and not kb.data.has_information_schema:
@@ -540,17 +540,17 @@ class Users(object):
 
                     if not isNumPosStrValue(count):
                         if not retrievedUsers and Backend.isDbms(DBMS.ORACLE) and not query2:
-                            infoMsg = "trying with table 'USER_SYS_PRIVS'"
+                            infoMsg = "正在尝试表 'USER_SYS_PRIVS'"
                             logger.info(infoMsg)
 
                             return self.getPrivileges(query2=True)
 
-                        warnMsg = "unable to retrieve the number of "
-                        warnMsg += "privileges for user '%s'" % outuser
+                        warnMsg = "无法获取数量，针对 "
+                        warnMsg += "用户 '%s' 的权限" % outuser
                         logger.warning(warnMsg)
                         continue
 
-                infoMsg = "fetching privileges for user '%s'" % outuser
+                infoMsg = "正在获取用户 '%s' 的权限" % outuser
                 logger.info(infoMsg)
 
                 privileges = set()
@@ -648,15 +648,15 @@ class Users(object):
                 if privileges:
                     kb.data.cachedUsersPrivileges[user] = list(privileges)
                 else:
-                    warnMsg = "unable to retrieve the privileges "
-                    warnMsg += "for user '%s'" % outuser
+                    warnMsg = "无法获取权限 "
+                    warnMsg += "针对用户 '%s'" % outuser
                     logger.warning(warnMsg)
 
                 retrievedUsers.add(user)
 
         if not kb.data.cachedUsersPrivileges:
-            errMsg = "unable to retrieve the privileges "
-            errMsg += "for the database users"
+            errMsg = "无法获取权限 "
+            errMsg += "针对数据库用户"
             raise SqlmapNoneDataException(errMsg)
 
         for user, privileges in kb.data.cachedUsersPrivileges.items():
@@ -666,8 +666,8 @@ class Users(object):
         return (kb.data.cachedUsersPrivileges, areAdmins)
 
     def getRoles(self, query2=False):
-        warnMsg = "on %s the concept of roles does not " % Backend.getIdentifiedDbms()
-        warnMsg += "exist. sqlmap will enumerate privileges instead"
+        warnMsg = "在 %s 上角色的概念不 " % Backend.getIdentifiedDbms()
+        warnMsg += "存在。sqlmap 将改为枚举权限"
         logger.warning(warnMsg)
 
         return self.getPrivileges(query2)

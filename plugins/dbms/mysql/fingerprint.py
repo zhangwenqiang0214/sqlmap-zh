@@ -30,13 +30,13 @@ class Fingerprint(GenericFingerprint):
         GenericFingerprint.__init__(self, DBMS.MYSQL)
 
     def _commentCheck(self):
-        infoMsg = "executing %s comment injection fingerprint" % DBMS.MYSQL
+        infoMsg = "正在执行 %s 注释注入指纹识别" % DBMS.MYSQL
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("[RANDNUM]=[RANDNUM]/* NoValue */")
 
         if not result:
-            warnMsg = "unable to perform %s comment injection" % DBMS.MYSQL
+            warnMsg = "无法执行 %s 注释注入" % DBMS.MYSQL
             logger.warning(warnMsg)
 
             return None
@@ -179,13 +179,13 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.MYSQL
+        infoMsg = "正在测试 %s" % DBMS.MYSQL
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("QUARTER(NULL XOR NULL) IS NULL")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.MYSQL
+            infoMsg = "正在确认 %s" % DBMS.MYSQL
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("SESSION_USER() LIKE USER()")
@@ -198,7 +198,7 @@ class Fingerprint(GenericFingerprint):
                     hashDBWrite(HASHDB_KEYS.DBMS_FORK, FORK.MEMSQL)
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.MYSQL
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.MYSQL
                 logger.warning(warnMsg)
 
                 return False
@@ -229,7 +229,7 @@ class Fingerprint(GenericFingerprint):
                 if not conf.extensiveFp:
                     return True
 
-                infoMsg = "actively fingerprinting %s" % DBMS.MYSQL
+                infoMsg = "正在主动对 %s 进行指纹识别" % DBMS.MYSQL
                 logger.info(infoMsg)
 
                 # Check if it is MySQL >= 5.7
@@ -309,7 +309,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.MYSQL
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.MYSQL
             logger.warning(warnMsg)
 
             return False
@@ -318,7 +318,7 @@ class Fingerprint(GenericFingerprint):
         if Backend.getOs():
             return
 
-        infoMsg = "fingerprinting the back-end DBMS operating system"
+        infoMsg = "正在对后端 DBMS 操作系统进行指纹识别"
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("'W'=UPPER(MID(@@version_compile_os,1,1))")
@@ -329,7 +329,7 @@ class Fingerprint(GenericFingerprint):
             Backend.setOs(OS.LINUX)
 
         if Backend.getOs():
-            infoMsg = "the back-end DBMS operating system is %s" % Backend.getOs()
+            infoMsg = "后端 DBMS 操作系统是 %s" % Backend.getOs()
             logger.info(infoMsg)
         else:
             self.userChooseDbmsOs()

@@ -48,7 +48,7 @@ from lib.request import inject
 def _addPageTextWords():
     wordsList = []
 
-    infoMsg = "adding words used on web page to the check list"
+    infoMsg = "正在将网页上使用的词加入检查列表"
     logger.info(infoMsg)
     pageWords = getPageWordSet(kb.originalPage)
 
@@ -63,11 +63,11 @@ def _addPageTextWords():
 @stackedmethod
 def tableExists(tableFile, regex=None):
     if kb.choices.tableExists is None and not any(_ for _ in kb.injection.data if _ not in (PAYLOAD.TECHNIQUE.TIME, PAYLOAD.TECHNIQUE.STACKED)) and not conf.direct:
-        warnMsg = "it's not recommended to use '%s' and/or '%s' " % (PAYLOAD.SQLINJECTION[PAYLOAD.TECHNIQUE.TIME], PAYLOAD.SQLINJECTION[PAYLOAD.TECHNIQUE.STACKED])
-        warnMsg += "for common table existence check"
+        warnMsg = "不建议使用 '%s' 和/或 '%s' " % (PAYLOAD.SQLINJECTION[PAYLOAD.TECHNIQUE.TIME], PAYLOAD.SQLINJECTION[PAYLOAD.TECHNIQUE.STACKED])
+        warnMsg += "用于常见表存在性检查"
         logger.warning(warnMsg)
 
-        message = "are you sure you want to continue? [y/N] "
+        message = "你确定要继续吗？[y/N] "
         kb.choices.tableExists = readInput(message, default='N', boolean=True)
 
         if not kb.choices.tableExists:
@@ -76,9 +76,9 @@ def tableExists(tableFile, regex=None):
     result = inject.checkBooleanExpression("%s" % safeStringFormat(BRUTE_TABLE_EXISTS_TEMPLATE, (randomInt(1), randomStr())))
 
     if result:
-        errMsg = "can't use table existence check because of detected invalid results "
-        errMsg += "(most likely caused by inability of the used injection "
-        errMsg += "to distinguish erroneous results)"
+        errMsg = "由于检测到无效结果，无法使用表存在性检查 "
+        errMsg += "(很可能是由于所用注入 "
+        errMsg += "以区分错误结果)"
         raise SqlmapDataException(errMsg)
 
     pushValue(conf.db)
@@ -86,16 +86,16 @@ def tableExists(tableFile, regex=None):
     if conf.db and Backend.getIdentifiedDbms() in UPPER_CASE_DBMSES:
         conf.db = conf.db.upper()
 
-    message = "which common tables (wordlist) file do you want to use?\n"
-    message += "[1] default '%s' (press Enter)\n" % tableFile
-    message += "[2] custom"
+    message = "你想使用哪个常见表（字典）文件？\n"
+    message += "[1] 默认 '%s'（按回车）\n" % tableFile
+    message += "[2] 自定义"
     choice = readInput(message, default='1')
 
     if choice == '2':
-        message = "what's the custom common tables file location?\n"
+        message = "自定义常见表文件位置是哪里？\n"
         tableFile = readInput(message) or tableFile
 
-    infoMsg = "performing table existence using items from '%s'" % tableFile
+    infoMsg = "正在使用 '%s' 中的条目执行表存在性检查" % tableFile
     logger.info(infoMsg)
 
     tables = getFileItems(tableFile, lowercase=Backend.getIdentifiedDbms() in (DBMS.ACCESS,), unique=True)
@@ -104,7 +104,7 @@ def tableExists(tableFile, regex=None):
 
     for conf.db in (conf.db.split(',') if conf.db else [conf.db]):
         if conf.db and METADB_SUFFIX not in conf.db:
-            infoMsg = "checking database '%s'" % conf.db
+            infoMsg = "正在检查数据库 '%s'" % conf.db
             logger.info(infoMsg)
 
         threadData = getCurrentThreadData()
@@ -145,29 +145,29 @@ def tableExists(tableFile, regex=None):
 
                     if conf.verbose in (1, 2) and not conf.api:
                         clearConsoleLine(True)
-                        infoMsg = "[%s] [INFO] retrieved: %s\n" % (time.strftime("%X"), unsafeSQLIdentificatorNaming(table))
+                        infoMsg = "[%s] [INFO] 已获取: %s\n" % (time.strftime("%X"), unsafeSQLIdentificatorNaming(table))
                         dataToStdout(infoMsg, True)
 
                 if conf.verbose in (1, 2):
                     status = '%d/%d items (%d%%)' % (threadData.shared.count, threadData.shared.limit, round(100.0 * threadData.shared.count / threadData.shared.limit))
-                    dataToStdout("\r[%s] [INFO] tried %s" % (time.strftime("%X"), status), True)
+                    dataToStdout("[%s] [INFO] 已尝试 %s" % (time.strftime("%X"), status), True)
 
                 kb.locks.io.release()
 
         try:
             runThreads(conf.threads, tableExistsThread, threadChoice=True)
         except KeyboardInterrupt:
-            warnMsg = "user aborted during table existence "
-            warnMsg += "check. sqlmap will display partial output"
+            warnMsg = "用户在表存在性检查期间中止 "
+            warnMsg += "检查。sqlmap 将显示部分输出"
             logger.warning(warnMsg)
 
         clearConsoleLine(True)
         dataToStdout("\n")
 
         if not threadData.shared.files:
-            warnMsg = "no table(s) found"
+            warnMsg = "未找到表"
             if conf.db:
-                warnMsg += " for database '%s'" % conf.db
+                warnMsg += " 针对数据库 '%s'" % conf.db
             logger.warning(warnMsg)
         else:
             for item in threadData.shared.files:
@@ -187,18 +187,18 @@ def tableExists(tableFile, regex=None):
 
 def columnExists(columnFile, regex=None):
     if kb.choices.columnExists is None and not any(_ for _ in kb.injection.data if _ not in (PAYLOAD.TECHNIQUE.TIME, PAYLOAD.TECHNIQUE.STACKED)) and not conf.direct:
-        warnMsg = "it's not recommended to use '%s' and/or '%s' " % (PAYLOAD.SQLINJECTION[PAYLOAD.TECHNIQUE.TIME], PAYLOAD.SQLINJECTION[PAYLOAD.TECHNIQUE.STACKED])
-        warnMsg += "for common column existence check"
+        warnMsg = "不建议使用 '%s' 和/或 '%s' " % (PAYLOAD.SQLINJECTION[PAYLOAD.TECHNIQUE.TIME], PAYLOAD.SQLINJECTION[PAYLOAD.TECHNIQUE.STACKED])
+        warnMsg += "用于常见列存在性检查"
         logger.warning(warnMsg)
 
-        message = "are you sure you want to continue? [y/N] "
+        message = "你确定要继续吗？[y/N] "
         kb.choices.columnExists = readInput(message, default='N', boolean=True)
 
         if not kb.choices.columnExists:
             return None
 
     if not conf.tbl:
-        errMsg = "missing table parameter"
+        errMsg = "缺少表参数"
         raise SqlmapMissingMandatoryOptionException(errMsg)
 
     if conf.db and Backend.getIdentifiedDbms() in UPPER_CASE_DBMSES:
@@ -207,21 +207,21 @@ def columnExists(columnFile, regex=None):
     result = inject.checkBooleanExpression(safeStringFormat(BRUTE_COLUMN_EXISTS_TEMPLATE, (randomStr(), randomStr())))
 
     if result:
-        errMsg = "can't use column existence check because of detected invalid results "
-        errMsg += "(most likely caused by inability of the used injection "
-        errMsg += "to distinguish erroneous results)"
+        errMsg = "由于检测到无效结果，无法使用列存在性检查 "
+        errMsg += "(很可能是由于所用注入 "
+        errMsg += "以区分错误结果)"
         raise SqlmapDataException(errMsg)
 
-    message = "which common columns (wordlist) file do you want to use?\n"
-    message += "[1] default '%s' (press Enter)\n" % columnFile
-    message += "[2] custom"
+    message = "你想使用哪个常见列（字典）文件？\n"
+    message += "[1] 默认 '%s'（按回车）\n" % columnFile
+    message += "[2] 自定义"
     choice = readInput(message, default='1')
 
     if choice == '2':
-        message = "what's the custom common columns file location?\n"
+        message = "自定义常见列文件位置是哪里？\n"
         columnFile = readInput(message) or columnFile
 
-    infoMsg = "checking column existence using items from '%s'" % columnFile
+    infoMsg = "正在使用 '%s' 中的条目检查列是否存在" % columnFile
     logger.info(infoMsg)
 
     columns = getFileItems(columnFile, unique=True)
@@ -268,20 +268,20 @@ def columnExists(columnFile, regex=None):
 
                     if conf.verbose in (1, 2) and not conf.api:
                         clearConsoleLine(True)
-                        infoMsg = "[%s] [INFO] retrieved: %s\n" % (time.strftime("%X"), unsafeSQLIdentificatorNaming(column))
+                        infoMsg = "[%s] [INFO] 已获取: %s\n" % (time.strftime("%X"), unsafeSQLIdentificatorNaming(column))
                         dataToStdout(infoMsg, True)
 
                 if conf.verbose in (1, 2):
                     status = "%d/%d items (%d%%)" % (threadData.shared.count, threadData.shared.limit, round(100.0 * threadData.shared.count / threadData.shared.limit))
-                    dataToStdout("\r[%s] [INFO] tried %s" % (time.strftime("%X"), status), True)
+                    dataToStdout("[%s] [INFO] 已尝试 %s" % (time.strftime("%X"), status), True)
 
                 kb.locks.io.release()
 
         try:
             runThreads(conf.threads, columnExistsThread, threadChoice=True)
         except KeyboardInterrupt:
-            warnMsg = "user aborted during column existence "
-            warnMsg += "check. sqlmap will display partial output"
+            warnMsg = "用户在列存在性检查期间中止 "
+            warnMsg += "检查。sqlmap 将显示部分输出"
             logger.warning(warnMsg)
         finally:
             kb.bruteMode = False
@@ -290,7 +290,7 @@ def columnExists(columnFile, regex=None):
         dataToStdout("\n")
 
         if not threadData.shared.files:
-            warnMsg = "no column(s) found"
+            warnMsg = "未找到列"
             logger.warning(warnMsg)
         else:
             columns = {}
@@ -324,16 +324,16 @@ def columnExists(columnFile, regex=None):
 def fileExists(pathFile):
     retVal = []
 
-    message = "which common files file do you want to use?\n"
-    message += "[1] default '%s' (press Enter)\n" % pathFile
-    message += "[2] custom"
+    message = "你想使用哪个常见文件清单文件？\n"
+    message += "[1] 默认 '%s'（按回车）\n" % pathFile
+    message += "[2] 自定义"
     choice = readInput(message, default='1')
 
     if choice == '2':
-        message = "what's the custom common files file location?\n"
+        message = "自定义常见文件清单文件位置是哪里？\n"
         pathFile = readInput(message) or pathFile
 
-    infoMsg = "checking files existence using items from '%s'" % pathFile
+    infoMsg = "正在使用 '%s' 中的条目检查文件是否存在" % pathFile
     logger.info(infoMsg)
 
     paths = getFileItems(pathFile, unique=True)
@@ -378,20 +378,20 @@ def fileExists(pathFile):
 
                 if not conf.api:
                     clearConsoleLine(True)
-                    infoMsg = "[%s] [INFO] retrieved: '%s'\n" % (time.strftime("%X"), path)
+                    infoMsg = "[%s] [INFO] 已获取: '%s'\n" % (time.strftime("%X"), path)
                     dataToStdout(infoMsg, True)
 
             if conf.verbose in (1, 2):
                 status = '%d/%d items (%d%%)' % (threadData.shared.count, threadData.shared.limit, round(100.0 * threadData.shared.count / threadData.shared.limit))
-                dataToStdout("\r[%s] [INFO] tried %s" % (time.strftime("%X"), status), True)
+                dataToStdout("[%s] [INFO] 已尝试 %s" % (time.strftime("%X"), status), True)
 
             kb.locks.io.release()
 
     try:
         runThreads(conf.threads, fileExistsThread, threadChoice=True)
     except KeyboardInterrupt:
-        warnMsg = "user aborted during file existence "
-        warnMsg += "check. sqlmap will display partial output"
+        warnMsg = "用户在文件存在性检查期间中止 "
+        warnMsg += "检查。sqlmap 将显示部分输出"
         logger.warning(warnMsg)
     finally:
         kb.bruteMode = False
@@ -400,7 +400,7 @@ def fileExists(pathFile):
     dataToStdout("\n")
 
     if not threadData.shared.files:
-        warnMsg = "no file(s) found"
+        warnMsg = "未找到文件"
         logger.warning(warnMsg)
     else:
         retVal = threadData.shared.files

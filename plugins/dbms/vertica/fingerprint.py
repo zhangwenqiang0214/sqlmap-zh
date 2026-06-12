@@ -65,20 +65,20 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.VERTICA
+        infoMsg = "正在测试 %s" % DBMS.VERTICA
         logger.info(infoMsg)
 
         # NOTE: Vertica works too without the CONVERT_TO()
         result = inject.checkBooleanExpression("BITSTRING_TO_BINARY(NULL) IS NULL")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.VERTICA
+            infoMsg = "正在确认 %s" % DBMS.VERTICA
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("HEX_TO_INTEGER(NULL) IS NULL")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.VERTICA
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.VERTICA
                 logger.warning(warnMsg)
 
                 return False
@@ -90,7 +90,7 @@ class Fingerprint(GenericFingerprint):
             if not conf.extensiveFp:
                 return True
 
-            infoMsg = "actively fingerprinting %s" % DBMS.VERTICA
+            infoMsg = "正在主动对 %s 进行指纹识别" % DBMS.VERTICA
             logger.info(infoMsg)
 
             if inject.checkBooleanExpression("CALENDAR_HIERARCHY_DAY(NULL) IS NULL"):
@@ -100,7 +100,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.VERTICA
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.VERTICA
             logger.warning(warnMsg)
 
             return False

@@ -63,19 +63,19 @@ class Fingerprint(GenericFingerprint):
             setDbms(DBMS.RAIMA)
             return True
 
-        infoMsg = "testing %s" % DBMS.RAIMA
+        infoMsg = "正在测试 %s" % DBMS.RAIMA
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("ROWNUMBER()=ROWNUMBER()")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.RAIMA
+            infoMsg = "正在确认 %s" % DBMS.RAIMA
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("INSSTR('[RANDSTR1]',0,0,'[RANDSTR2]') IS NOT NULL")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.RAIMA
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.RAIMA
                 logger.warning(warnMsg)
 
                 return False
@@ -84,7 +84,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.RAIMA
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.RAIMA
             logger.warning(warnMsg)
 
             return False

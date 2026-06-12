@@ -24,6 +24,6 @@ class HTTPRangeHandler(_urllib.request.BaseHandler):
 
     def http_error_416(self, req, fp, code, msg, hdrs):
         # HTTP's Range Not Satisfiable error
-        errMsg = "there was a problem while connecting "
-        errMsg += "target ('406 - Range Not Satisfiable')"
+        errMsg = "连接时出现问题 "
+        errMsg += "目标 ('406 - Range Not Satisfiable')"
         raise SqlmapConnectionException(errMsg)

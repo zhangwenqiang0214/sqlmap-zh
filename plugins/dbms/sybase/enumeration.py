@@ -34,7 +34,7 @@ from thirdparty.six.moves import zip as _zip
 
 class Enumeration(GenericEnumeration):
     def getUsers(self):
-        infoMsg = "fetching database users"
+        infoMsg = "正在获取数据库用户"
         logger.info(infoMsg)
 
         rootQuery = queries[DBMS.SYBASE].users
@@ -56,9 +56,9 @@ class Enumeration(GenericEnumeration):
         return kb.data.cachedUsers
 
     def getPrivileges(self, *args, **kwargs):
-        warnMsg = "on Sybase it is not possible to fetch "
-        warnMsg += "database users privileges, sqlmap will check whether "
-        warnMsg += "or not the database users are database administrators"
+        warnMsg = "在 Sybase 上无法获取 "
+        warnMsg += "数据库用户权限，sqlmap 将检查是否 "
+        warnMsg += "是否数据库用户为数据库管理员 "
         logger.warning(warnMsg)
 
         users = []
@@ -90,7 +90,7 @@ class Enumeration(GenericEnumeration):
         if len(kb.data.cachedDbs) > 0:
             return kb.data.cachedDbs
 
-        infoMsg = "fetching database names"
+        infoMsg = "正在获取数据库名"
         logger.info(infoMsg)
 
         rootQuery = queries[DBMS.SYBASE].dbs
@@ -132,7 +132,7 @@ class Enumeration(GenericEnumeration):
 
         dbs = [_ for _ in dbs if _]
 
-        infoMsg = "fetching tables for database"
+        infoMsg = "正在获取数据库的表"
         infoMsg += "%s: %s" % ("s" if len(dbs) > 1 else "", ", ".join(db if isinstance(db, six.string_types) else db[0] for db in sorted(dbs)))
         logger.info(infoMsg)
 
@@ -166,17 +166,17 @@ class Enumeration(GenericEnumeration):
 
         if conf.db is None or conf.db == CURRENT_DB:
             if conf.db is None:
-                warnMsg = "missing database parameter. sqlmap is going "
-                warnMsg += "to use the current database to enumerate "
-                warnMsg += "table(s) columns"
+                warnMsg = "缺少数据库参数。sqlmap 将 "
+                warnMsg += "使用当前数据库来枚举 "
+                warnMsg += "表的列"
                 logger.warning(warnMsg)
 
             conf.db = self.getCurrentDb()
 
         elif conf.db is not None:
             if ',' in conf.db:
-                errMsg = "only one database name is allowed when enumerating "
-                errMsg += "the tables' columns"
+                errMsg = "枚举时只允许一个数据库名 "
+                errMsg += "表的列"
                 raise SqlmapMissingMandatoryOptionException(errMsg)
 
         conf.db = safeSQLIdentificatorNaming(conf.db)
@@ -203,8 +203,8 @@ class Enumeration(GenericEnumeration):
                 if tblList and isListLike(tblList[0]):
                     tblList = tblList[0]
             else:
-                errMsg = "unable to retrieve the tables "
-                errMsg += "on database '%s'" % unsafeSQLIdentificatorNaming(conf.db)
+                errMsg = "无法获取表 "
+                errMsg += "于数据库 '%s'" % unsafeSQLIdentificatorNaming(conf.db)
                 raise SqlmapNoneDataException(errMsg)
 
         for tbl in tblList:
@@ -237,7 +237,7 @@ class Enumeration(GenericEnumeration):
 
                 return kb.data.cachedColumns
 
-            message = "do you want to use common column existence check? [y/N/q] "
+            message = "你想使用常见列存在性检查吗？[y/N/q] "
             choice = readInput(message, default='Y' if 'Y' in message else 'N').upper()
 
             if choice == 'N':
@@ -258,8 +258,8 @@ class Enumeration(GenericEnumeration):
             if conf.db is not None and len(kb.data.cachedColumns) > 0 \
                and conf.db in kb.data.cachedColumns and tbl in \
                kb.data.cachedColumns[conf.db]:
-                infoMsg = "fetched tables' columns on "
-                infoMsg += "database '%s'" % unsafeSQLIdentificatorNaming(conf.db)
+                infoMsg = "已获取表的列，位于 "
+                infoMsg += "数据库 '%s'" % unsafeSQLIdentificatorNaming(conf.db)
                 logger.info(infoMsg)
 
                 return {conf.db: kb.data.cachedColumns[conf.db]}
@@ -270,9 +270,9 @@ class Enumeration(GenericEnumeration):
                 kb.data.cachedColumns[safeSQLIdentificatorNaming(conf.db)] = table
                 continue
 
-            infoMsg = "fetching columns "
-            infoMsg += "for table '%s' " % unsafeSQLIdentificatorNaming(tbl)
-            infoMsg += "on database '%s'" % unsafeSQLIdentificatorNaming(conf.db)
+            infoMsg = "正在获取列 "
+            infoMsg += "针对表 '%s' " % unsafeSQLIdentificatorNaming(tbl)
+            infoMsg += "于数据库 '%s'" % unsafeSQLIdentificatorNaming(conf.db)
             logger.info(infoMsg)
 
             for blind in blinds:
@@ -294,33 +294,33 @@ class Enumeration(GenericEnumeration):
         return kb.data.cachedColumns
 
     def searchDb(self):
-        warnMsg = "on Sybase searching of databases is not implemented"
+        warnMsg = "在 Sybase 上未实现数据库搜索"
         logger.warning(warnMsg)
 
         return []
 
     def searchTable(self):
-        warnMsg = "on Sybase searching of tables is not implemented"
+        warnMsg = "在 Sybase 上未实现表搜索"
         logger.warning(warnMsg)
 
         return []
 
     def searchColumn(self):
-        warnMsg = "on Sybase searching of columns is not implemented"
+        warnMsg = "在 Sybase 上未实现列搜索"
         logger.warning(warnMsg)
 
         return []
 
     def search(self):
-        warnMsg = "on Sybase search option is not available"
+        warnMsg = "在 Sybase 上搜索选项不可用"
         logger.warning(warnMsg)
 
     def getHostname(self):
-        warnMsg = "on Sybase it is not possible to enumerate the hostname"
+        warnMsg = "在 Sybase 上无法枚举主机名"
         logger.warning(warnMsg)
 
     def getStatements(self):
-        warnMsg = "on Sybase it is not possible to enumerate the SQL statements"
+        warnMsg = "在 Sybase 上无法枚举 SQL 语句"
         logger.warning(warnMsg)
 
         return []

@@ -10,6 +10,6 @@ from plugins.generic.connector import Connector as GenericConnector
 
 class Connector(GenericConnector):
     def connect(self):
-        errMsg = "on H2 it is not (currently) possible to establish a "
-        errMsg += "direct connection"
+        errMsg = "在 H2 上（当前）无法建立 "
+        errMsg += "直接连接"
         raise SqlmapUnsupportedFeatureException(errMsg)

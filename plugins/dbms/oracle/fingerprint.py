@@ -86,7 +86,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.ORACLE
+        infoMsg = "正在测试 %s" % DBMS.ORACLE
         logger.info(infoMsg)
 
         # NOTE: SELECT LENGTH(SYSDATE)=LENGTH(SYSDATE) FROM DUAL does
@@ -97,7 +97,7 @@ class Fingerprint(GenericFingerprint):
             result = inject.checkBooleanExpression("LENGTH(SYSDATE)=LENGTH(SYSDATE)")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.ORACLE
+            infoMsg = "正在确认 %s" % DBMS.ORACLE
             logger.info(infoMsg)
 
             # NOTE: SELECT NVL(RAWTOHEX([RANDNUM1]),[RANDNUM1])=RAWTOHEX([RANDNUM1]) FROM DUAL does
@@ -108,7 +108,7 @@ class Fingerprint(GenericFingerprint):
                 result = inject.checkBooleanExpression("NVL(RAWTOHEX([RANDNUM1]),[RANDNUM1])=RAWTOHEX([RANDNUM1])")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.ORACLE
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.ORACLE
                 logger.warning(warnMsg)
 
                 return False
@@ -120,7 +120,7 @@ class Fingerprint(GenericFingerprint):
             if not conf.extensiveFp:
                 return True
 
-            infoMsg = "actively fingerprinting %s" % DBMS.ORACLE
+            infoMsg = "正在主动对 %s 进行指纹识别" % DBMS.ORACLE
             logger.info(infoMsg)
 
             # Reference: https://en.wikipedia.org/wiki/Oracle_Database
@@ -134,7 +134,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.ORACLE
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.ORACLE
             logger.warning(warnMsg)
 
             return False

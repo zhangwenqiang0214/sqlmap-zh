@@ -62,19 +62,19 @@ class Fingerprint(GenericFingerprint):
             setDbms(DBMS.FRONTBASE)
             return True
 
-        infoMsg = "testing %s" % DBMS.FRONTBASE
+        infoMsg = "正在测试 %s" % DBMS.FRONTBASE
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("(SELECT degradedTransactions FROM INFORMATION_SCHEMA.IO_STATISTICS)>=0")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.FRONTBASE
+            infoMsg = "正在确认 %s" % DBMS.FRONTBASE
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("(SELECT TOP (0,1) file_version FROM INFORMATION_SCHEMA.FRAGMENTATION)>=0")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.FRONTBASE
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.FRONTBASE
                 logger.warning(warnMsg)
 
                 return False
@@ -83,7 +83,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.FRONTBASE
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.FRONTBASE
             logger.warning(warnMsg)
 
             return False

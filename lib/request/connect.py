@@ -156,7 +156,7 @@ class Connect(object):
     def _getPageProxy(**kwargs):
         try:
             if (len(inspect.stack()) > sys.getrecursionlimit() // 2):   # Note: https://github.com/sqlmapproject/sqlmap/issues/4525
-                warnMsg = "unable to connect to the target URL"
+                warnMsg = "无法连接到目标 URL"
                 raise SqlmapConnectionException(warnMsg)
         except (TypeError, UnicodeError):
             pass
@@ -172,7 +172,7 @@ class Connect(object):
         threadData.retriesCount += 1
 
         if conf.proxyList and threadData.retriesCount >= conf.retries and not kb.locks.handlers.locked():
-            warnMsg = "changing proxy"
+            warnMsg = "正在更换代理"
             logger.warning(warnMsg)
 
             conf.proxy = None
@@ -183,43 +183,43 @@ class Connect(object):
         if kb.testMode and kb.previousMethod == PAYLOAD.METHOD.TIME:
             # timed based payloads can cause web server unresponsiveness
             # if the injectable piece of code is some kind of JOIN-like query
-            warnMsg = "most likely web server instance hasn't recovered yet "
-            warnMsg += "from previous timed based payload. If the problem "
-            warnMsg += "persists please wait for a few minutes and rerun "
-            warnMsg += "without flag 'T' in option '--technique' "
-            warnMsg += "(e.g. '--flush-session --technique=BEUS') or try to "
-            warnMsg += "lower the value of option '--time-sec' (e.g. '--time-sec=2')"
+            warnMsg = "很可能 Web 服务器实例尚未恢复 "
+            warnMsg += "来自之前基于时间的 payload。如果该问题 "
+            warnMsg += "持续存在，请等待几分钟后重新运行 "
+            warnMsg += "选项 '--technique' 中不带标志 'T' "
+            warnMsg += "(例如 '--flush-session --technique=BEUS')，或尝试 "
+            warnMsg += "降低选项 '--time-sec' 的值 (例如 '--time-sec=2')"
             singleTimeWarnMessage(warnMsg)
 
         elif kb.originalPage is None:
             if conf.tor:
-                warnMsg = "please make sure that you have "
-                warnMsg += "Tor installed and running so "
-                warnMsg += "you could successfully use "
-                warnMsg += "switch '--tor' "
+                warnMsg = "请确保你已 "
+                warnMsg += "Tor 已安装并运行，因此 "
+                warnMsg += "你可以成功使用 "
+                warnMsg += "开关 '--tor' "
                 if IS_WIN:
                     warnMsg += "(e.g. 'https://www.torproject.org/download/')"
                 else:
                     warnMsg += "(e.g. 'https://help.ubuntu.com/community/Tor')"
             else:
-                warnMsg = "if the problem persists please check that the provided "
-                warnMsg += "target URL is reachable"
+                warnMsg = "如果问题持续存在，请检查所提供的 "
+                warnMsg += "目标 URL 可达"
 
                 items = []
                 if not conf.randomAgent:
-                    items.append("switch '--random-agent'")
+                    items.append("开关 '--random-agent'")
                 if not any((conf.proxy, conf.proxyFile, conf.tor)):
-                    items.append("proxy switches ('--proxy', '--proxy-file'...)")
+                    items.append("代理开关 ('--proxy', '--proxy-file'...)")
                 if items:
-                    warnMsg += ". In case that it is, "
-                    warnMsg += "you can try to rerun with "
-                    warnMsg += " and/or ".join(items)
+                    warnMsg += "。如果确实如此，"
+                    warnMsg += "你可以尝试重新运行，配合 "
+                    warnMsg += " 和/或 ".join(items)
 
             singleTimeWarnMessage(warnMsg)
 
         elif conf.threads > 1:
-            warnMsg = "if the problem persists please try to lower "
-            warnMsg += "the number of used threads (option '--threads')"
+            warnMsg = "如果问题持续存在，请尝试降低 "
+            warnMsg += "所用线程的数量 (选项 '--threads')"
             singleTimeWarnMessage(warnMsg)
 
         kwargs['retrying'] = True
@@ -234,7 +234,7 @@ class Connect(object):
             if kb.pageCompress and headers and hasattr(headers, "getheader") and (headers.getheader(HTTP_HEADER.CONTENT_ENCODING, "").lower() in ("gzip", "deflate") or "text" not in headers.getheader(HTTP_HEADER.CONTENT_TYPE, "").lower()):
                 retVal = conn.read(MAX_CONNECTION_TOTAL_SIZE)
                 if len(retVal) == MAX_CONNECTION_TOTAL_SIZE:
-                    warnMsg = "large compressed response detected. Disabling compression"
+                    warnMsg = "检测到较大的压缩响应。正在禁用压缩"
                     singleTimeWarnMessage(warnMsg)
                     kb.pageCompress = False
                     raise SqlmapCompressionException
@@ -249,7 +249,7 @@ class Connect(object):
                             part = b""
 
                     if len(part) == MAX_CONNECTION_READ_SIZE:
-                        warnMsg = "large response detected. This could take a while"
+                        warnMsg = "检测到较大的响应。这可能需要一些时间"
                         singleTimeWarnMessage(warnMsg)
                         part = re.sub(getBytes(r"(?si)%s.+?%s" % (kb.chars.stop, kb.chars.start)), getBytes("%s%s%s" % (kb.chars.stop, LARGE_READ_TRIM_MARKER, kb.chars.start)), part)
                         retVal += part
@@ -258,7 +258,7 @@ class Connect(object):
                         break
 
                     if len(retVal) > MAX_CONNECTION_TOTAL_SIZE:
-                        warnMsg = "too large response detected. Automatically trimming it"
+                        warnMsg = "检测到过大的响应。正在自动截断它"
                         singleTimeWarnMessage(warnMsg)
                         break
 
@@ -314,7 +314,7 @@ class Connect(object):
                 if kb.requestCounter % conf.proxyFreq == 0:
                     conf.proxy = None
 
-                    warnMsg = "changing proxy"
+                    warnMsg = "正在更换代理"
                     logger.warning(warnMsg)
 
                     setHTTPHandlers()
@@ -333,7 +333,7 @@ class Connect(object):
         if conf.liveCookies:
             with kb.locks.liveCookies:
                 if not checkFile(conf.liveCookies, raiseOnError=False) or os.path.getsize(conf.liveCookies) == 0:
-                    warnMsg = "[%s] [WARNING] live cookies file '%s' is empty or non-existent. Waiting for timeout (%d seconds)" % (time.strftime("%X"), conf.liveCookies, LIVE_COOKIES_TIMEOUT)
+                    warnMsg = "[%s] [WARNING] 实时 cookies 文件 '%s' 为空或不存在。正在等待超时 (%d 秒)" % (time.strftime("%X"), conf.liveCookies, LIVE_COOKIES_TIMEOUT)
                     dataToStdout(warnMsg)
 
                     valid = False
@@ -348,7 +348,7 @@ class Connect(object):
                     dataToStdout("\n")
 
                     if not valid:
-                        errMsg = "problem occurred while loading cookies from file '%s'" % conf.liveCookies
+                        errMsg = "从文件 '%s' 加载 cookies 时发生问题" % conf.liveCookies
                         raise SqlmapValueException(errMsg)
 
                 cookie = openFile(conf.liveCookies).read().strip()
@@ -472,8 +472,8 @@ class Connect(object):
                 headers[HTTP_HEADER.CONTENT_TYPE] = POST_HINT_CONTENT_TYPES.get(kb.postHint, DEFAULT_CONTENT_TYPE if unArrayizeValue(conf.base64Parameter) != HTTPMETHOD.POST else PLAIN_TEXT_CONTENT_TYPE)
 
             if headers.get(HTTP_HEADER.CONTENT_TYPE) == POST_HINT_CONTENT_TYPES[POST_HINT.MULTIPART]:
-                warnMsg = "missing 'boundary parameter' in '%s' header. " % HTTP_HEADER.CONTENT_TYPE
-                warnMsg += "Will try to reconstruct"
+                warnMsg = "'%s' 头中缺少 'boundary 参数'。 " % HTTP_HEADER.CONTENT_TYPE
+                warnMsg += "将尝试重建"
                 singleTimeWarnMessage(warnMsg)
 
                 boundary = findMultipartPostBoundary(conf.data)
@@ -577,8 +577,8 @@ class Connect(object):
                     try:
                         function(req)
                     except Exception as ex:
-                        errMsg = "error occurred while running preprocess "
-                        errMsg += "function '%s' ('%s')" % (function.__name__, getSafeExString(ex))
+                        errMsg = "运行预处理 "
+                        errMsg += "函数 '%s' ('%s')" % (function.__name__, getSafeExString(ex))
                         raise SqlmapGenericException(errMsg)
                     else:
                         post, headers = req.data, req.headers
@@ -706,21 +706,21 @@ class Connect(object):
                 if extractRegexResult(META_REFRESH_REGEX, page):
                     refresh = extractRegexResult(META_REFRESH_REGEX, page)
 
-                    debugMsg = "got HTML meta refresh header"
+                    debugMsg = "收到 HTML meta refresh 头"
                     logger.debug(debugMsg)
 
                 if not refresh:
                     refresh = extractRegexResult(JAVASCRIPT_HREF_REGEX, page)
 
                     if refresh:
-                        debugMsg = "got Javascript redirect logic"
+                        debugMsg = "检测到 Javascript 重定向逻辑"
                         logger.debug(debugMsg)
 
                 if refresh:
                     if kb.alwaysRefresh is None:
-                        msg = "got a refresh intent "
-                        msg += "(redirect like response common to login pages) to '%s'. " % refresh
-                        msg += "Do you want to apply it from now on? [Y/n]"
+                        msg = "收到刷新意图 "
+                        msg += "（类似登录页常见的重定向响应）指向 '%s'。 " % refresh
+                        msg += "你想从现在起应用它吗？[Y/n]"
 
                         kb.alwaysRefresh = readInput(msg, default='Y', boolean=True)
 
@@ -748,12 +748,12 @@ class Connect(object):
                         conn.fp._sock.close()
                     conn.close()
                 except Exception as ex:
-                    warnMsg = "problem occurred during connection closing ('%s')" % getSafeExString(ex)
+                    warnMsg = "关闭连接期间发生问题 ('%s')" % getSafeExString(ex)
                     logger.warning(warnMsg)
 
         except SqlmapConnectionException as ex:
             if conf.proxyList and not kb.threadException:
-                warnMsg = "unable to connect to the target URL ('%s')" % getSafeExString(ex)
+                warnMsg = "无法连接到目标 URL ('%s')" % getSafeExString(ex)
                 logger.critical(warnMsg)
                 threadData.retriesCount = conf.retries
                 return Connect._retryProxy(**kwargs)
@@ -774,8 +774,8 @@ class Connect(object):
                 responseHeaders = patchHeaders(responseHeaders)
                 page = decodePage(page, responseHeaders.get(HTTP_HEADER.CONTENT_ENCODING), responseHeaders.get(HTTP_HEADER.CONTENT_TYPE), percentDecode=not crawling)
             except socket.timeout:
-                warnMsg = "connection timed out while trying "
-                warnMsg += "to get error page information (%d)" % ex.code
+                warnMsg = "尝试连接时超时 "
+                warnMsg += "以获取错误页面信息 (%d)" % ex.code
                 logger.warning(warnMsg)
                 return None, None, None
             except KeyboardInterrupt:
@@ -810,41 +810,41 @@ class Connect(object):
                 logger.log(CUSTOM_LOGGING.TRAFFIC_IN, responseMsg)
 
             if code in conf.abortCode:
-                errMsg = "aborting due to detected HTTP code '%d'" % code
+                errMsg = "由于检测到 HTTP 代码 '%d'，正在中止" % code
                 singleTimeLogMessage(errMsg, logging.CRITICAL)
                 raise SystemExit
 
             if ex.code not in (conf.ignoreCode or []):
                 if ex.code == _http_client.UNAUTHORIZED:
-                    errMsg = "not authorized, try to provide right HTTP "
-                    errMsg += "authentication type and valid credentials (%d). " % code
-                    errMsg += "If this is intended, try to rerun by providing "
-                    errMsg += "a valid value for option '--ignore-code'"
+                    errMsg = "未授权，请尝试提供正确的 HTTP "
+                    errMsg += "认证类型和有效凭据 (%d)。 " % code
+                    errMsg += "如果这是有意为之，请尝试通过提供 "
+                    errMsg += "选项 '--ignore-code' 的有效值"
                     raise SqlmapConnectionException(errMsg)
                 elif chunked and ex.code in (_http_client.METHOD_NOT_ALLOWED, _http_client.LENGTH_REQUIRED):
-                    warnMsg = "turning off HTTP chunked transfer encoding "
-                    warnMsg += "as it seems that the target site doesn't support it (%d)" % code
+                    warnMsg = "正在关闭 HTTP 分块传输编码 "
+                    warnMsg += "因为目标站点似乎不支持它 (%d)" % code
                     singleTimeWarnMessage(warnMsg)
                     conf.chunked = kwargs["chunked"] = False
                     return Connect.getPage(**kwargs)
                 elif ex.code == _http_client.REQUEST_URI_TOO_LONG:
-                    warnMsg = "request URI is marked as too long by the target. "
-                    warnMsg += "you are advised to try a switch '--no-cast' and/or '--no-escape'"
+                    warnMsg = "请求 URI 被目标标记为过长。 "
+                    warnMsg += "建议你尝试开关 '--no-cast' 和/或 '--no-escape'"
                     singleTimeWarnMessage(warnMsg)
                 elif ex.code == _http_client.NOT_FOUND:
                     if raise404:
-                        errMsg = "page not found (%d)" % code
+                        errMsg = "未找到页面 (%d)" % code
                         raise SqlmapConnectionException(errMsg)
                     else:
-                        debugMsg = "page not found (%d)" % code
+                        debugMsg = "未找到页面 (%d)" % code
                         singleTimeLogMessage(debugMsg, logging.DEBUG)
                 elif ex.code == _http_client.GATEWAY_TIMEOUT:
                     if ignoreTimeout:
                         return None if not conf.ignoreTimeouts else "", None, None
                     else:
-                        warnMsg = "unable to connect to the target URL (%d - %s)" % (ex.code, _http_client.responses[ex.code])
+                        warnMsg = "无法连接到目标 URL (%d - %s)" % (ex.code, _http_client.responses[ex.code])
                         if threadData.retriesCount < conf.retries and not kb.threadException:
-                            warnMsg += ". sqlmap is going to retry the request"
+                            warnMsg += "。sqlmap 将重试该请求"
                             logger.critical(warnMsg)
                             return Connect._retryProxy(**kwargs)
                         elif kb.testMode:
@@ -853,7 +853,7 @@ class Connect(object):
                         else:
                             raise SqlmapConnectionException(warnMsg)
                 else:
-                    debugMsg = "got HTTP error code: %d ('%s')" % (code, status)
+                    debugMsg = "收到 HTTP 错误代码: %d ('%s')" % (code, status)
                     logger.debug(debugMsg)
 
         except (_urllib.error.URLError, socket.error, socket.timeout, _http_client.HTTPException, struct.error, binascii.Error, ProxyError, SqlmapCompressionException, WebSocketException, TypeError, ValueError, OverflowError, AttributeError, OSError, AssertionError, KeyError):
@@ -875,54 +875,54 @@ class Connect(object):
                 else:
                     raise
             elif "no host given" in tbMsg:
-                warnMsg = "invalid URL address used (%s)" % repr(url)
+                warnMsg = "使用了无效的 URL 地址 (%s)" % repr(url)
                 raise SqlmapSyntaxException(warnMsg)
             elif any(_ in tbMsg for _ in ("forcibly closed", "Connection is already closed", "ConnectionAbortedError")):
-                warnMsg = "connection was forcibly closed by the target URL"
+                warnMsg = "连接被目标 URL 强制关闭"
             elif "timed out" in tbMsg:
                 if kb.testMode and kb.testType not in (None, PAYLOAD.TECHNIQUE.TIME, PAYLOAD.TECHNIQUE.STACKED):
-                    singleTimeWarnMessage("there is a possibility that the target (or WAF/IPS) is dropping 'suspicious' requests")
+                    singleTimeWarnMessage("目标（或 WAF/IPS）有可能正在丢弃 '可疑' 请求")
                     kb.droppingRequests = True
-                warnMsg = "connection timed out to the target URL"
+                warnMsg = "与目标 URL 的连接超时"
             elif "Connection reset" in tbMsg:
                 if not conf.disablePrecon:
-                    singleTimeWarnMessage("turning off pre-connect mechanism because of connection reset(s)")
+                    singleTimeWarnMessage("由于连接重置，正在关闭预连接机制")
                     conf.disablePrecon = True
 
                 if kb.testMode:
-                    singleTimeWarnMessage("there is a possibility that the target (or WAF/IPS) is resetting 'suspicious' requests")
+                    singleTimeWarnMessage("目标（或 WAF/IPS）有可能正在重置 '可疑' 请求")
                     kb.droppingRequests = True
-                warnMsg = "connection reset to the target URL"
+                warnMsg = "与目标 URL 的连接被重置"
             elif "URLError" in tbMsg or "error" in tbMsg:
-                warnMsg = "unable to connect to the target URL"
+                warnMsg = "无法连接到目标 URL"
                 match = re.search(r"Errno \d+\] ([^>\n]+)", tbMsg)
                 if match:
                     warnMsg += " ('%s')" % match.group(1).strip()
             elif "NTLM" in tbMsg:
-                warnMsg = "there has been a problem with NTLM authentication"
+                warnMsg = "NTLM 认证出现问题"
             elif "Invalid header name" in tbMsg:  # (e.g. PostgreSQL ::Text payload)
                 return None, None, None
             elif "BadStatusLine" in tbMsg:
-                warnMsg = "connection dropped or unknown HTTP "
-                warnMsg += "status code received"
+                warnMsg = "连接中断或未知的 HTTP "
+                warnMsg += "收到状态码"
                 if not conf.agent and not conf.randomAgent:
-                    warnMsg += ". Try to force the HTTP User-Agent "
-                    warnMsg += "header with option '--user-agent' or switch '--random-agent'"
+                    warnMsg += "。尝试强制指定 HTTP User-Agent "
+                    warnMsg += "使用选项 '--user-agent' 或开关 '--random-agent' 的头部"
             elif "IncompleteRead" in tbMsg:
-                warnMsg = "there was an incomplete read error while retrieving data "
-                warnMsg += "from the target URL"
+                warnMsg = "获取数据时出现读取不完整错误 "
+                warnMsg += "从目标 URL"
             elif "Handshake status" in tbMsg:
                 status = re.search(r"Handshake status ([\d]{3})", tbMsg)
                 errMsg = "websocket handshake status %s" % status.group(1) if status else "unknown"
                 raise SqlmapConnectionException(errMsg)
             elif "SqlmapCompressionException" in tbMsg:
-                warnMsg = "problems with response (de)compression"
+                warnMsg = "响应（解）压缩出现问题"
                 retrying = True
             else:
-                warnMsg = "unable to connect to the target URL"
+                warnMsg = "无法连接到目标 URL"
 
             if "BadStatusLine" not in tbMsg and any((conf.proxy, conf.tor)):
-                warnMsg += " or proxy"
+                warnMsg += " 或代理"
 
             if silent:
                 return None, None, None
@@ -931,8 +931,8 @@ class Connect(object):
                 kb.connErrorCounter += 1
 
                 if kb.connErrorCounter >= MAX_CONSECUTIVE_CONNECTION_ERRORS and kb.choices.connError is None:
-                    message = "there seems to be a continuous problem with connection to the target. "
-                    message += "Are you sure that you want to continue? [y/N] "
+                    message = "与目标的连接似乎持续存在问题。 "
+                    message += "你确定要继续吗？[y/N] "
 
                     kb.choices.connError = readInput(message, default='N', boolean=True)
 
@@ -945,9 +945,9 @@ class Connect(object):
             elif ignoreTimeout and any(_ in tbMsg for _ in ("timed out", "IncompleteRead", "Interrupted system call")):
                 return None if not conf.ignoreTimeouts else "", None, None
             elif threadData.retriesCount < conf.retries and not kb.threadException:
-                warnMsg += ". sqlmap is going to retry the request"
+                warnMsg += "。sqlmap 将重试该请求"
                 if not retrying:
-                    warnMsg += "(s)"
+                    warnMsg += ""
                     logger.critical(warnMsg)
                 else:
                     logger.debug(warnMsg)
@@ -963,8 +963,8 @@ class Connect(object):
                 try:
                     page, responseHeaders, code = function(page, responseHeaders, code)
                 except Exception as ex:
-                    errMsg = "error occurred while running postprocess "
-                    errMsg += "function '%s' ('%s')" % (function.__name__, getSafeExString(ex))
+                    errMsg = "运行后处理 "
+                    errMsg += "函数 '%s' ('%s')" % (function.__name__, getSafeExString(ex))
                     raise SqlmapGenericException(errMsg)
 
             if isinstance(page, six.binary_type):
@@ -975,7 +975,7 @@ class Connect(object):
 
             for _ in (getattr(conn, "redcode", None), code):
                 if _ is not None and _ in conf.abortCode:
-                    errMsg = "aborting due to detected HTTP code '%d'" % _
+                    errMsg = "由于检测到 HTTP 代码 '%d'，正在中止" % _
                     singleTimeLogMessage(errMsg, logging.CRITICAL)
                     raise SystemExit
 
@@ -988,7 +988,7 @@ class Connect(object):
         if not sys.version.startswith("3.11."):
             if conf.retryOn and re.search(conf.retryOn, page, re.I):
                 if threadData.retriesCount < conf.retries:
-                    warnMsg = "forced retry of the request because of undesired page content"
+                    warnMsg = "由于页面内容不符合预期，已强制重试请求"
                     logger.warning(warnMsg)
                     return Connect._retryProxy(**kwargs)
 
@@ -1087,13 +1087,13 @@ class Connect(object):
                     try:
                         payload = function(payload=payload, headers=auxHeaders, delimiter=delimiter, hints=hints)
                     except Exception as ex:
-                        errMsg = "error occurred while running tamper "
-                        errMsg += "function '%s' ('%s')" % (function.__name__, getSafeExString(ex))
+                        errMsg = "运行 tamper "
+                        errMsg += "函数 '%s' ('%s')" % (function.__name__, getSafeExString(ex))
                         raise SqlmapGenericException(errMsg)
 
                     if not isinstance(payload, six.string_types):
-                        errMsg = "tamper function '%s' returns " % function.__name__
-                        errMsg += "invalid payload type ('%s')" % type(payload)
+                        errMsg = "tamper 函数 '%s' 返回 " % function.__name__
+                        errMsg += "无效的 payload 类型 ('%s')" % type(payload)
                         raise SqlmapValueException(errMsg)
 
                 value = agent.replacePayload(value, payload)
@@ -1133,7 +1133,7 @@ class Connect(object):
 
                     if place == PLACE.COOKIE or place == PLACE.CUSTOM_HEADER and value.split(',')[0].upper() == HTTP_HEADER.COOKIE.upper():
                         if kb.choices.cookieEncode is None:
-                            msg = "do you want to URL encode cookie values (implementation specific)? %s" % ("[Y/n]" if not conf.url.endswith(".aspx") else "[y/N]")  # Reference: https://support.microsoft.com/en-us/kb/313282
+                            msg = "你想对 cookie 值进行 URL 编码吗（取决于具体实现）？%s" % ("[Y/n]" if not conf.url.endswith(".aspx") else "[y/N]")  # Reference: https://support.microsoft.com/en-us/kb/313282
                             kb.choices.cookieEncode = readInput(msg, default='Y' if not conf.url.endswith(".aspx") else 'N', boolean=True)
                         if not kb.choices.cookieEncode:
                             skip = True
@@ -1147,8 +1147,8 @@ class Connect(object):
 
             if conf.hpp:
                 if not any(conf.url.lower().endswith(_.lower()) for _ in (WEB_PLATFORM.ASP, WEB_PLATFORM.ASPX)):
-                    warnMsg = "HTTP parameter pollution should work only against "
-                    warnMsg += "ASP(.NET) targets"
+                    warnMsg = "HTTP 参数污染应仅适用于 "
+                    warnMsg += "ASP(.NET) 目标"
                     singleTimeWarnMessage(warnMsg)
                 if place in (PLACE.GET, PLACE.POST):
                     _ = re.escape(PAYLOAD_DELIMITER)
@@ -1171,8 +1171,8 @@ class Connect(object):
 
                         value = agent.replacePayload(value, payload)
                 else:
-                    warnMsg = "HTTP parameter pollution works only with regular "
-                    warnMsg += "GET and POST parameters"
+                    warnMsg = "HTTP 参数污染仅适用于常规 "
+                    warnMsg += "GET 和 POST 参数"
                     singleTimeWarnMessage(warnMsg)
 
         if place:
@@ -1239,8 +1239,8 @@ class Connect(object):
                     break
 
                 if attempt > 0:
-                    warnMsg = "unable to find anti-CSRF token '%s' at '%s'" % (conf.csrfToken._original, conf.csrfUrl or conf.url)
-                    warnMsg += ". sqlmap is going to retry the request"
+                    warnMsg = "无法找到 anti-CSRF 令牌 '%s'，于 '%s'" % (conf.csrfToken._original, conf.csrfUrl or conf.url)
+                    warnMsg += "。sqlmap 将重试该请求"
                     logger.warning(warnMsg)
 
                 page, headers, code = Connect.getPage(url=conf.csrfUrl or conf.url, post=conf.csrfData or (conf.data if conf.csrfUrl == conf.url else None), method=conf.csrfMethod or (conf.method if conf.csrfUrl == conf.url else None), cookie=conf.parameters.get(PLACE.COOKIE), direct=True, silent=True, ua=conf.parameters.get(PLACE.USER_AGENT), referer=conf.parameters.get(PLACE.REFERER), host=conf.parameters.get(PLACE.HOST))
@@ -1290,10 +1290,10 @@ class Connect(object):
                                 break
 
             if not token:
-                errMsg = "anti-CSRF token '%s' can't be found at '%s'" % (conf.csrfToken._original, conf.csrfUrl or conf.url)
+                errMsg = "anti-CSRF 令牌 '%s' 无法在 '%s' 处找到" % (conf.csrfToken._original, conf.csrfUrl or conf.url)
                 if not conf.csrfUrl:
-                    errMsg += ". You can try to rerun by providing "
-                    errMsg += "a valid value for option '--csrf-url'"
+                    errMsg += "。你可以尝试通过提供 "
+                    errMsg += "选项 '--csrf-url' 的有效值"
                 raise SqlmapTokenException(errMsg)
 
             if token:
@@ -1518,12 +1518,12 @@ class Connect(object):
                 kb.responseTimes.setdefault(kb.responseTimeMode, [])
 
                 if conf.tor:
-                    warnMsg = "it's highly recommended to avoid usage of switch '--tor' for "
-                    warnMsg += "time-based injections because of inherent high latency time"
+                    warnMsg = "强烈建议避免将开关 '--tor' 用于 "
+                    warnMsg += "基于时间的注入，因为其固有的高延迟时间"
                     singleTimeWarnMessage(warnMsg)
 
-                warnMsg = "[%s] [WARNING] %stime-based comparison requires " % (time.strftime("%X"), "(case) " if kb.responseTimeMode else "")
-                warnMsg += "%s statistical model, please wait" % ("larger" if len(kb.responseTimes) == 1 else "reset of")
+                warnMsg = "[%s] [WARNING] %s基于时间的比较需要 " % (time.strftime("%X"), "(case) " if kb.responseTimeMode else "")
+                warnMsg += "%s 统计模型，请稍候" % ("larger" if len(kb.responseTimes) == 1 else "reset of")
                 dataToStdout(warnMsg)
 
                 while len(kb.responseTimes[kb.responseTimeMode]) < MIN_TIME_RESPONSES:
@@ -1531,12 +1531,12 @@ class Connect(object):
                     Connect.queryPage(value=_, content=True, raise404=False)
                     dataToStdout('.')
 
-                dataToStdout(" (done)\n")
+                dataToStdout(" (完成)\n")
 
             elif not kb.testMode:
-                warnMsg = "it is very important to not stress the network connection "
-                warnMsg += "during usage of time-based payloads to prevent potential "
-                warnMsg += "disruptions "
+                warnMsg = "非常重要的一点是不要给网络连接造成压力 "
+                warnMsg += "在使用基于时间的 payload 期间，以防止潜在的 "
+                warnMsg += "中断 "
                 singleTimeWarnMessage(warnMsg)
 
             if not kb.laggingChecked:
@@ -1547,10 +1547,10 @@ class Connect(object):
                 if deviation is not None and deviation > WARN_TIME_STDEV:
                     kb.adjustTimeDelay = ADJUST_TIME_DELAY.DISABLE
 
-                    warnMsg = "considerable lagging has been detected "
-                    warnMsg += "in connection response(s). Please use as high "
-                    warnMsg += "value for option '--time-sec' as possible (e.g. "
-                    warnMsg += "10 or more)"
+                    warnMsg = "检测到明显的延迟 "
+                    warnMsg += "在连接响应中。请使用尽可能高的 "
+                    warnMsg += "选项 '--time-sec' 的值尽可能大 (例如 "
+                    warnMsg += "10 或更多)"
                     logger.critical(warnMsg)
 
         if (conf.safeFreq or 0) > 0:
@@ -1593,10 +1593,10 @@ class Connect(object):
                 page, headers, code = Connect.getPage(url=uri, get=get, post=post, method=method, cookie=cookie, ua=ua, referer=referer, host=host, silent=silent, auxHeaders=auxHeaders, response=response, raise404=raise404, ignoreTimeout=timeBasedCompare)
             except MemoryError:
                 page, headers, code = None, None, None
-                warnMsg = "site returned insanely large response"
+                warnMsg = "站点返回了异常大的响应"
                 if kb.testMode:
-                    warnMsg += " in testing phase. This is a common "
-                    warnMsg += "behavior in custom WAF/IPS solutions"
+                    warnMsg += " 处于测试阶段。这是一种常见的 "
+                    warnMsg += "自定义 WAF/IPS 方案中的行为"
                 singleTimeWarnMessage(warnMsg)
 
         if not ignoreSecondOrder:
@@ -1639,7 +1639,7 @@ class Connect(object):
         message = extractRegexResult(PERMISSION_DENIED_REGEX, page or "", re.I)
         if message:
             kb.permissionFlag = True
-            singleTimeWarnMessage("potential permission problems detected ('%s')" % message)
+            singleTimeWarnMessage("检测到可能的权限问题 ('%s')" % message)
 
         headers = patchHeaders(headers)
 

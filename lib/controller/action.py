@@ -35,20 +35,20 @@ def action():
     if not Backend.getDbms() or not conf.dbmsHandler:
         htmlParsed = Format.getErrorParsedDBMSes()
 
-        errMsg = "sqlmap was not able to fingerprint the "
-        errMsg += "back-end database management system"
+        errMsg = "sqlmap 无法进行指纹识别，关于 "
+        errMsg += "后端数据库管理系统"
 
         if htmlParsed:
-            errMsg += ", but from the HTML error page it was "
-            errMsg += "possible to determinate that the "
-            errMsg += "back-end DBMS is %s" % htmlParsed
+            errMsg += "，但从 HTML 错误页面中 "
+            errMsg += "能够确定 "
+            errMsg += "后端 DBMS 是 %s" % htmlParsed
 
         if htmlParsed and htmlParsed.lower() in SUPPORTED_DBMS:
-            errMsg += ". Do not specify the back-end DBMS manually, "
-            errMsg += "sqlmap will fingerprint the DBMS for you"
+            errMsg += "。请勿手动指定后端 DBMS，"
+            errMsg += "sqlmap 将为你对 DBMS 进行指纹识别"
         elif kb.nullConnection:
-            errMsg += ". You can try to rerun without using optimization "
-            errMsg += "switch '%s'" % ("-o" if conf.optimize else "--null-connection")
+            errMsg += "。你可以尝试在不使用优化 "
+            errMsg += "开关 '%s'" % ("-o" if conf.optimize else "--null-connection")
 
         raise SqlmapUnsupportedDBMSException(errMsg)
 

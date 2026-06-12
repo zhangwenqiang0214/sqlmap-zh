@@ -39,14 +39,14 @@ def update():
     success = False
 
     if TYPE == "pip":
-        infoMsg = "updating sqlmap to the latest stable version from the "
-        infoMsg += "PyPI repository"
+        infoMsg = "正在将 sqlmap 更新到最新稳定版本，来源 "
+        infoMsg += "PyPI 仓库"
         logger.info(infoMsg)
 
-        debugMsg = "sqlmap will try to update itself using 'pip' command"
+        debugMsg = "sqlmap 将尝试使用 'pip' 命令进行自我更新"
         logger.debug(debugMsg)
 
-        dataToStdout("\r[%s] [INFO] update in progress" % time.strftime("%X"))
+        dataToStdout("[%s] [INFO] 正在更新" % time.strftime("%X"))
 
         output = ""
         try:
@@ -61,27 +61,27 @@ def update():
             output = getText(output)
 
         if success:
-            logger.info("%s the latest revision '%s'" % ("already at" if "already up-to-date" in output else "updated to", extractRegexResult(r"\binstalled sqlmap-(?P<result>\d+\.\d+\.\d+)", output) or extractRegexResult(r"\((?P<result>\d+\.\d+\.\d+)\)", output)))
+            logger.info("%s 最新修订版 '%s'" % ("already at" if "already up-to-date" in output else "updated to", extractRegexResult(r"\binstalled sqlmap-(?P<result>\d+\.\d+\.\d+)", output) or extractRegexResult(r"\((?P<result>\d+\.\d+\.\d+)\)", output)))
         else:
-            logger.error("update could not be completed ('%s')" % re.sub(r"[^a-z0-9:/\\]+", " ", output).strip())
+            logger.error("更新无法完成 ('%s')" % re.sub(r"[^a-z0-9:/\\]+", " ", output).strip())
 
     elif not os.path.exists(os.path.join(paths.SQLMAP_ROOT_PATH, ".git")):
-        warnMsg = "not a git repository. It is recommended to clone the 'sqlmapproject/sqlmap' repository "
-        warnMsg += "from GitHub (e.g. 'git clone --depth 1 %s sqlmap')" % GIT_REPOSITORY
+        warnMsg = "不是 git 仓库。建议克隆 'sqlmapproject/sqlmap' 仓库 "
+        warnMsg += "从 GitHub (例如 'git clone --depth 1 %s sqlmap')" % GIT_REPOSITORY
         logger.warning(warnMsg)
 
         if VERSION == getLatestRevision():
-            logger.info("already at the latest revision '%s'" % (getRevisionNumber() or VERSION))
+            logger.info("已是最新修订版 '%s'" % (getRevisionNumber() or VERSION))
             return
 
-        message = "do you want to try to fetch the latest 'zipball' from repository and extract it (experimental) ? [y/N]"
+        message = "你想尝试从仓库获取最新的 'zipball' 并解压吗（实验性）？[y/N]"
         if readInput(message, default='N', boolean=True):
             directory = os.path.abspath(paths.SQLMAP_ROOT_PATH)
 
             try:
                 open(os.path.join(directory, "sqlmap.py"), "w+b")
             except Exception as ex:
-                errMsg = "unable to update content of directory '%s' ('%s')" % (directory, getSafeExString(ex))
+                errMsg = "无法更新目录 '%s' 的内容 ('%s')" % (directory, getSafeExString(ex))
                 logger.error(errMsg)
             else:
                 attrs = os.stat(os.path.join(directory, "sqlmap.py")).st_mode
@@ -96,7 +96,7 @@ def update():
                             pass
 
                 if glob.glob(os.path.join(directory, '*')):
-                    errMsg = "unable to clear the content of directory '%s'" % directory
+                    errMsg = "无法清除目录 '%s' 的内容" % directory
                     logger.error(errMsg)
                 else:
                     try:
@@ -112,28 +112,28 @@ def update():
                         if os.path.isfile(filepath):
                             with openFile(filepath, "rb") as f:
                                 version = re.search(r"(?m)^VERSION\s*=\s*['\"]([^'\"]+)", f.read()).group(1)
-                                logger.info("updated to the latest version '%s#dev'" % version)
+                                logger.info("已更新到最新版本 '%s#dev'" % version)
                                 success = True
                     except Exception as ex:
-                        logger.error("update could not be completed ('%s')" % getSafeExString(ex))
+                        logger.error("更新无法完成 ('%s')" % getSafeExString(ex))
                     else:
                         if not success:
-                            logger.error("update could not be completed")
+                            logger.error("更新无法完成")
                         else:
                             try:
                                 os.chmod(os.path.join(directory, "sqlmap.py"), attrs)
                             except OSError:
-                                logger.warning("could not set the file attributes of '%s'" % os.path.join(directory, "sqlmap.py"))
+                                logger.warning("无法设置 '%s' 的文件属性" % os.path.join(directory, "sqlmap.py"))
 
     else:
-        infoMsg = "updating sqlmap to the latest development revision from the "
-        infoMsg += "GitHub repository"
+        infoMsg = "正在将 sqlmap 更新到最新开发修订版，来源 "
+        infoMsg += "GitHub 仓库"
         logger.info(infoMsg)
 
-        debugMsg = "sqlmap will try to update itself using 'git' command"
+        debugMsg = "sqlmap 将尝试使用 'git' 命令进行自我更新"
         logger.debug(debugMsg)
 
-        dataToStdout("\r[%s] [INFO] update in progress" % time.strftime("%X"))
+        dataToStdout("[%s] [INFO] 正在更新" % time.strftime("%X"))
 
         output = ""
         try:
@@ -148,24 +148,24 @@ def update():
             output = getText(output)
 
         if success:
-            logger.info("%s the latest revision '%s'" % ("already at" if "Already" in output else "updated to", getRevisionNumber()))
+            logger.info("%s 最新修订版 '%s'" % ("already at" if "Already" in output else "updated to", getRevisionNumber()))
         else:
             if "Not a git repository" in output:
-                errMsg = "not a valid git repository. Please checkout the 'sqlmapproject/sqlmap' repository "
-                errMsg += "from GitHub (e.g. 'git clone --depth 1 %s sqlmap')" % GIT_REPOSITORY
+                errMsg = "不是有效的 git 仓库。请检出 'sqlmapproject/sqlmap' 仓库 "
+                errMsg += "从 GitHub (例如 'git clone --depth 1 %s sqlmap')" % GIT_REPOSITORY
                 logger.error(errMsg)
             else:
-                logger.error("update could not be completed ('%s')" % re.sub(r"\W+", " ", output).strip())
+                logger.error("更新无法完成 ('%s')" % re.sub(r"\W+", " ", output).strip())
 
     if not success:
         if IS_WIN:
-            infoMsg = "for Windows platform it's recommended "
-            infoMsg += "to use a GitHub for Windows client for updating "
-            infoMsg += "purposes (https://desktop.github.com/) or just "
-            infoMsg += "download the latest snapshot from "
+            infoMsg = "对于 Windows 平台，建议 "
+            infoMsg += "使用 GitHub for Windows 客户端进行更新 "
+            infoMsg += "用途 (https://desktop.github.com/)，或者只是 "
+            infoMsg += "下载最新快照，来源 "
             infoMsg += "https://github.com/sqlmapproject/sqlmap/downloads"
         else:
-            infoMsg = "for Linux platform it's recommended "
-            infoMsg += "to install a standard 'git' package (e.g.: 'apt install git')"
+            infoMsg = "对于 Linux 平台，建议 "
+            infoMsg += "安装标准的 'git' 包 (例如: 'apt install git')"
 
         logger.info(infoMsg)

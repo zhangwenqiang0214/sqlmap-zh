@@ -1,0 +1,785 @@
+[
+ {
+  "file": "sqlmap.py",
+  "lineno": 94,
+  "col": 13,
+  "end_lineno": 94,
+  "end_col": 27,
+  "raw": "\"user aborted\"",
+  "value": "user aborted"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 120,
+  "col": 17,
+  "end_lineno": 120,
+  "end_col": 73,
+  "raw": "\"your system does not properly handle non-ASCII paths. \"",
+  "value": "your system does not properly handle non-ASCII paths. "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 121,
+  "col": 18,
+  "end_lineno": 121,
+  "end_col": 76,
+  "raw": "\"Please move the sqlmap's directory to the other location\"",
+  "value": "Please move the sqlmap's directory to the other location"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 126,
+  "col": 17,
+  "end_lineno": 126,
+  "end_col": 65,
+  "raw": "\"your runtime environment (e.g. PYTHONPATH) is \"",
+  "value": "your runtime environment (e.g. PYTHONPATH) is "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 127,
+  "col": 18,
+  "end_lineno": 127,
+  "end_col": 70,
+  "raw": "\"broken. Please make sure that you are not running \"",
+  "value": "broken. Please make sure that you are not running "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 128,
+  "col": 18,
+  "end_lineno": 128,
+  "end_col": 76,
+  "raw": "\"newer versions of sqlmap with runtime scripts for older \"",
+  "value": "newer versions of sqlmap with runtime scripts for older "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 129,
+  "col": 18,
+  "end_lineno": 129,
+  "end_col": 28,
+  "raw": "\"versions\"",
+  "value": "versions"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 174,
+  "col": 21,
+  "end_lineno": 174,
+  "end_col": 51,
+  "raw": "\"[!] legal disclaimer: %s\\n\\n\"",
+  "value": "[!] legal disclaimer: %s\n\n"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 175,
+  "col": 21,
+  "end_lineno": 175,
+  "end_col": 44,
+  "raw": "\"[*] starting @ %s\\n\\n\"",
+  "value": "[*] starting @ %s\n\n"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 208,
+  "col": 46,
+  "end_lineno": 208,
+  "end_col": 92,
+  "raw": "\"starting crawler for target URL '%s' (%d/%d)\"",
+  "value": "starting crawler for target URL '%s' (%d/%d)"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 214,
+  "col": 49,
+  "end_lineno": 214,
+  "end_col": 94,
+  "raw": "\"problem occurred while crawling '%s' ('%s')\"",
+  "value": "problem occurred while crawling '%s' ('%s')"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 227,
+  "col": 37,
+  "end_lineno": 227,
+  "end_col": 93,
+  "raw": "\"unable to start new threads. Please check OS (u)limits\"",
+  "value": "unable to start new threads. Please check OS (u)limits"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 235,
+  "col": 21,
+  "end_lineno": 235,
+  "end_col": 32,
+  "raw": "\"user quit\"",
+  "value": "user quit"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 261,
+  "col": 17,
+  "end_lineno": 261,
+  "end_col": 23,
+  "raw": "\"exit\"",
+  "value": "exit"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 276,
+  "col": 21,
+  "end_lineno": 276,
+  "end_col": 49,
+  "raw": "\"memory exhaustion detected\"",
+  "value": "memory exhaustion detected"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 281,
+  "col": 21,
+  "end_lineno": 281,
+  "end_col": 53,
+  "raw": "\"no space left on output device\"",
+  "value": "no space left on output device"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 286,
+  "col": 21,
+  "end_lineno": 286,
+  "end_col": 52,
+  "raw": "\"no space left for paging file\"",
+  "value": "no space left for paging file"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 291,
+  "col": 21,
+  "end_lineno": 291,
+  "end_col": 73,
+  "raw": "\"permission error occurred while running Metasploit\"",
+  "value": "permission error occurred while running Metasploit"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 296,
+  "col": 21,
+  "end_lineno": 296,
+  "end_col": 71,
+  "raw": "\"permission error occurred while using Metasploit\"",
+  "value": "permission error occurred while using Metasploit"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 301,
+  "col": 21,
+  "end_lineno": 301,
+  "end_col": 60,
+  "raw": "\"output device is mounted as read-only\"",
+  "value": "output device is mounted as read-only"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 306,
+  "col": 21,
+  "end_lineno": 306,
+  "end_col": 51,
+  "raw": "\"resource exhaustion detected\"",
+  "value": "resource exhaustion detected"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 311,
+  "col": 21,
+  "end_lineno": 311,
+  "end_col": 49,
+  "raw": "\"I/O error on output device\"",
+  "value": "I/O error on output device"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 316,
+  "col": 21,
+  "end_lineno": 316,
+  "end_col": 75,
+  "raw": "\"invalid URL (violation of Bidi IDNA rule - RFC 5893)\"",
+  "value": "invalid URL (violation of Bidi IDNA rule - RFC 5893)"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 321,
+  "col": 21,
+  "end_lineno": 321,
+  "end_col": 41,
+  "raw": "\"invalid URL ('%s')\"",
+  "value": "invalid URL ('%s')"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 326,
+  "col": 21,
+  "end_lineno": 326,
+  "end_col": 79,
+  "raw": "\"there has been a problem while accessing temporary files\"",
+  "value": "there has been a problem while accessing temporary files"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 331,
+  "col": 21,
+  "end_lineno": 331,
+  "end_col": 72,
+  "raw": "\"unable to write to the temporary directory '%s'. \"",
+  "value": "unable to write to the temporary directory '%s'. "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 332,
+  "col": 22,
+  "end_lineno": 332,
+  "end_col": 72,
+  "raw": "\"Please make sure that your disk is not full and \"",
+  "value": "Please make sure that your disk is not full and "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 333,
+  "col": 22,
+  "end_lineno": 333,
+  "end_col": 70,
+  "raw": "\"that you have sufficient write permissions to \"",
+  "value": "that you have sufficient write permissions to "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 334,
+  "col": 22,
+  "end_lineno": 334,
+  "end_col": 65,
+  "raw": "\"create temporary files and/or directories\"",
+  "value": "create temporary files and/or directories"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 340,
+  "col": 21,
+  "end_lineno": 340,
+  "end_col": 74,
+  "raw": "\"permission error occurred while accessing file '%s'\"",
+  "value": "permission error occurred while accessing file '%s'"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 345,
+  "col": 21,
+  "end_lineno": 345,
+  "end_col": 74,
+  "raw": "\"please update the 'sqlalchemy' package (>= 1.1.11) \"",
+  "value": "please update the 'sqlalchemy' package (>= 1.1.11) "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 346,
+  "col": 22,
+  "end_lineno": 346,
+  "end_col": 90,
+  "raw": "\"(Reference: 'https://qiita.com/tkprof/items/7d7b2d00df9c5f16fffe')\"",
+  "value": "(Reference: 'https://qiita.com/tkprof/items/7d7b2d00df9c5f16fffe')"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 351,
+  "col": 21,
+  "end_lineno": 351,
+  "end_col": 66,
+  "raw": "\"please upgrade the Python version (>= 3.5) \"",
+  "value": "please upgrade the Python version (>= 3.5) "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 352,
+  "col": 22,
+  "end_lineno": 352,
+  "end_col": 73,
+  "raw": "\"(Reference: 'https://bugs.python.org/issue18183')\"",
+  "value": "(Reference: 'https://bugs.python.org/issue18183')"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 357,
+  "col": 21,
+  "end_lineno": 357,
+  "end_col": 73,
+  "raw": "\"please downgrade the 'PyMySQL' package (=< 0.8.1) \"",
+  "value": "please downgrade the 'PyMySQL' package (=< 0.8.1) "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 358,
+  "col": 22,
+  "end_lineno": 358,
+  "end_col": 84,
+  "raw": "\"(Reference: 'https://github.com/PyMySQL/PyMySQL/issues/700')\"",
+  "value": "(Reference: 'https://github.com/PyMySQL/PyMySQL/issues/700')"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 363,
+  "col": 21,
+  "end_lineno": 363,
+  "end_col": 66,
+  "raw": "\"error occurred at Python interpreter which \"",
+  "value": "error occurred at Python interpreter which "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 364,
+  "col": 22,
+  "end_lineno": 364,
+  "end_col": 67,
+  "raw": "\"is fixed in 2.7. Please update accordingly \"",
+  "value": "is fixed in 2.7. Please update accordingly "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 365,
+  "col": 22,
+  "end_lineno": 365,
+  "end_col": 72,
+  "raw": "\"(Reference: 'https://bugs.python.org/issue8104')\"",
+  "value": "(Reference: 'https://bugs.python.org/issue8104')"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 370,
+  "col": 21,
+  "end_lineno": 370,
+  "end_col": 47,
+  "raw": "\"unable to read file '%s'\"",
+  "value": "unable to read file '%s'"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 375,
+  "col": 21,
+  "end_lineno": 375,
+  "end_col": 66,
+  "raw": "\"error occurred at Python interpreter which \"",
+  "value": "error occurred at Python interpreter which "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 376,
+  "col": 22,
+  "end_lineno": 376,
+  "end_col": 69,
+  "raw": "\"is fixed in 2.7.3. Please update accordingly \"",
+  "value": "is fixed in 2.7.3. Please update accordingly "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 377,
+  "col": 22,
+  "end_lineno": 377,
+  "end_col": 81,
+  "raw": "\"(Reference: 'https://docs.python.org/2/library/sys.html')\"",
+  "value": "(Reference: 'https://docs.python.org/2/library/sys.html')"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 382,
+  "col": 21,
+  "end_lineno": 382,
+  "end_col": 101,
+  "raw": "\"there is a known issue when sqlmap is run with ALPHA versions of Python 3.11. \"",
+  "value": "there is a known issue when sqlmap is run with ALPHA versions of Python 3.11. "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 383,
+  "col": 22,
+  "end_lineno": 383,
+  "end_col": 63,
+  "raw": "\"Please download a stable Python version\"",
+  "value": "Please download a stable Python version"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 388,
+  "col": 21,
+  "end_lineno": 388,
+  "end_col": 97,
+  "raw": "\"there has been a problem while running the multiprocessing hash cracking. \"",
+  "value": "there has been a problem while running the multiprocessing hash cracking. "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 389,
+  "col": 22,
+  "end_lineno": 389,
+  "end_col": 62,
+  "raw": "\"Please rerun with option '--threads=1'\"",
+  "value": "Please rerun with option '--threads=1'"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 394,
+  "col": 21,
+  "end_lineno": 394,
+  "end_col": 84,
+  "raw": "\"there has been a problem while creating new thread instance. \"",
+  "value": "there has been a problem while creating new thread instance. "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 395,
+  "col": 22,
+  "end_lineno": 395,
+  "end_col": 84,
+  "raw": "\"Please make sure that you are not running too many processes\"",
+  "value": "Please make sure that you are not running too many processes"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 397,
+  "col": 26,
+  "end_lineno": 397,
+  "end_col": 64,
+  "raw": "\" (or increase the 'ulimit -u' value)\"",
+  "value": " (or increase the 'ulimit -u' value)"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 402,
+  "col": 21,
+  "end_lineno": 402,
+  "end_col": 76,
+  "raw": "\"there has been a problem in regular socket operation \"",
+  "value": "there has been a problem in regular socket operation "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 403,
+  "col": 22,
+  "end_lineno": 403,
+  "end_col": 30,
+  "raw": "\"('%s')\"",
+  "value": "('%s')"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 408,
+  "col": 21,
+  "end_lineno": 408,
+  "end_col": 93,
+  "raw": "\"wrong initialization of 'pymsql' detected (using Python3 dependencies)\"",
+  "value": "wrong initialization of 'pymsql' detected (using Python3 dependencies)"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 413,
+  "col": 21,
+  "end_lineno": 413,
+  "end_col": 92,
+  "raw": "\"wrong initialization of 'python-ntlm' detected (using Python2 syntax)\"",
+  "value": "wrong initialization of 'python-ntlm' detected (using Python2 syntax)"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 418,
+  "col": 21,
+  "end_lineno": 418,
+  "end_col": 85,
+  "raw": "\"wrong initialization of 'drda' detected (using Python3 syntax)\"",
+  "value": "wrong initialization of 'drda' detected (using Python3 syntax)"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 423,
+  "col": 21,
+  "end_lineno": 423,
+  "end_col": 55,
+  "raw": "\"wrong websocket library detected\"",
+  "value": "wrong websocket library detected"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 424,
+  "col": 22,
+  "end_lineno": 424,
+  "end_col": 114,
+  "raw": "\" (Reference: 'https://github.com/sqlmapproject/sqlmap/issues/4572#issuecomment-775041086')\"",
+  "value": " (Reference: 'https://github.com/sqlmapproject/sqlmap/issues/4572#issuecomment-775041086')"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 429,
+  "col": 21,
+  "end_lineno": 429,
+  "end_col": 83,
+  "raw": "\"there has been a problem in initialization of GUI interface \"",
+  "value": "there has been a problem in initialization of GUI interface "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 430,
+  "col": 22,
+  "end_lineno": 430,
+  "end_col": 30,
+  "raw": "\"('%s')\"",
+  "value": "('%s')"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 435,
+  "col": 21,
+  "end_lineno": 435,
+  "end_col": 80,
+  "raw": "\"detected usage of files from different versions of sqlmap\"",
+  "value": "detected usage of files from different versions of sqlmap"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 440,
+  "col": 21,
+  "end_lineno": 440,
+  "end_col": 29,
+  "raw": "\"LOL xD\"",
+  "value": "LOL xD"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 451,
+  "col": 21,
+  "end_lineno": 451,
+  "end_col": 84,
+  "raw": "\"code checksum failed (turning off automatic issue creation). \"",
+  "value": "code checksum failed (turning off automatic issue creation). "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 452,
+  "col": 22,
+  "end_lineno": 452,
+  "end_col": 96,
+  "raw": "\"You should retrieve the latest development version from official GitHub \"",
+  "value": "You should retrieve the latest development version from official GitHub "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 453,
+  "col": 22,
+  "end_lineno": 453,
+  "end_col": 42,
+  "raw": "\"repository at '%s'\"",
+  "value": "repository at '%s'"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 466,
+  "col": 21,
+  "end_lineno": 466,
+  "end_col": 57,
+  "raw": "\"invalid runtime environment ('%s')\"",
+  "value": "invalid runtime environment ('%s')"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 471,
+  "col": 21,
+  "end_lineno": 471,
+  "end_col": 57,
+  "raw": "\"invalid runtime environment ('%s')\"",
+  "value": "invalid runtime environment ('%s')"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 476,
+  "col": 21,
+  "end_lineno": 476,
+  "end_col": 57,
+  "raw": "\"invalid runtime environment ('%s')\"",
+  "value": "invalid runtime environment ('%s')"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 481,
+  "col": 21,
+  "end_lineno": 481,
+  "end_col": 96,
+  "raw": "\"there is a permission problem in running multiprocessing on this system. \"",
+  "value": "there is a permission problem in running multiprocessing on this system. "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 482,
+  "col": 22,
+  "end_lineno": 482,
+  "end_col": 59,
+  "raw": "\"Please rerun with '--disable-multi'\"",
+  "value": "Please rerun with '--disable-multi'"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 487,
+  "col": 21,
+  "end_lineno": 487,
+  "end_col": 63,
+  "raw": "\"corrupted installation detected ('%s'). \"",
+  "value": "corrupted installation detected ('%s'). "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 488,
+  "col": 22,
+  "end_lineno": 488,
+  "end_col": 96,
+  "raw": "\"You should retrieve the latest development version from official GitHub \"",
+  "value": "You should retrieve the latest development version from official GitHub "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 489,
+  "col": 22,
+  "end_lineno": 489,
+  "end_col": 42,
+  "raw": "\"repository at '%s'\"",
+  "value": "repository at '%s'"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 494,
+  "col": 21,
+  "end_lineno": 494,
+  "end_col": 105,
+  "raw": "\"you are trying to run (hidden) development tests inside the production environment\"",
+  "value": "you are trying to run (hidden) development tests inside the production environment"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 499,
+  "col": 21,
+  "end_lineno": 499,
+  "end_col": 86,
+  "raw": "\"package 'python-ntlm' has a known compatibility issue with the \"",
+  "value": "package 'python-ntlm' has a known compatibility issue with the "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 500,
+  "col": 22,
+  "end_lineno": 500,
+  "end_col": 96,
+  "raw": "\"Python 3 (Reference: 'https://github.com/mullender/python-ntlm/pull/61')\"",
+  "value": "Python 3 (Reference: 'https://github.com/mullender/python-ntlm/pull/61')"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 505,
+  "col": 21,
+  "end_lineno": 505,
+  "end_col": 64,
+  "raw": "\"there has been a problem in enumeration. \"",
+  "value": "there has been a problem in enumeration. "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 506,
+  "col": 22,
+  "end_lineno": 506,
+  "end_col": 80,
+  "raw": "\"Because of a considerable chance of false-positive case \"",
+  "value": "Because of a considerable chance of false-positive case "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 507,
+  "col": 22,
+  "end_lineno": 507,
+  "end_col": 78,
+  "raw": "\"you are advised to rerun with switch '--flush-session'\"",
+  "value": "you are advised to rerun with switch '--flush-session'"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 512,
+  "col": 21,
+  "end_lineno": 512,
+  "end_col": 100,
+  "raw": "\"local session file seems to be malformed. Please rerun with '--flush-session'\"",
+  "value": "local session file seems to be malformed. Please rerun with '--flush-session'"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 517,
+  "col": 21,
+  "end_lineno": 517,
+  "end_col": 48,
+  "raw": "\"invalid runtime (\\\"%s\\\") \"",
+  "value": "invalid runtime (\"%s\") "
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 518,
+  "col": 22,
+  "end_lineno": 518,
+  "end_col": 124,
+  "raw": "\"(Reference: 'https://stackoverflow.com/a/38841364' & 'https://bugs.python.org/issue24944#msg249231')\"",
+  "value": "(Reference: 'https://stackoverflow.com/a/38841364' & 'https://bugs.python.org/issue24944#msg249231')"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 524,
+  "col": 21,
+  "end_lineno": 524,
+  "end_col": 61,
+  "raw": "\"one of your .pyc files are corrupted%s\"",
+  "value": "one of your .pyc files are corrupted%s"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 525,
+  "col": 22,
+  "end_lineno": 525,
+  "end_col": 84,
+  "raw": "\". Please delete .pyc files on your system to fix the problem\"",
+  "value": ". Please delete .pyc files on your system to fix the problem"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 547,
+  "col": 28,
+  "end_lineno": 547,
+  "end_col": 36,
+  "raw": "\"%s\\n%s\"",
+  "value": "%s\n%s"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 550,
+  "col": 25,
+  "end_lineno": 550,
+  "end_col": 31,
+  "raw": "\"%s\\n\"",
+  "value": "%s\n"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 557,
+  "col": 22,
+  "end_lineno": 557,
+  "end_col": 55,
+  "raw": "\"your sqlmap version is outdated\"",
+  "value": "your sqlmap version is outdated"
+ },
+ {
+  "file": "sqlmap.py",
+  "lineno": 561,
+  "col": 25,
+  "end_lineno": 561,
+  "end_col": 48,
+  "raw": "\"\\n[*] ending @ %s\\n\\n\"",
+  "value": "\n[*] ending @ %s\n\n"
+ }
+]

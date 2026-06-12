@@ -23,9 +23,9 @@ def checkDependencies():
 
                 pymssql = __import__("pymssql")
                 if not hasattr(pymssql, "__version__") or pymssql.__version__ < "1.0.2":
-                    warnMsg = "'%s' third-party library must be " % data[1]
-                    warnMsg += "version >= 1.0.2 to work properly. "
-                    warnMsg += "Download from '%s'" % data[2]
+                    warnMsg = "第三方库 '%s' 必须 " % data[1]
+                    warnMsg += "版本 >= 1.0.2 才能正常工作。 "
+                    warnMsg += "从 '%s' 下载" % data[2]
                     logger.warning(warnMsg)
             elif dbmsName == DBMS.MYSQL:
                 __import__("pymysql")
@@ -61,94 +61,94 @@ def checkDependencies():
             elif dbmsName == DBMS.CLICKHOUSE:
                 __import__("clickhouse_connect")
         except:
-            warnMsg = "sqlmap requires '%s' third-party library " % data[1]
-            warnMsg += "in order to directly connect to the DBMS "
-            warnMsg += "'%s'. Download from '%s'" % (dbmsName, data[2])
+            warnMsg = "sqlmap 需要第三方库 '%s' " % data[1]
+            warnMsg += "以便直接连接到 DBMS "
+            warnMsg += "'%s'。可从 '%s' 下载" % (dbmsName, data[2])
             logger.warning(warnMsg)
             missing_libraries.add(data[1])
 
             continue
 
-        debugMsg = "'%s' third-party library is found" % data[1]
+        debugMsg = "找到第三方库 '%s'" % data[1]
         logger.debug(debugMsg)
 
     try:
         __import__("impacket")
-        debugMsg = "'python-impacket' third-party library is found"
+        debugMsg = "找到第三方库 'python-impacket'"
         logger.debug(debugMsg)
     except ImportError:
-        warnMsg = "sqlmap requires 'python-impacket' third-party library for "
-        warnMsg += "out-of-band takeover feature. Download from "
+        warnMsg = "sqlmap 需要第三方库 'python-impacket' 用于 "
+        warnMsg += "带外接管功能。下载地址 "
         warnMsg += "'https://github.com/coresecurity/impacket'"
         logger.warning(warnMsg)
         missing_libraries.add('python-impacket')
 
     try:
         __import__("ntlm")
-        debugMsg = "'python-ntlm' third-party library is found"
+        debugMsg = "找到第三方库 'python-ntlm'"
         logger.debug(debugMsg)
     except ImportError:
-        warnMsg = "sqlmap requires 'python-ntlm' third-party library "
-        warnMsg += "if you plan to attack a web application behind NTLM "
-        warnMsg += "authentication. Download from 'https://github.com/mullender/python-ntlm'"
+        warnMsg = "sqlmap 需要第三方库 'python-ntlm' "
+        warnMsg += "如果你打算攻击 NTLM 后面的 Web 应用 "
+        warnMsg += "认证。从 'https://github.com/mullender/python-ntlm' 下载"
         logger.warning(warnMsg)
         missing_libraries.add('python-ntlm')
 
     try:
         __import__("httpx")
-        debugMsg = "'httpx[http2]' third-party library is found"
+        debugMsg = "找到第三方库 'httpx[http2]'"
         logger.debug(debugMsg)
     except ImportError:
-        warnMsg = "sqlmap requires 'httpx[http2]' third-party library "
-        warnMsg += "if you plan to use HTTP version 2"
+        warnMsg = "sqlmap 需要第三方库 'httpx[http2]' "
+        warnMsg += "如果你打算使用 HTTP 版本 2 "
         logger.warning(warnMsg)
         missing_libraries.add('httpx[http2]')
 
     try:
         __import__("websocket._abnf")
-        debugMsg = "'websocket-client' library is found"
+        debugMsg = "找到 'websocket-client' 库"
         logger.debug(debugMsg)
     except ImportError:
-        warnMsg = "sqlmap requires 'websocket-client' third-party library "
-        warnMsg += "if you plan to attack a web application using WebSocket. "
-        warnMsg += "Download from 'https://pypi.python.org/pypi/websocket-client/'"
+        warnMsg = "sqlmap 需要第三方库 'websocket-client' "
+        warnMsg += "如果你打算攻击使用 WebSocket 的 Web 应用。 "
+        warnMsg += "从 'https://pypi.python.org/pypi/websocket-client/' 下载"
         logger.warning(warnMsg)
         missing_libraries.add('websocket-client')
 
     try:
         __import__("tkinter")
-        debugMsg = "'tkinter' library is found"
+        debugMsg = "找到 'tkinter' 库"
         logger.debug(debugMsg)
     except ImportError:
-        warnMsg = "sqlmap requires 'tkinter' library "
-        warnMsg += "if you plan to run a GUI"
+        warnMsg = "sqlmap 需要 'tkinter' 库 "
+        warnMsg += "如果你打算运行图形界面 "
         logger.warning(warnMsg)
         missing_libraries.add('tkinter')
 
     try:
         __import__("tkinter.ttk")
-        debugMsg = "'tkinter.ttk' library is found"
+        debugMsg = "找到 'tkinter.ttk' 库"
         logger.debug(debugMsg)
     except ImportError:
-        warnMsg = "sqlmap requires 'tkinter.ttk' library "
-        warnMsg += "if you plan to run a GUI"
+        warnMsg = "sqlmap 需要 'tkinter.ttk' 库 "
+        warnMsg += "如果你打算运行图形界面 "
         logger.warning(warnMsg)
         missing_libraries.add('tkinter.ttk')
 
     if IS_WIN:
         try:
             __import__("pyreadline")
-            debugMsg = "'python-pyreadline' third-party library is found"
+            debugMsg = "找到第三方库 'python-pyreadline'"
             logger.debug(debugMsg)
         except ImportError:
-            warnMsg = "sqlmap requires 'pyreadline' third-party library to "
-            warnMsg += "be able to take advantage of the sqlmap TAB "
-            warnMsg += "completion and history support features in the SQL "
-            warnMsg += "shell and OS shell. Download from "
+            warnMsg = "sqlmap 需要第三方库 'pyreadline' 来 "
+            warnMsg += "能够利用 sqlmap 的 TAB "
+            warnMsg += "SQL 中的补全和历史支持功能 "
+            warnMsg += "shell 和操作系统 shell。下载地址 "
             warnMsg += "'https://pypi.org/project/pyreadline/'"
             logger.warning(warnMsg)
             missing_libraries.add('python-pyreadline')
 
     if len(missing_libraries) == 0:
-        infoMsg = "all dependencies are installed"
+        infoMsg = "所有依赖均已安装"
         logger.info(infoMsg)

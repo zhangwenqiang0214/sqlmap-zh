@@ -59,7 +59,7 @@ class Abstraction(Web, UDF, XP_cmdshell):
             self.xpCmdshellExecCmd(cmd, silent=silent)
 
         else:
-            errMsg = "Feature not yet implemented for the back-end DBMS"
+            errMsg = "该功能尚未针对后端 DBMS 实现"
             raise SqlmapUnsupportedFeatureException(errMsg)
 
     def evalCmd(self, cmd, first=None, last=None):
@@ -78,7 +78,7 @@ class Abstraction(Web, UDF, XP_cmdshell):
             retVal = self.xpCmdshellEvalCmd(cmd, first, last)
 
         else:
-            errMsg = "Feature not yet implemented for the back-end DBMS"
+            errMsg = "该功能尚未针对后端 DBMS 实现"
             raise SqlmapUnsupportedFeatureException(errMsg)
 
         return safechardecode(retVal)
@@ -87,8 +87,8 @@ class Abstraction(Web, UDF, XP_cmdshell):
         choice = None
 
         if not self.alwaysRetrieveCmdOutput:
-            message = "do you want to retrieve the command standard "
-            message += "output? [Y/n/a] "
+            message = "你想获取命令的标准 "
+            message += "输出吗？[Y/n/a] "
             choice = readInput(message, default='Y').upper()
 
             if choice == 'A':
@@ -100,39 +100,39 @@ class Abstraction(Web, UDF, XP_cmdshell):
             if output:
                 conf.dumper.string("command standard output", output)
             else:
-                dataToStdout("No output\n")
+                dataToStdout("无输出\n")
         else:
             self.execCmd(cmd)
 
     def shell(self):
         if self.webBackdoorUrl and (not isStackingAvailable() or kb.udfFail):
-            infoMsg = "calling OS shell. To quit type "
-            infoMsg += "'x' or 'q' and press ENTER"
+            infoMsg = "正在调用操作系统 shell。要退出请输入 "
+            infoMsg += "'x' 或 'q' 然后按回车"
             logger.info(infoMsg)
 
         else:
             if Backend.isDbms(DBMS.PGSQL) and self.checkCopyExec():
-                infoMsg = "going to use 'COPY ... FROM PROGRAM ...' "
-                infoMsg += "command execution"
+                infoMsg = "即将使用 'COPY ... FROM PROGRAM ...' "
+                infoMsg += "命令执行"
                 logger.info(infoMsg)
 
             elif Backend.getIdentifiedDbms() in (DBMS.MYSQL, DBMS.PGSQL):
-                infoMsg = "going to use injected user-defined functions "
-                infoMsg += "'sys_eval' and 'sys_exec' for operating system "
-                infoMsg += "command execution"
+                infoMsg = "即将使用注入的用户自定义函数 "
+                infoMsg += "'sys_eval' 和 'sys_exec' 用于操作系统 "
+                infoMsg += "命令执行"
                 logger.info(infoMsg)
 
             elif Backend.isDbms(DBMS.MSSQL):
-                infoMsg = "going to use extended procedure 'xp_cmdshell' for "
-                infoMsg += "operating system command execution"
+                infoMsg = "即将使用扩展存储过程 'xp_cmdshell' 来 "
+                infoMsg += "操作系统命令执行"
                 logger.info(infoMsg)
 
             else:
-                errMsg = "feature not yet implemented for the back-end DBMS"
+                errMsg = "该功能尚未针对后端 DBMS 实现"
                 raise SqlmapUnsupportedFeatureException(errMsg)
 
-            infoMsg = "calling %s OS shell. To quit type " % (Backend.getOs() or "Windows")
-            infoMsg += "'x' or 'q' and press ENTER"
+            infoMsg = "正在调用 %s 操作系统 shell。要退出请输入 " % (Backend.getOs() or "Windows")
+            infoMsg += "'x' 或 'q' 然后按回车"
             logger.info(infoMsg)
 
         autoCompletion(AUTOCOMPLETE_TYPE.OS, OS.WINDOWS if Backend.isOs(OS.WINDOWS) else OS.LINUX)
@@ -145,7 +145,7 @@ class Abstraction(Web, UDF, XP_cmdshell):
                 command = getUnicode(command, encoding=sys.stdin.encoding)
             except KeyboardInterrupt:
                 print()
-                errMsg = "user aborted"
+                errMsg = "用户已中止"
                 logger.error(errMsg)
             except EOFError:
                 print()
@@ -166,20 +166,20 @@ class Abstraction(Web, UDF, XP_cmdshell):
             return
 
         if not conf.direct and not isStackingAvailable():
-            errMsg = "stacked queries are not supported hence sqlmap cannot "
-            errMsg += "execute statements as another user. The execution "
-            errMsg += "will continue and the DBMS credentials provided "
-            errMsg += "will simply be ignored"
+            errMsg = "不支持堆叠查询，因此 sqlmap 无法 "
+            errMsg += "以另一个用户身份执行语句。执行 "
+            errMsg += "将继续，且所提供的 DBMS 凭据 "
+            errMsg += "将被直接忽略"
             logger.error(errMsg)
 
             return
 
         if Backend.isDbms(DBMS.MSSQL):
-            msg = "on Microsoft SQL Server 2005 and 2008, OPENROWSET function "
-            msg += "is disabled by default. This function is needed to execute "
-            msg += "statements as another DBMS user since you provided the "
-            msg += "option '--dbms-creds'. If you are DBA, you can enable it. "
-            msg += "Do you want to enable it? [Y/n] "
+            msg = "在 Microsoft SQL Server 2005 和 2008 上，OPENROWSET 函数 "
+            msg += "默认是禁用的。执行 "
+            msg += "以其他 DBMS 用户身份的语句需要此函数，因为你提供了 "
+            msg += "选项 '--dbms-creds'。如果你是 DBA，可以启用它。 "
+            msg += "你想启用它吗？[Y/n] "
 
             if readInput(msg, default='Y', boolean=True):
                 expression = getSQLSnippet(DBMS.MSSQL, "configure_openrowset", ENABLE="1")
@@ -202,14 +202,14 @@ class Abstraction(Web, UDF, XP_cmdshell):
             self.checkDbmsOs(detailed)
 
             if mandatory and not self.isDba():
-                warnMsg = "functionality requested probably does not work because "
-                warnMsg += "the current session user is not a database administrator"
+                warnMsg = "所请求的功能可能无法工作，因为 "
+                warnMsg += "当前会话用户不是数据库管理员"
 
                 if not conf.dbmsCred and Backend.getIdentifiedDbms() in (DBMS.MSSQL, DBMS.PGSQL):
-                    warnMsg += ". You can try to use option '--dbms-cred' "
-                    warnMsg += "to execute statements as a DBA user if you "
-                    warnMsg += "were able to extract and crack a DBA "
-                    warnMsg += "password by any mean"
+                    warnMsg += "。你可以尝试使用选项 '--dbms-cred' "
+                    warnMsg += "以 DBA 用户身份执行语句，如果你 "
+                    warnMsg += "能够提取并破解一个 DBA "
+                    warnMsg += "口令，以任何方式"
 
                 logger.warning(warnMsg)
 
@@ -219,13 +219,13 @@ class Abstraction(Web, UDF, XP_cmdshell):
                 success = self.udfInjectSys()
 
                 if success is not True:
-                    msg = "unable to mount the operating system takeover"
+                    msg = "无法挂载操作系统接管"
                     raise SqlmapFilePathException(msg)
             elif Backend.isDbms(DBMS.MSSQL):
                 if mandatory:
                     self.xpCmdshellInit()
             else:
-                errMsg = "feature not yet implemented for the back-end DBMS"
+                errMsg = "该功能尚未针对后端 DBMS 实现"
                 raise SqlmapUnsupportedFeatureException(errMsg)
 
         self.envInitialized = True

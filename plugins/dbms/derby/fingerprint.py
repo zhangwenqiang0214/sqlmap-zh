@@ -65,19 +65,19 @@ class Fingerprint(GenericFingerprint):
 
             return True
 
-        infoMsg = "testing %s" % DBMS.DERBY
+        infoMsg = "正在测试 %s" % DBMS.DERBY
         logger.info(infoMsg)
 
         result = inject.checkBooleanExpression("[RANDNUM]=(SELECT [RANDNUM] FROM SYSIBM.SYSDUMMY1 OFFSET 0 ROWS FETCH FIRST 1 ROW ONLY)")
 
         if result:
-            infoMsg = "confirming %s" % DBMS.DERBY
+            infoMsg = "正在确认 %s" % DBMS.DERBY
             logger.info(infoMsg)
 
             result = inject.checkBooleanExpression("(SELECT CURRENT SCHEMA FROM SYSIBM.SYSDUMMY1) IS NOT NULL")
 
             if not result:
-                warnMsg = "the back-end DBMS is not %s" % DBMS.DERBY
+                warnMsg = "后端 DBMS 不是 %s" % DBMS.DERBY
                 logger.warning(warnMsg)
 
                 return False
@@ -88,7 +88,7 @@ class Fingerprint(GenericFingerprint):
 
             return True
         else:
-            warnMsg = "the back-end DBMS is not %s" % DBMS.DERBY
+            warnMsg = "后端 DBMS 不是 %s" % DBMS.DERBY
             logger.warning(warnMsg)
 
             return False

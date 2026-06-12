@@ -395,8 +395,8 @@ class Agent(object):
                 payload = payload.replace(INFERENCE_MARKER, inferenceQuery)
 
             elif not kb.testMode:
-                errMsg = "invalid usage of inference payload without "
-                errMsg += "knowledge of underlying DBMS"
+                errMsg = "推理 payload 的无效用法，缺少 "
+                errMsg += "对底层 DBMS 的了解"
                 raise SqlmapNoneDataException(errMsg)
 
         return payload
@@ -455,7 +455,7 @@ class Agent(object):
         if "hex" in rootQuery and hasattr(rootQuery.hex, "query"):
             hexField = rootQuery.hex.query % field
         else:
-            warnMsg = "switch '--hex' is currently not supported on DBMS '%s'" % Backend.getIdentifiedDbms()
+            warnMsg = "开关 '--hex' 当前在 DBMS '%s' 上不受支持" % Backend.getIdentifiedDbms()
             singleTimeWarnMessage(warnMsg)
 
         return hexField
@@ -778,7 +778,7 @@ class Agent(object):
                 concatenatedQuery = "'%s'&%s&'%s'" % (kb.chars.start, concatenatedQuery, kb.chars.stop)
 
         else:
-            warnMsg = "applying generic concatenation (CONCAT)"
+            warnMsg = "正在应用通用拼接 (CONCAT)"
             singleTimeWarnMessage(warnMsg)
 
             if FROM_DUMMY_TABLE.get(Backend.getIdentifiedDbms()):

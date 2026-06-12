@@ -68,11 +68,11 @@ def _findUnionCharCount(comment, place, parameter, value, prefix, suffix, where=
             return not any(re.search(_, page or "", re.I) and not re.search(_, kb.pageTemplate or "", re.I) for _ in ("(warning|error):", "order (by|clause)", "unknown column", "failed")) and not kb.heavilyDynamic and comparison(page, headers, code) or re.search(r"data types cannot be compared or sorted", page or "", re.I) is not None
 
         if _orderByTest(1 if lowerCount is None else lowerCount) and not _orderByTest(randomInt() if upperCount is None else upperCount + 1):
-            infoMsg = "'ORDER BY' technique appears to be usable. "
-            infoMsg += "This should reduce the time needed "
-            infoMsg += "to find the right number "
-            infoMsg += "of query columns. Automatically extending the "
-            infoMsg += "range for current UNION query injection technique test"
+            infoMsg = "'ORDER BY' 技术似乎可用。"
+            infoMsg += "这应该会减少所需的时间 "
+            infoMsg += "以找到正确的数量 "
+            infoMsg += "查询列的。正在自动扩展 "
+            infoMsg += "当前 UNION 查询注入技术测试的范围"
             singleTimeLogMessage(infoMsg)
 
             lowCols, highCols = 1 if lowerCount is None else lowerCount, ORDER_BY_STEP if upperCount is None else upperCount
@@ -107,7 +107,7 @@ def _findUnionCharCount(comment, place, parameter, value, prefix, suffix, where=
 
             if found:
                 kb.orderByColumns = found
-                infoMsg = "target URL appears to have %d column%s in query" % (found, 's' if found > 1 else "")
+                infoMsg = "目标 URL 的查询中似乎有 %d 列%s" % (found, 's' if found > 1 else "")
                 singleTimeLogMessage(infoMsg)
                 return found
             elif kb.futileUnion:
@@ -176,7 +176,7 @@ def _findUnionCharCount(comment, place, parameter, value, prefix, suffix, where=
         kb.errorIsNone = popValue()
 
     if retVal:
-        infoMsg = "target URL appears to be UNION injectable with %d columns" % retVal
+        infoMsg = "目标 URL 似乎可进行 UNION 注入，列数为 %d" % retVal
         singleTimeLogMessage(infoMsg, logging.INFO, re.sub(r"\d+", 'N', infoMsg))
 
     return retVal
@@ -275,16 +275,16 @@ def _unionPosition(comment, place, parameter, prefix, suffix, count, where=PAYLO
                         page, headers, _ = Request.queryPage(payload, place=place, content=True, raise404=False)
                         content = ("%s%s" % (removeReflectiveValues(page, payload) or "", removeReflectiveValues(listToStrValue(headers.headers if headers else None), payload, True) or "")).lower()
                         if content.count(phrase) > 0 and content.count(phrase) < LIMITED_ROWS_TEST_NUMBER:
-                            warnMsg = "output with limited number of rows detected. Switching to partial mode"
+                            warnMsg = "检测到行数受限的输出。正在切换到部分模式"
                             logger.warning(warnMsg)
                             vector = (position, count, comment, prefix, suffix, kb.uChar, where, kb.unionDuplicates, True, kb.tableFrom, kb.unionTemplate)
 
                 unionErrorCase = kb.errorIsNone and wasLastResponseDBMSError()
 
                 if unionErrorCase and count > 1:
-                    warnMsg = "combined UNION/error-based SQL injection case found on "
-                    warnMsg += "column %d. sqlmap will try to find another " % (position + 1)
-                    warnMsg += "column with better characteristics"
+                    warnMsg = "发现 UNION/报错组合 SQL 注入情形，位于 "
+                    warnMsg += "列 %d。sqlmap 将尝试寻找另一个 " % (position + 1)
+                    warnMsg += "具有更好特性的列"
                     logger.warning(warnMsg)
                 else:
                     break
@@ -331,32 +331,32 @@ def _unionTestByCharBruteforce(comment, place, parameter, value, prefix, suffix)
         if not all((validPayload, vector)) and not all((conf.uChar, conf.dbms, kb.unionTemplate)):
             if Backend.getIdentifiedDbms() and kb.orderByColumns and kb.orderByColumns < FUZZ_UNION_MAX_COLUMNS:
                 if kb.fuzzUnionTest is None:
-                    msg = "do you want to (re)try to find proper "
-                    msg += "UNION column types with fuzzy test? [y/N] "
+                    msg = "你想（重）试用模糊测试找到正确的 "
+                    msg += "UNION 列类型吗？[y/N] "
 
                     kb.fuzzUnionTest = readInput(msg, default='N', boolean=True)
                     if kb.fuzzUnionTest:
                         kb.unionTemplate = _fuzzUnionCols(place, parameter, prefix, suffix)
 
-            warnMsg = "if UNION based SQL injection is not detected, "
-            warnMsg += "please consider "
+            warnMsg = "如果未检测到基于 UNION 的 SQL 注入，"
+            warnMsg += "请考虑 "
 
             if not conf.uChar and count > 1 and kb.uChar == NULL and conf.uValues is None:
-                message = "injection not exploitable with NULL values. Do you want to try with a random integer value for option '--union-char'? [Y/n] "
+                message = "注入无法用 NULL 值利用。你想为选项 '--union-char' 尝试一个随机整数值吗？[Y/n] "
 
                 if not readInput(message, default='Y', boolean=True):
-                    warnMsg += "usage of option '--union-char' "
-                    warnMsg += "(e.g. '--union-char=1') "
+                    warnMsg += "使用选项 '--union-char' "
+                    warnMsg += "(例如 '--union-char=1') "
                 else:
                     conf.uChar = kb.uChar = str(randomInt(2))
                     validPayload, vector = _unionConfirm(comment, place, parameter, prefix, suffix, count)
 
             if not conf.dbms:
                 if not conf.uChar:
-                    warnMsg += "and/or try to force the "
+                    warnMsg += "和/或尝试强制 "
                 else:
-                    warnMsg += "forcing the "
-                warnMsg += "back-end DBMS (e.g. '--dbms=mysql') "
+                    warnMsg += "正在强制 "
+                warnMsg += "后端 DBMS (例如 '--dbms=mysql') "
 
             if not all((validPayload, vector)) and not warnMsg.endswith("consider "):
                 singleTimeWarnMessage(warnMsg)

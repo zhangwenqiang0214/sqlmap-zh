@@ -96,9 +96,9 @@ def _goInference(payload, expression, charsetType=None, firstChar=None, lastChar
     timeBasedCompare = (getTechnique() in (PAYLOAD.TECHNIQUE.TIME, PAYLOAD.TECHNIQUE.STACKED))
 
     if timeBasedCompare and conf.threads > 1 and kb.forceThreads is None:
-        msg = "multi-threading is considered unsafe in "
-        msg += "time-based data retrieval. Are you sure "
-        msg += "of your choice (breaking warranty) [y/N] "
+        msg = "在基于时间的数据获取中，多线程被认为是 "
+        msg += "不安全的。你确定 "
+        msg += "你的选择吗（将失去保证）[y/N] "
 
         kb.forceThreads = readInput(msg, default='N', boolean=True)
 
@@ -127,7 +127,7 @@ def _goInference(payload, expression, charsetType=None, firstChar=None, lastChar
         kb.inferenceMode = False
 
         if not kb.bruteMode:
-            debugMsg = "performed %d quer%s in %.2f seconds" % (count, 'y' if count == 1 else "ies", calculateDeltaSeconds(start))
+            debugMsg = "执行了 %d 个查询%s，耗时 %.2f 秒" % (count, 'y' if count == 1 else "ies", calculateDeltaSeconds(start))
             logger.debug(debugMsg)
 
     return value
@@ -187,10 +187,10 @@ def _goInferenceProxy(expression, fromUser=False, batch=False, unpack=True, char
         expressionFieldsList = [expressionFields]
 
     if len(expressionFieldsList) > 1:
-        infoMsg = "the SQL query provided has more than one field. "
-        infoMsg += "sqlmap will now unpack it into distinct queries "
-        infoMsg += "to be able to retrieve the output even if we "
-        infoMsg += "are going blind"
+        infoMsg = "所提供的 SQL 查询有多个字段。 "
+        infoMsg += "sqlmap 现在将把它拆解为不同的查询 "
+        infoMsg += "以便能够获取输出，即使我们 "
+        infoMsg += "将进行盲注"
         logger.info(infoMsg)
 
     # If we have been here from SQL query/shell we have to check if
@@ -226,11 +226,11 @@ def _goInferenceProxy(expression, fromUser=False, batch=False, unpack=True, char
                         if batch or count == 1:
                             stopLimit = count
                         else:
-                            message = "the SQL query provided can return "
-                            message += "%d entries. How many " % count
-                            message += "entries do you want to retrieve?\n"
-                            message += "[a] All (default)\n[#] Specific number\n"
-                            message += "[q] Quit"
+                            message = "所提供的 SQL 查询可返回 "
+                            message += "%d 个条目。你想获取多少 " % count
+                            message += "个条目？\n"
+                            message += "[a] 全部（默认）\n[#] 指定数量\n"
+                            message += "[q] 退出"
                             choice = readInput(message, default='A').upper()
 
                             if choice == 'A':
@@ -242,16 +242,16 @@ def _goInferenceProxy(expression, fromUser=False, batch=False, unpack=True, char
                             elif isDigit(choice) and int(choice) > 0 and int(choice) <= count:
                                 stopLimit = int(choice)
 
-                                infoMsg = "sqlmap is now going to retrieve the "
-                                infoMsg += "first %d query output entries" % stopLimit
+                                infoMsg = "sqlmap 现在将获取 "
+                                infoMsg += "前 %d 条查询输出条目" % stopLimit
                                 logger.info(infoMsg)
 
                             elif choice in ('#', 'S'):
-                                message = "how many? "
+                                message = "多少个？ "
                                 stopLimit = readInput(message, default="10")
 
                                 if not isDigit(stopLimit):
-                                    errMsg = "invalid choice"
+                                    errMsg = "无效的选择"
                                     logger.error(errMsg)
 
                                     return None
@@ -260,24 +260,24 @@ def _goInferenceProxy(expression, fromUser=False, batch=False, unpack=True, char
                                     stopLimit = int(stopLimit)
 
                             else:
-                                errMsg = "invalid choice"
+                                errMsg = "无效的选择"
                                 logger.error(errMsg)
 
                                 return None
 
                     elif count and not isDigit(count):
-                        warnMsg = "it was not possible to count the number "
-                        warnMsg += "of entries for the SQL query provided. "
-                        warnMsg += "sqlmap will assume that it returns only "
-                        warnMsg += "one entry"
+                        warnMsg = "无法计算数量 "
+                        warnMsg += "所提供 SQL 查询的条目。 "
+                        warnMsg += "sqlmap 将假定它只返回 "
+                        warnMsg += "一个条目"
                         logger.warning(warnMsg)
 
                         stopLimit = 1
 
                     elif not isNumPosStrValue(count):
                         if not count:
-                            warnMsg = "the SQL query provided does not "
-                            warnMsg += "return any output"
+                            warnMsg = "所提供的 SQL 查询不 "
+                            warnMsg += "返回任何输出"
                             logger.warning(warnMsg)
 
                         return None
@@ -291,13 +291,13 @@ def _goInferenceProxy(expression, fromUser=False, batch=False, unpack=True, char
                             output = _goInferenceFields(expression, expressionFields, expressionFieldsList, payload, num=num, charsetType=charsetType, firstChar=firstChar, lastChar=lastChar, dump=dump)
                             outputs.append(output)
                     except OverflowError:
-                        errMsg = "boundary limits (%d,%d) are too large. Please rerun " % (startLimit, stopLimit)
-                        errMsg += "with switch '--fresh-queries'"
+                        errMsg = "边界限制 (%d,%d) 过大。请重新运行 " % (startLimit, stopLimit)
+                        errMsg += "使用开关 '--fresh-queries'"
                         raise SqlmapDataException(errMsg)
 
                 except KeyboardInterrupt:
                     print()
-                    warnMsg = "user aborted during dumping phase"
+                    warnMsg = "用户在导出阶段中止"
                     logger.warning(warnMsg)
 
                 return outputs
@@ -366,7 +366,7 @@ def getValue(expression, blind=True, union=True, error=True, time=True, fromUser
 
     if conf.hexConvert and expected != EXPECTED.BOOL and Backend.getIdentifiedDbms():
         if not hasattr(queries[Backend.getIdentifiedDbms()], "hex"):
-            warnMsg = "switch '--hex' is currently not supported on DBMS %s" % Backend.getIdentifiedDbms()
+            warnMsg = "开关 '--hex' 当前在 DBMS %s 上不受支持" % Backend.getIdentifiedDbms()
             singleTimeWarnMessage(warnMsg)
             conf.hexConvert = False
         else:
@@ -429,11 +429,11 @@ def getValue(expression, blind=True, union=True, error=True, time=True, fromUser
                     found = (value is not None) or (value is None and expectingNone) or count >= MAX_TECHNIQUES_PER_VALUE
 
                     if not found and fallback:
-                        warnMsg = "something went wrong with full UNION "
-                        warnMsg += "technique (could be because of "
-                        warnMsg += "limitation on retrieved number of entries)"
+                        warnMsg = "完整 UNION 出现问题 "
+                        warnMsg += "技术（可能是因为 "
+                        warnMsg += "对获取条目数的限制)"
                         if " FROM " in query.upper():
-                            warnMsg += ". Falling back to partial UNION technique"
+                            warnMsg += "。回退到部分 UNION 技术"
                             singleTimeWarnMessage(warnMsg)
 
                             try:
@@ -454,8 +454,8 @@ def getValue(expression, blind=True, union=True, error=True, time=True, fromUser
 
                 if found and conf.dnsDomain:
                     _ = "".join(filterNone(key if isTechniqueAvailable(value) else None for key, value in {'E': PAYLOAD.TECHNIQUE.ERROR, 'Q': PAYLOAD.TECHNIQUE.QUERY, 'U': PAYLOAD.TECHNIQUE.UNION}.items()))
-                    warnMsg = "option '--dns-domain' will be ignored "
-                    warnMsg += "as faster techniques are usable "
+                    warnMsg = "选项 '--dns-domain' 将被忽略 "
+                    warnMsg += "因为有更快的技术可用 "
                     warnMsg += "(%s) " % _
                     singleTimeWarnMessage(warnMsg)
 
@@ -484,8 +484,8 @@ def getValue(expression, blind=True, union=True, error=True, time=True, fromUser
                 else:
                     value = _goInferenceProxy(query, fromUser, batch, unpack, charsetType, firstChar, lastChar, dump)
         else:
-            errMsg = "none of the injection types identified can be "
-            errMsg += "leveraged to retrieve queries output"
+            errMsg = "识别出的注入类型都无法 "
+            errMsg += "用于获取查询输出"
             raise SqlmapNotVulnerableException(errMsg)
 
     finally:
@@ -502,12 +502,12 @@ def getValue(expression, blind=True, union=True, error=True, time=True, fromUser
 
     if not any((kb.testMode, conf.dummy, conf.offline, conf.noCast, conf.hexConvert)) and value is None and Backend.getDbms() and conf.dbmsHandler and kb.fingerprinted:
         if conf.abortOnEmpty:
-            errMsg = "aborting due to empty data retrieval"
+            errMsg = "由于获取到的数据为空，正在中止"
             logger.critical(errMsg)
             raise SystemExit
         else:
-            warnMsg = "in case of continuous data retrieval problems you are advised to try "
-            warnMsg += "a switch '--no-cast' "
+            warnMsg = "如果持续出现数据获取问题，建议你尝试 "
+            warnMsg += "开关 '--no-cast' "
             warnMsg += "or switch '--hex'" if hasattr(queries[Backend.getIdentifiedDbms()], "hex") else ""
             singleTimeWarnMessage(warnMsg)
 

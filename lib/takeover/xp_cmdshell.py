@@ -48,7 +48,7 @@ class XP_cmdshell(object):
         cmd = ""
 
         if not Backend.isVersionWithin(("2000",)):
-            logger.debug("activating sp_OACreate")
+            logger.debug("正在激活 sp_OACreate")
 
             cmd = getSQLSnippet(DBMS.MSSQL, "activate_sp_oacreate")
             inject.goStacked(agent.runAsDBMSUser(cmd))
@@ -64,8 +64,8 @@ class XP_cmdshell(object):
         inject.goStacked(agent.runAsDBMSUser(cmd))
 
     def _xpCmdshellConfigure2005(self, mode):
-        debugMsg = "configuring xp_cmdshell using sp_configure "
-        debugMsg += "stored procedure"
+        debugMsg = "正在使用 sp_configure 配置 xp_cmdshell "
+        debugMsg += "存储过程"
         logger.debug(debugMsg)
 
         cmd = getSQLSnippet(DBMS.MSSQL, "configure_xp_cmdshell", ENABLE=str(mode))
@@ -73,8 +73,8 @@ class XP_cmdshell(object):
         return cmd
 
     def _xpCmdshellConfigure2000(self, mode):
-        debugMsg = "configuring xp_cmdshell using sp_addextendedproc "
-        debugMsg += "stored procedure"
+        debugMsg = "正在使用 sp_addextendedproc 配置 xp_cmdshell "
+        debugMsg += "存储过程"
         logger.debug(debugMsg)
 
         if mode == 1:
@@ -104,23 +104,23 @@ class XP_cmdshell(object):
         pushValue(threadData.disableStdOut)
         threadData.disableStdOut = True
 
-        logger.info("testing if xp_cmdshell extended procedure is usable")
+        logger.info("正在测试 xp_cmdshell 扩展存储过程是否可用")
         output = self.xpCmdshellEvalCmd("echo 1")
 
         if output == "1":
-            logger.info("xp_cmdshell extended procedure is usable")
+            logger.info("xp_cmdshell 扩展存储过程可用")
         elif isNoneValue(output) and conf.dbmsCred:
-            errMsg = "it seems that the temporary directory ('%s') used for " % self.getRemoteTempPath()
-            errMsg += "storing console output within the back-end file system "
-            errMsg += "does not have writing permissions for the DBMS process. "
-            errMsg += "You are advised to manually adjust it with option "
-            errMsg += "'--tmp-path' or you won't be able to retrieve "
-            errMsg += "the command(s) output"
+            errMsg = "临时目录 ('%s') 似乎用于 " % self.getRemoteTempPath()
+            errMsg += "将控制台输出存储到后端文件系统 "
+            errMsg += "DBMS 进程没有写入权限。 "
+            errMsg += "建议你使用选项 "
+            errMsg += "'--tmp-path'，否则你将无法获取 "
+            errMsg += "命令的输出"
             logger.error(errMsg)
         elif isNoneValue(output):
-            logger.error("unable to retrieve xp_cmdshell output")
+            logger.error("无法获取 xp_cmdshell 的输出")
         else:
-            logger.info("xp_cmdshell extended procedure is usable")
+            logger.info("xp_cmdshell 扩展存储过程可用")
 
         threadData.disableStdOut = popValue()
 
@@ -247,52 +247,52 @@ class XP_cmdshell(object):
 
     def xpCmdshellInit(self):
         if not kb.xpCmdshellAvailable:
-            infoMsg = "checking if xp_cmdshell extended procedure is "
-            infoMsg += "available, please wait.."
+            infoMsg = "正在检查 xp_cmdshell 扩展存储过程是否 "
+            infoMsg += "可用，请稍候.."
             logger.info(infoMsg)
 
             result = self._xpCmdshellCheck()
 
             if result:
-                logger.info("xp_cmdshell extended procedure is available")
+                logger.info("xp_cmdshell 扩展存储过程可用")
                 kb.xpCmdshellAvailable = True
 
             else:
-                message = "xp_cmdshell extended procedure does not seem to "
-                message += "be available. Do you want sqlmap to try to "
-                message += "re-enable it? [Y/n] "
+                message = "xp_cmdshell 扩展存储过程似乎 "
+                message += "不可用。你想让 sqlmap 尝试 "
+                message += "重新启用它吗？[Y/n] "
 
                 if readInput(message, default='Y', boolean=True):
                     self._xpCmdshellConfigure(1)
 
                     if self._xpCmdshellCheck():
-                        logger.info("xp_cmdshell re-enabled successfully")
+                        logger.info("xp_cmdshell 重新启用成功")
                         kb.xpCmdshellAvailable = True
 
                     else:
-                        logger.warning("xp_cmdshell re-enabling failed")
+                        logger.warning("xp_cmdshell 重新启用失败")
 
-                        logger.info("creating xp_cmdshell with sp_OACreate")
+                        logger.info("正在使用 sp_OACreate 创建 xp_cmdshell")
                         self._xpCmdshellConfigure(0)
                         self._xpCmdshellCreate()
 
                         if self._xpCmdshellCheck():
-                            logger.info("xp_cmdshell created successfully")
+                            logger.info("xp_cmdshell 创建成功")
                             kb.xpCmdshellAvailable = True
 
                         else:
-                            warnMsg = "xp_cmdshell creation failed, probably "
-                            warnMsg += "because sp_OACreate is disabled"
+                            warnMsg = "xp_cmdshell 创建失败，可能 "
+                            warnMsg += "因为 sp_OACreate 已被禁用"
                             logger.warning(warnMsg)
 
             hashDBWrite(HASHDB_KEYS.KB_XP_CMDSHELL_AVAILABLE, kb.xpCmdshellAvailable)
 
             if not kb.xpCmdshellAvailable:
-                errMsg = "unable to proceed without xp_cmdshell"
+                errMsg = "没有 xp_cmdshell 无法继续"
                 raise SqlmapUnsupportedFeatureException(errMsg)
 
-        debugMsg = "creating a support table to write commands standard "
-        debugMsg += "output to"
+        debugMsg = "正在创建支持表以写入命令标准 "
+        debugMsg += "输出到 "
         logger.debug(debugMsg)
 
         # TEXT can't be used here because in error technique you get:
